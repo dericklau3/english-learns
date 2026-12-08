@@ -48,6 +48,8 @@
 
 ### 关键语法直达（先学这些）
 
+- [Be 动词（am/is/are）](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be)
+
 - [一般现在时](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple)
 - [冠词 a/an/the](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the)
 - [可数与不可数名词](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/nouns-countable-uncountable)
@@ -101,8 +103,8 @@
 | 21 | 141–147 | B1 | used to、叙事连接词、时态复习 | Past habits: 'used to', 'would' and the past simple | [L2 22–24](https://learningenglish.voanews.com/p/6765.html) | 习惯、变化、经验 | 对比过去与现在；讲故事3分钟 |
 | 22 | 148–154 | B1 | 推测 may/might/must/can't、原因和结果 | Modals: deductions about the present | [L2 25–27](https://learningenglish.voanews.com/p/6765.html) | 问题排查、事实与推测 | 描述故障现象与可能原因；写120词 |
 | 23 | 155–161 | B1 | 复合句整合、比较与观点表达 | Modifying comparatives；B1-B2 grammar 复习 | [L2 28–30](https://learningenglish.voanews.com/p/6765.html) | 环保、社会话题、个人观点 | 读文章并口头总结；写120词 |
-| 24 | 162–168 | B1应用 | 职业英语：祈使句、被动语态、情态动词复习 | Passives；Modals: permission and obligation | [L2 L2 2、14、20 复习](https://learningenglish.voanews.com/p/6765.html) | 设备、安全、工具、维修、数据采集 | 英文故障报告；说明测试步骤 |
-| 25 | 169–175 | B1应用 | 职业英语：时态、问句、连接词综合 | Present perfect；Question forms；Reported speech | [L2 L2 2、3、25 复习](https://learningenglish.voanews.com/p/6765.html) | 简历、面试、工作沟通、技术文档 | 英文自我介绍2分钟；模拟面试10分钟 |
+| 24 | 162–168 | B1应用 | 职业英语：祈使句、被动语态、情态动词复习 | Passives；Modals: permission and obligation | [L2 2、14、20 复习](https://learningenglish.voanews.com/p/6765.html) | 设备、安全、工具、维修、数据采集 | 英文故障报告；说明测试步骤 |
+| 25 | 169–175 | B1应用 | 职业英语：时态、问句、连接词综合 | Present perfect；Question forms；Reported speech | [L2 2、3、25 复习](https://learningenglish.voanews.com/p/6765.html) | 简历、面试、工作沟通、技术文档 | 英文自我介绍2分钟；模拟面试10分钟 |
 | 26 | 176–180 | 结业 | 错题回顾、四项综合评估 | 按错题回对应语法课 | [L2 L1/L2 最弱两课复习](https://learningenglish.voanews.com/p/6765.html) | 综合场景 | 四技能测试、复盘与下一阶段计划 |
 
 ### 如何把每一周拆成每天（适用于第2–25周）
@@ -125,10 +127,10 @@
 
 | Day | 语法 | 15个词/短语 | VOA | 听说与写作任务 |
 | --- | --- | --- | --- | --- |
-| 1 | 名词、动词、形容词、主谓宾；句首/人名大写 | I, you, name, hello, be, from, live, work, study, learn, English, book, read, like, want | [Lesson 1: Welcome!](https://learningenglish.voanews.com/p/5644.html) | Cambridge 听 /iː/ 与 /ɪ/（sheep/ship）；写5个 SVO 句，30秒自我介绍 |
-| 2 | 代词、介词、连词、副词、感叹词；am/is/are | he, she, it, we, they, my, your, friend, family, city, country, home, here, there, nice | [Lesson 2: Hello, I'm Anna!](https://learningenglish.voanews.com/p/5644.html) | /æ/ 与 /ɛ/（bat/bet）；自我介绍6句，练问名字和来自哪里 |
-| 3 | 主谓/主系表、形容词、be 否定和问句 | happy, busy, tired, ready, free, good, new, old, young, easy, difficult, right, wrong, today, now | [Lesson 3: I'm Here!](https://learningenglish.voanews.com/p/5644.html) | /ʌ/ 与 /ɑ/（cut/cot）；描述自己当前状态，5组问答 |
-| 4 | 主谓双宾、宾补初识；名词前的限定词 | give, tell, show, help, make, find, take, bring, need, have, use, thing, phone, computer, pen | [Lesson 4: What Is It?](https://learningenglish.voanews.com/p/5644.html) | /ʊ/ 与 /uː/（full/fool）；认物品并造10句 |
+| 1 | 名词、动词、形容词、主谓宾；句首/人名大写 | I, you, name, hello, be, from, live, work, study, learn, English, book, read, like, want | [Lesson 1: Welcome!](https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html) | Cambridge 听 /iː/ 与 /ɪ/（sheep/ship）；写5个 SVO 句，30秒自我介绍 |
+| 2 | 代词、介词、连词、副词、感叹词；am/is/are | he, she, it, we, they, my, your, friend, family, city, country, home, here, there, nice | [Lesson 2: Hello, I'm Anna!](https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html) | /æ/ 与 /ɛ/（bat/bet）；自我介绍6句，练问名字和来自哪里 |
+| 3 | 主谓/主系表、形容词、be 否定和问句 | happy, busy, tired, ready, free, good, new, old, young, easy, difficult, right, wrong, today, now | [Lesson 3: I'm Here!](https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html) | /ʌ/ 与 /ɑ/（cut/cot）；描述自己当前状态，5组问答 |
+| 4 | 主谓双宾、宾补初识；名词前的限定词 | give, tell, show, help, make, find, take, bring, need, have, use, thing, phone, computer, pen | [Lesson 4: What Is It?](https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html) | /ʊ/ 与 /uː/（full/fool）；认物品并造10句 |
 | 5 | 五种句型复习，主语/动词/宾语识别 | morning, afternoon, evening, day, week, time, usually, often, always, sometimes, never, every, because, but, and | 重听 L1–4 最难一课 | /θ/ 与 /ð/（think/this）；写6句日常介绍，BC A1 阅读任选索引第一篇未完成课 |
 | 6 | be、句型、词性综合；基础中译英 | teacher, student, engineer, job, company, robot, machine, skill, question, answer, speak, listen, understand, practice, improve | L1–4 无字幕复述 | /r/ 与 /l/（right/light）；录1分钟自我介绍；完成第6节检测 |
 | 7 | 错题回顾 | 复习全部90词，不学新词 | 重听弱项 | 30–60分钟复习或休息，记录本周得分 |
