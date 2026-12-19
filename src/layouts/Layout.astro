@@ -1,0 +1,23 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/resources.css';
+import '../styles/activities.css';
+
+interface Props {
+  title: string;
+  activities?: boolean;
+}
+
+const { title, activities = false } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <header>
+    <div class:list={['shell', { 'back-bar': activities }]}>
+      {activities && <a class="back-link" href="./">返回资源首页</a>}
+      <a class="brand" href="./">English Learns</a>
+      {!activities && <span class="header-note">学习资料</span>}
+    </div>
+  </header>
+  <slot />
+</BaseLayout>

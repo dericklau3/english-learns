@@ -1,0 +1,328 @@
+{
+  "instructions": "请和我用语音做英语角色扮演。用简单英语和短句，每轮只问一个问题，等我答完。答完后，用一句中文指出最影响理解的一点，再给一句自然英文，然后继续。",
+  "alternateInstructions": "请和我用语音做英语角色扮演。全程用简单英语、短句，每次只问一个问题，等我开口。每次我答完，只用一句中文指出最影响理解的问题，给一个更自然的英文说法，再继续对话。",
+  "opening": "Start now with one short question.",
+  "categories": [
+    {
+      "id": "practice-01",
+      "title": "打招呼与认识别人",
+      "scenarios": [
+        {
+          "title": "第一次见面",
+          "description": "和陌生人打招呼，说名字和来自哪里。",
+          "role": "Act as someone meeting me at a neighborhood event. Greet me, then find out my name and where I am from. Let me ask you the same things."
+        },
+        {
+          "title": "没听清，请说慢一点",
+          "description": "请对方慢一点，再复述确认。",
+          "role": "Act as someone giving me a time for a meetup. Use a short time and place so I can ask you to repeat one detail more slowly and confirm it back."
+        },
+        {
+          "title": "聊两句近况",
+          "description": "从周末或天气聊起，再接一个问题。",
+          "role": "Act as someone waiting in line next to me. Start with the weather, then move briefly to weekend plans. Give me room to ask a follow-up."
+        },
+        {
+          "title": "介绍同行的朋友",
+          "description": "把朋友介绍给对方，并说明怎么认识的。",
+          "role": "Act as someone at a small party. Ask me to introduce the friend who came with me, then ask how we know each other."
+        }
+      ]
+    },
+    {
+      "id": "practice-02",
+      "title": "点餐与外带",
+      "scenarios": [
+        {
+          "title": "咖啡店点单",
+          "description": "点一杯咖啡，选大小、冷热和堂食或外带。",
+          "role": "Act as a barista taking my order. Ask what I want, then ask about size, temperature, or dine-in.",
+          "alternate": true
+        },
+        {
+          "title": "餐厅用餐",
+          "description": "问某道菜辣不辣，再点餐并结账。",
+          "role": "Act as a server at a casual restaurant. Ask what I would like. Give me a chance to ask about spice and request the bill.",
+          "alternate": true
+        },
+        {
+          "title": "换配菜、酱汁另放",
+          "description": "请店员把薯条换成别的，酱汁另放。",
+          "role": "Act as a server. Fries normally come with the meal. Let me request a different side and ask for the sauce on the side, then confirm the final order."
+        },
+        {
+          "title": "询问食物过敏",
+          "description": "用虚构信息确认菜里有没有某种配料。",
+          "role": "Act as a restaurant server. I will tell you about a fictional food allergy. If an ingredient is uncertain, say you need to check with the kitchen; do not guess or give medical advice."
+        },
+        {
+          "title": "分开结账",
+          "description": "说明哪几样算在自己账上。",
+          "role": "Act as a server bringing one check to a table of friends. Ask whether we want separate checks. Let me say which items go on mine."
+        },
+        {
+          "title": "外带拿错了",
+          "description": "说明点的东西和实际拿到的不一样。",
+          "role": "Act as a takeout counter worker. My bag contains the wrong meal. Let me name what I ordered and what I received, then offer one simple way to fix it."
+        }
+      ]
+    },
+    {
+      "id": "practice-03",
+      "title": "购物、退换与包裹",
+      "scenarios": [
+        {
+          "title": "问尺码和库存",
+          "description": "问有无自己的尺码，能不能试穿。",
+          "role": "Act as a clothing store clerk. One size is out of stock. Let me ask about another size and where the fitting room is."
+        },
+        {
+          "title": "超市找不到商品",
+          "description": "描述要找的东西，确认在哪条过道。",
+          "role": "Act as a supermarket worker. I am looking for a pantry item. Ask which one, then say the aisle and one nearby product so I can confirm."
+        },
+        {
+          "title": "结账时核对价格",
+          "description": "货架标价和收银价不同，请对方查一下。",
+          "role": "Act as a cashier. A product scans at a different price than the shelf label. Let me explain the difference and ask you to check it before I pay."
+        },
+        {
+          "title": "商店退换",
+          "description": "说明商品的问题，问能否换货或退款。",
+          "role": "Act as a store clerk at the returns counter. Ask what I bought and what is wrong, then discuss an exchange or refund.",
+          "alternate": true
+        },
+        {
+          "title": "包裹晚到",
+          "description": "询问包裹状态，并确认预计送达时间。",
+          "role": "Act as a parcel service representative. My delivery is late. Use a fictional tracking number, give me one status update, and let me ask for the estimated delivery date."
+        }
+      ]
+    },
+    {
+      "id": "practice-04",
+      "title": "问路与本地交通",
+      "scenarios": [
+        {
+          "title": "问路与坐车",
+          "description": "询问怎么去车站、坐哪条线、在哪下车。",
+          "role": "Act as a person helping me find public transport. Ask where I want to go, then give one simple direction at a time.",
+          "alternate": true
+        },
+        {
+          "title": "靠地标找路",
+          "description": "问怎么走，再用一个地标确认方向。",
+          "role": "Act as a passerby near a library. Give two short walking directions and mention a landmark. Let me repeat the last turn to make sure I understood."
+        },
+        {
+          "title": "买车票和问换乘",
+          "description": "选单程票、问在哪站换乘。",
+          "role": "Act as a transit ticket clerk. Ask my destination, then let me choose a one-way ticket and confirm where to transfer."
+        },
+        {
+          "title": "和司机确认接车点",
+          "description": "告诉网约车司机自己在哪个出口。",
+          "role": "Act as a rideshare driver calling me. There are two exits at the station. Ask which one I am at and let me describe a visible landmark."
+        },
+        {
+          "title": "坐过站了怎么办",
+          "description": "问现在怎么回到刚才那一站。",
+          "role": "Act as a transit staff member. I missed my stop. Help me find the next station and check whether I need a new ticket to go back."
+        }
+      ]
+    },
+    {
+      "id": "practice-05",
+      "title": "朋友、邻居和日常约定",
+      "scenarios": [
+        {
+          "title": "约朋友见面",
+          "description": "选个方便的时间和碰面地点。",
+          "role": "Act as a friend planning to meet me. Offer one time and let me suggest another. Agree on a specific meeting place before we finish."
+        },
+        {
+          "title": "礼貌拒绝邀请",
+          "description": "感谢对方，再说这次来不了。",
+          "role": "Act as a friend inviting me to dinner. Give me room to decline politely and, if I choose, suggest something for another day."
+        },
+        {
+          "title": "临时迟到",
+          "description": "发出迟到通知，给出新到达时间。",
+          "role": "Act as a friend already waiting for me. Let me explain how late I am, give a new arrival time, and ask whether you can still wait."
+        },
+        {
+          "title": "借东西并约好归还",
+          "description": "向邻居借小工具，说什么时候还。",
+          "role": "Act as a neighbor. I want to borrow a simple tool. Ask how long I need it and let me agree on a return time."
+        }
+      ]
+    },
+    {
+      "id": "practice-06",
+      "title": "租房、居家和维修",
+      "scenarios": [
+        {
+          "title": "看房、问租金和水电",
+          "description": "问月租包含什么，再问什么时候能看房。",
+          "role": "Act as someone showing an apartment. State a fictional monthly rent. Let me ask what utilities are included and make a viewing appointment."
+        },
+        {
+          "title": "报修漏水",
+          "description": "说明漏在哪里、什么时候开始，并约维修。",
+          "role": "Act as a building manager. I need to report a water leak. Ask separately where it is, when it began, and when someone can come by."
+        },
+        {
+          "title": "和邻居谈噪音",
+          "description": "不指责对方，说明困扰并提出请求。",
+          "role": "Act as a neighbor who played music late. Let me explain the problem politely and ask for one specific change. Do not make the exchange hostile."
+        },
+        {
+          "title": "开通水电或网络",
+          "description": "确认开通日，问是否需要人在家。",
+          "role": "Act as a utility service worker setting up a new connection using fictional details. Offer a date and let me ask about the visit time and whether someone has to be home."
+        }
+      ]
+    },
+    {
+      "id": "practice-07",
+      "title": "就医、药房和求助",
+      "scenarios": [
+        {
+          "title": "预约就诊",
+          "description": "向前台预约，练习说空闲时间。",
+          "role": "Act as a clinic receptionist booking an appointment. Ask what day and time work for me. Use fictional details and do not give medical advice.",
+          "alternate": true
+        },
+        {
+          "title": "描述哪里不舒服",
+          "description": "说部位、开始时间和程度，不做诊断。",
+          "role": "Act as a health worker in a fictional language practice visit. Ask one question at a time about location, onset, and severity. Do not diagnose or advise treatment."
+        },
+        {
+          "title": "药房说清过敏信息",
+          "description": "用虚构信息练习说过敏情况并问标签。",
+          "role": "Act as a pharmacist in a fictional practice scene. Let me say what I am allergic to, then help me practice asking where to check the ingredients. Do not recommend any medication."
+        },
+        {
+          "title": "紧急求助时说清位置",
+          "description": "只练模拟通话，说明位置、情况和需要什么帮助。",
+          "role": "Act as a dispatcher in a fictional language exercise, not an actual service. Ask for an invented location and what happened, one question at a time. Do not provide medical instructions or request real personal information."
+        }
+      ]
+    },
+    {
+      "id": "practice-08",
+      "title": "上班、学习和面试",
+      "scenarios": [
+        {
+          "title": "认识新同事",
+          "description": "你刚入职，对方想认识你。",
+          "role": "Act as a new coworker meeting me for the first time. Ask my name, what I do, and one thing I like.",
+          "alternate": true
+        },
+        {
+          "title": "请同事帮忙",
+          "description": "说明遇到的问题，礼貌问对方能不能帮忙。",
+          "role": "Act as a coworker I am asking for help. Ask what happened and what I need you to do.",
+          "alternate": true
+        },
+        {
+          "title": "确认任务和截止时间",
+          "description": "复述任务，问清交付物和截止日。",
+          "role": "Act as my coworker assigning a task. Give a short description but leave one detail unclear. Let me ask about the deliverable and confirm when it is due."
+        },
+        {
+          "title": "汇报进度和延误",
+          "description": "说明已完成的、卡住的、下一步要做的。",
+          "role": "Act as a colleague leading a quick check-in. Ask for a brief progress update. Then ask what is causing a delay and what I plan to do next, one turn at a time."
+        },
+        {
+          "title": "会议上礼貌不同意",
+          "description": "先说明认同哪一点，再提出另一个方案。",
+          "role": "Act as a colleague proposing a new deadline. Give one reason for your choice. Let me acknowledge it, voice a concern, and suggest an alternative."
+        },
+        {
+          "title": "请老师解释并给反馈",
+          "description": "指出不懂的地方，请对方举例。",
+          "role": "Act as a teacher giving feedback on a fictional assignment. Let me ask which part needs work and request one short example."
+        },
+        {
+          "title": "英语面试",
+          "description": "用几句话介绍自己的工作或项目。",
+          "role": "Act as an interviewer for an entry-level practice interview. Ask me to introduce myself, then ask one simple question about a project. Use fictional details.",
+          "alternate": true
+        }
+      ]
+    },
+    {
+      "id": "practice-09",
+      "title": "旅行、住宿和行程变动",
+      "scenarios": [
+        {
+          "title": "酒店入住",
+          "description": "确认预订，问早餐或退房时间。",
+          "role": "Act as a hotel front desk clerk. Ask for a fictional booking name, then let me ask about breakfast or checkout.",
+          "alternate": true
+        },
+        {
+          "title": "预订并问取消条件",
+          "description": "问房型和价格，再确认能否免费取消。",
+          "role": "Act as a hotel reservations agent. I need a room for two fictional nights. Let me ask about the total price, and tell me the fictional free-cancellation deadline when asked."
+        },
+        {
+          "title": "改预订日期",
+          "description": "改到新日期，确认有没有差价。",
+          "role": "Act as a booking agent. I need to move an existing reservation. Offer one new date and let me check availability and any price difference before agreeing."
+        },
+        {
+          "title": "航班取消与转机",
+          "description": "说明会误了转机，问可改到哪一班。",
+          "role": "Act as an airline desk representative. My first flight is canceled and I may miss a connection. Let me explain, then offer one fictional rerouting option for me to confirm."
+        },
+        {
+          "title": "行李没到",
+          "description": "描述箱子外观并确认联系方式，用虚构信息。",
+          "role": "Act as an airport baggage worker. Let me describe my missing bag and ask about the next step. Use only fictional names, tag numbers, or contact details."
+        }
+      ]
+    },
+    {
+      "id": "practice-10",
+      "title": "打电话、网络与办事",
+      "scenarios": [
+        {
+          "title": "电话改约",
+          "description": "打电话改约，确认新的日期和时间。",
+          "role": "Act as a receptionist answering a phone call. Ask what I am calling about, then offer one new appointment time.",
+          "alternate": true
+        },
+        {
+          "title": "确认营业与办事时间",
+          "description": "问周末开不开门、要不要预约。",
+          "role": "Act as the person answering a public service desk phone. Let me ask about weekend hours and whether an appointment is needed."
+        },
+        {
+          "title": "发现重复扣款",
+          "description": "描述一笔虚构的重复扣款，询问怎么查。",
+          "role": "Act as a billing agent. Let me explain a duplicate charge and ask what information is needed to investigate it. Use fictional non-sensitive details only, never real card numbers."
+        },
+        {
+          "title": "重置账号和密码",
+          "description": "说明收不到重置邮件，问下一步怎么办。",
+          "role": "Act as a site support worker. I cannot find my password-reset email. Guide the fictional conversation one step at a time and never ask me to share a password or verification code."
+        },
+        {
+          "title": "解释接口或设备问题",
+          "description": "说清楚哪里出错、什么时候发生，自己试过什么。",
+          "role": "Act as a support colleague helping with an API or device issue. Ask what failed, when it happened, and what I already tried, one question at a time.",
+          "alternate": true
+        },
+        {
+          "title": "到失物处认领",
+          "description": "说明东西颜色、最后见到的地方和明显特征。",
+          "role": "Act as someone at a lost-and-found desk. Ask for the color, where I last saw the item, and one distinguishing detail. Do not ask for real personal information."
+        }
+      ]
+    }
+  ]
+}

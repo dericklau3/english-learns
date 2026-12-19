@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { main, extra } from '../data/reading.json';
+---
+
+<Layout title="阅读与复习" activities>
+  <main class="shell">
+    <div class="intro">
+      <h1>阅读与复习</h1>
+      <p>按话题找短文和理解练习。</p>
+    </div>
+    <section class="feature reading-feature">
+      <h2>按难度读短文</h2>
+      <p>主教材：<a href={main.url}>{main.title}</a>。{main.description}</p>
+    </section>
+    <section class="feature reading-feature" aria-labelledby="reading-extra">
+      <h2 id="reading-extra">补充阅读练习</h2>
+      <ul>
+        {extra.map(({ url, title, description }) => (
+          <li><a href={url}>{title}</a>：{description}</li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Layout>

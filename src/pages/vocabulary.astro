@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import WordCard from '../components/WordCard.astro';
+import { vocabulary, wordCount } from '../lib/vocabulary';
+import '../styles/vocabulary.css';
+
+const first = vocabulary[0]!;
+const total = wordCount.toLocaleString('en-US');
+const sameSize = vocabulary.every(({ words }) => words.length === first.words.length);
+const groupNumber = (id: number) => String(id).padStart(2, '0');
+const shortcuts = [
+  { id: first.id, action: '到' },
+  { id: 61, action: '继续' },
+  { id: 101, action: '到' },
+].filter(({ id }) => vocabulary.some((group) => group.id === id));
+---
+
+<Layout title={`日常英语常用词表 · ${total} 词`}>
+  <header>
+    <nav class="back-bar">
+      <a class="back-link" href="./">返回英语学习资源</a>
+      <b>English Learns</b>
+    </nav>
+  </header>
+  <svg class="audio-icons" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" />
+      <path d="M15 9a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12" />
+    </symbol>
+  </svg>
+  <main>
+    <h1>日常英语常用词表</h1>
+    <p>按日常场景练词汇。点单词旁的小喇叭听单词，展开例句后，也可以点例句旁的小喇叭。用的是浏览器或设备的英语合成语音（设置为美式英语 en-US，具体音色由设备提供），不是词典原音，也不会使用麦克风。「US」会打开剑桥词典网页；有录音的词条可点 US 旁的扬声器；没有时，用本页的小喇叭。想看用法就展开词下的「例句」。</p>
+    <div class="scene-intro">
+      <strong>{vocabulary.length} 组，{sameSize ? `每组 ${first.words.length}` : `共 ${total}`} 词</strong>
+      <p>第一次打开，直接从第 {groupNumber(first.id)} 组「{first.scene}」开始；也可以按词或场景搜索。</p>
+      {shortcuts.map(({ id, action }, index) => (
+        <>{index > 0 && ' '}<a href={`#g${id}`}>{action}第 {groupNumber(id)} 组</a></>
+      ))}
+    </div>
+    <div class="toolbar tools">
+      <input type="search" id="query" placeholder="查英文、中文或场景" aria-label="查英文、中文或场景" />
+      <button id="toggle" type="button" aria-pressed="false">隐藏中文</button>
+    </div>
+    <p id="audio-status" role="status"></p>
+    <p id="count" role="status">{vocabulary.length} 组 · {total} 词</p>
+    <div class="groups">
+      {vocabulary.map(({ id, scene, audioLabel, words }) => (
+        <article id={`g${id}`} data-scene={scene}>
+          <h2><small>{groupNumber(id)}</small> {scene}</h2>
+          <ol>
+            {words.map((entry) => <WordCard entry={entry} audioLabel={audioLabel} />)}
+          </ol>
+        </article>
+      ))}
+    </div>
+    <footer>
+      这些词按生活场景独立编排，不是全部英语词汇或考试清单。想继续扩展，可以查阅{' '}
+      <a href="https://www.oxfordlearnersdictionaries.com/about/wordlists/oxford3000-5000" target="_top">Oxford 3000／5000 词表说明</a>。
+    </footer>
+  </main>
+  <script src="../scripts/vocabulary.ts"></script>
+</Layout>

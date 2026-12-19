@@ -1,0 +1,100 @@
+.tutorial {
+  margin: 0 0 30px;
+  padding: 16px;
+  border: 1px solid #ded1c4;
+  background: #fffcf7;
+  border-radius: 8px;
+}
+
+.tutorial h2 {
+  font-size: 1.42rem;
+  margin: 0 0 7px;
+}
+
+.tutorial p,
+.grammar-grid p {
+  margin: 4px 0 8px;
+}
+
+.tutorial-sources {
+  background: #f6eee2;
+  border-radius: 5px;
+  padding: 6px 10px;
+  margin: 8px 0;
+}
+
+.tutorial-order {
+  padding-inline-start: 22px;
+  margin-block: 10px;
+}
+
+.tutorial-order li {
+  border-bottom: 1px solid #e9dfd3;
+  padding: 6px 0;
+}
+
+.tutorial-order h3 {
+  font-size: 1rem;
+  margin: 0 0 3px;
+}
+
+.grammar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.grammar-nav a {
+  padding: 4px 10px;
+  border: 1px solid #ded1c4;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.grammar-group {
+  margin: 0 0 24px;
+}
+
+.grammar-group h2 {
+  font-size: 1.35rem;
+  margin: 0 0 10px;
+}
+
+.grammar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.grammar-grid article {
+  padding: 13px 16px;
+  border: 1px solid #ded1c4;
+  background: #fffcf7;
+  border-radius: 8px;
+}
+
+.grammar-grid h3 {
+  font-size: 1.05rem;
+  margin: 0 0 5px;
+}
+
+.gex {
+  padding: 7px 9px;
+  background: #f6eee2;
+  border-radius: 4px;
+}
+
+.gex span {
+  color: #55463c;
+}
+
+@media (max-width: 620px) {
+  .grammar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tutorial {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,54 @@
+.scenario textarea {
+  font: inherit;
+  font-size: 0.9rem;
+  background: #fffdf8;
+  border: 1px solid #cbbbab;
+  border-radius: 6px;
+  padding: 7px;
+  width: 100%;
+  resize: vertical;
+  min-height: 6.5em;
+}
+
+.copy-role {
+  width: max-content;
+  margin-top: 8px;
+  border: 1px solid #b79785;
+  border-radius: 5px;
+  color: #743b2c;
+  background: #fbf4e8;
+  padding: 4px 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.scenario .copy-note {
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+}
+
+.copy-note:empty {
+  display: none;
+}
+
+.scenario-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0;
+}
+
+.scenario-category {
+  margin-top: 24px;
+  scroll-margin-top: 12px;
+}
+
+.scenario-category h3 {
+  margin: 0 0 8px;
+}
+
+.scenario h4 {
+  font-size: 1.06rem;
+  margin: 0 0 6px;
+}

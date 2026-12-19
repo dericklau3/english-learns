@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light;
+  --editorial: Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #faf7f2;
+  color: #201b17;
+  font:
+    16px/1.6 system-ui,
+    -apple-system,
+    'PingFang SC',
+    sans-serif;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: auto;
+  padding-inline: 28px;
+}
+
+header {
+  border-bottom: 1px solid #ddd9cd;
+}
+
+header .shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 17px;
+}
+
+.brand {
+  font-family: var(--editorial);
+  color: #25241d;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 850;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.header-note {
+  color: #66574b;
+  font-size: 0.875rem;
+}
+
+.back-link {
+  margin-right: auto;
+}
+
+main {
+  padding-block: 39px 52px;
+}
+
+.intro {
+  margin-bottom: 24px;
+}
+
+.intro h1 {
+  font-family: var(--editorial);
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  margin: 0 0 7px;
+}
+
+.intro p {
+  margin: 0;
+  color: #584e41;
+}
+
+a {
+  color: #8d3928;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid #8d3928;
+  outline-offset: 3px;
+}
+
+@media (max-width: 550px) {
+  .shell {
+    padding-inline: 15px;
+  }
+  main {
+    padding-block: 24px 36px;
+  }
+  .intro {
+    margin-bottom: 17px;
+  }
+}

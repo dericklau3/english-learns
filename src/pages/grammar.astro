@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GrammarLinks from '../components/GrammarLinks.astro';
+import grammar from '../data/grammar.json';
+import '../styles/grammar.css';
+
+const { sources, tutorials, groups, reference } = grammar;
+---
+
+<Layout title="语法" activities>
+  <main class="shell">
+    <div class="intro">
+      <h1>语法</h1>
+      <p>按问题查语法：每张卡都有一条规则、中英例句和原站练习。</p>
+    </div>
+
+    <section class="tutorial" id="tutorials">
+      <h2>常用语法教程</h2>
+      <p>中文先听懂，英文再做题。不用一次看完，可按下面顺序选一项。</p>
+      <div class="tutorial-sources">
+        {sources.map(({ label, title, href, description }) => (
+          <p><strong>{label}：</strong><a href={href}>{title}</a>。{description}</p>
+        ))}
+      </div>
+      <ol class="tutorial-order">
+        {tutorials.map(({ title, description, links }) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <GrammarLinks links={links} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <nav class="grammar-nav" aria-label="语法主题">
+      {groups.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+    </nav>
+
+    {groups.map(({ id, title, topics }) => (
+      <section class="grammar-group" id={id}>
+        <h2>{title}</h2>
+        <div class="grammar-grid">
+          {topics.map((topic) => (
+            <article>
+              <h3>{topic.title}</h3>
+              <p>{topic.rule}</p>
+              <p class="gex">
+                <strong lang="en">{topic.example}</strong><br />
+                <span>{topic.translation}</span>
+              </p>
+              <GrammarLinks links={topic.links} />
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <p><a href={reference.href}>{reference.title}</a></p>
+  </main>
+</Layout>

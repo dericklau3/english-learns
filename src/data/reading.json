@@ -1,0 +1,19 @@
+{
+  "main": {
+    "title": "British Council LearnEnglish Reading",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/reading",
+    "description": "在同一网站按级别选文章，读完做原文练习。"
+  },
+  "extra": [
+    {
+      "title": "Test-English · 分级阅读练习",
+      "url": "https://test-english.com/reading/",
+      "description": "选合适难度，读完做理解题。"
+    },
+    {
+      "title": "Breaking News English · 分级新闻短文",
+      "url": "https://breakingnewsenglish.com/",
+      "description": "用新闻练阅读和词汇；0–6 是网站自己的难度标记，不等同于 CEFR。"
+    }
+  ]
+}

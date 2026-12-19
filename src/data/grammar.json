@@ -1,0 +1,422 @@
+{
+  "sources": [
+    {
+      "label": "中文讲解",
+      "title": "英语兔语法播放列表（YouTube）",
+      "href": "https://www.youtube.com/playlist?list=PLiRHe7F8P0-0ykWSiVY9Ia431TB-HzQm0",
+      "description": "先选基本句型、主语与谓语相关内容，其余可按需看。"
+    },
+    {
+      "label": "英文主教材",
+      "title": "British Council A1–A2 Grammar",
+      "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+      "description": "英语讲解，单课通常按预习测验、讲解、巩固练习组织。"
+    }
+  ],
+  "tutorials": [
+    {
+      "title": "主语、动词和 be",
+      "description": "先用中文教程听懂句子怎么搭，再练 I am、you are、she is。",
+      "links": [
+        {
+          "title": "be 动词",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be"
+        }
+      ]
+    },
+    {
+      "title": "提问与否定",
+      "description": "be 问句把 be 提前；一般现在时用 do / does，否定用 don’t / doesn’t。",
+      "links": [
+        {
+          "title": "问句",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms"
+        },
+        {
+          "title": "一般现在时的问句与否定",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple"
+        }
+      ]
+    },
+    {
+      "title": "说昨天做了什么",
+      "description": "练过去式、Did you …? 和 didn’t + 动词原形。",
+      "links": [
+        {
+          "title": "一般过去时",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-simple"
+        }
+      ]
+    },
+    {
+      "title": "冠词和可数名词",
+      "description": "分清 a / an / the，练 a book、some water、two books。",
+      "links": [
+        {
+          "title": "冠词",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the"
+        },
+        {
+          "title": "可数与不可数名词",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/nouns-countable-uncountable"
+        }
+      ]
+    },
+    {
+      "title": "时间与地点",
+      "description": "练 at seven、on Monday、in December，再用 next to、under 描述位置。",
+      "links": [
+        {
+          "title": "时间介词",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on"
+        },
+        {
+          "title": "位置介词",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/prepositions-place"
+        }
+      ]
+    },
+    {
+      "title": "正在做与将来打算",
+      "description": "先用 am / is / are + -ing 说正在做什么，再看 going to 和 will。",
+      "links": [
+        {
+          "title": "现在进行时",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-continuous"
+        },
+        {
+          "title": "常见将来表达",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/future-forms-will-be-going-present-continuous"
+        }
+      ]
+    },
+    {
+      "title": "能力和礼貌请求",
+      "description": "把 can、could 用到实际对话里，例如 Could I borrow your charger?",
+      "links": [
+        {
+          "title": "can 与 could",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/can-could"
+        },
+        {
+          "title": "许可和义务",
+          "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-permission-obligation"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "sentence",
+      "title": "句子怎么搭",
+      "topics": [
+        {
+          "title": "主语和动词先到位",
+          "rule": "英语陈述句常用“主语＋动词”，动词需要宾语时，把宾语跟在动词后面。",
+          "example": "I read emails every morning.",
+          "translation": "我每天早上看邮件。",
+          "links": [
+            {
+              "title": "名词",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/nouns"
+            },
+            {
+              "title": "动词",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/verbs"
+            },
+            {
+              "title": "形容词",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/adjectives"
+            },
+            {
+              "title": "副词与状语",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/adverbials"
+            }
+          ]
+        },
+        {
+          "title": "be 动词和人称代词",
+          "rule": "I 用 am；you、we、they 用 are；he、she、it 用 is。否定在 be 后加 not。",
+          "example": "She is new here.",
+          "translation": "她是新来的。",
+          "links": [
+            {
+              "title": "be 动词讲解与练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be"
+            },
+            {
+              "title": "人称代词",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/pronouns"
+            }
+          ]
+        },
+        {
+          "title": "名词归谁：所有格",
+          "rule": "人的名字或单数名词后可以加 ’s。my、your 等放在名词前；mine、yours 可以单独使用。",
+          "example": "That’s Mia’s bag. This one is mine.",
+          "translation": "那是米娅的包。这个是我的。",
+          "links": [
+            {
+              "title": "练 ’s 所有格",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/possessive-s"
+            },
+            {
+              "title": "物主代词",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/possessives"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tense",
+      "title": "常用时态",
+      "topics": [
+        {
+          "title": "一般现在时：习惯和事实",
+          "rule": "用一般现在时说习惯或事实。肯定句中 he、she、it 后的动词通常加 -s 或 -es。",
+          "example": "He takes the bus to work.",
+          "translation": "他坐公交上班。",
+          "links": [
+            {
+              "title": "讲解与练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple"
+            }
+          ]
+        },
+        {
+          "title": "提问与否定：do、does、did",
+          "rule": "没有 be 或情态动词时，一般现在时用 do／does，一般过去时用 did；其后的动词用原形。",
+          "example": "Did you call me? I didn’t get a message.",
+          "translation": "你给我打电话了吗？我没收到消息。",
+          "links": [
+            {
+              "title": "问句练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms"
+            }
+          ]
+        },
+        {
+          "title": "一般过去时：已经发生的事",
+          "rule": "说已经结束的过去事件，用动词过去式。有些词不规则，例如 go → went。",
+          "example": "I went to the store yesterday.",
+          "translation": "我昨天去了商店。",
+          "links": [
+            {
+              "title": "讲解与练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-simple"
+            }
+          ]
+        },
+        {
+          "title": "进行时：正在发生的事",
+          "rule": "现在正在做用 am／is／are＋-ing；过去某个时刻正在做用 was／were＋-ing。",
+          "example": "I was cooking when you called.",
+          "translation": "你打电话时，我正在做饭。",
+          "links": [
+            {
+              "title": "现在进行时",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-continuous"
+            },
+            {
+              "title": "过去进行时和一般过去时",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/past-continuous-past-simple"
+            }
+          ]
+        },
+        {
+          "title": "将来：计划、安排与临时决定",
+          "rule": "可用 be going to 说已有计划，用现在进行时说已安排的事，用 will 说临时决定。",
+          "example": "I’ll get the door.",
+          "translation": "我来开门。",
+          "links": [
+            {
+              "title": "将来表达讲解与练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/future-forms-will-be-going-present-continuous"
+            }
+          ]
+        },
+        {
+          "title": "现在完成时：经历和持续",
+          "rule": "have／has＋过去分词可表达截至现在的经历。强调持续活动时，常用 have／has been＋-ing。",
+          "example": "I’ve been waiting for ten minutes.",
+          "translation": "我已经等了十分钟。",
+          "links": [
+            {
+              "title": "现在完成时",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect"
+            },
+            {
+              "title": "现在完成时与完成进行时",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect-simple-continuous"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "title": "生活里常见",
+      "topics": [
+        {
+          "title": "可数名词和冠词",
+          "rule": "单数可数名词通常需要限定词；a／an 泛指一个，the 指听话人能认出来的对象。泛指不可数名词通常不用 a／an。",
+          "example": "I need an umbrella. Is the umbrella by the door yours?",
+          "translation": "我需要一把伞。门旁那把是你的吗？",
+          "links": [
+            {
+              "title": "冠词练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the"
+            },
+            {
+              "title": "可数与不可数名词",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/nouns-countable-uncountable"
+            }
+          ]
+        },
+        {
+          "title": "时间、位置与 there is／are",
+          "rule": "常用 at＋具体时刻、on＋某天、in＋月份。说某地有某物，用 there is／are。",
+          "example": "There’s a coffee shop next to the station.",
+          "translation": "车站旁边有一家咖啡店。",
+          "links": [
+            {
+              "title": "时间介词",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on"
+            },
+            {
+              "title": "位置介词",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/prepositions-place"
+            },
+            {
+              "title": "there is／are",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are"
+            }
+          ]
+        },
+        {
+          "title": "能力、许可与义务",
+          "rule": "can 可说能力或许可；could 可让请求更客气；mustn’t 表示禁止，不是“不必”。",
+          "example": "Could I borrow your charger?",
+          "translation": "我可以借一下你的充电器吗？",
+          "links": [
+            {
+              "title": "can 和 could",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/can-could"
+            },
+            {
+              "title": "许可与义务练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-permission-obligation"
+            }
+          ]
+        },
+        {
+          "title": "比较与表达反差",
+          "rule": "比较常用 -er／more＋形容词＋than。although 后接句子，despite 后常接名词或 -ing。",
+          "example": "Although it’s farther from the station, it’s cheaper.",
+          "translation": "虽然离车站更远，但更便宜。",
+          "links": [
+            {
+              "title": "比较级练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/comparative-adjectives"
+            },
+            {
+              "title": "转折表达",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/contrasting-ideas-although-despite-others"
+            }
+          ]
+        },
+        {
+          "title": "动词后接 -ing 或 to do",
+          "rule": "结构由前面的动词决定：enjoy doing、want to do。to do 也可表示目的。",
+          "example": "I went out to buy milk.",
+          "translation": "我出门买牛奶。",
+          "links": [
+            {
+              "title": "常见动词搭配",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/verbs-followed-ing-or-infinitive"
+            },
+            {
+              "title": "不定式表目的",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/infinitive-purpose"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "需要时再查",
+      "topics": [
+        {
+          "title": "条件句",
+          "rule": "说真实可能的将来，常用 if＋一般现在时，主句用 will；说假设情形，常用 if＋过去式，主句用 would。",
+          "example": "If it rains, I’ll stay home.",
+          "translation": "如果下雨，我就待在家。",
+          "links": [
+            {
+              "title": "条件句练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second"
+            }
+          ]
+        },
+        {
+          "title": "被动语态",
+          "rule": "重点在动作的承受者时，用 be＋过去分词；用 be 的变化表达时态。",
+          "example": "The meeting was canceled.",
+          "translation": "会议取消了。",
+          "links": [
+            {
+              "title": "被动语态练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives"
+            }
+          ]
+        },
+        {
+          "title": "定语从句",
+          "rule": "who 常用来补充说明人，that 或 which 可补充说明事物。",
+          "example": "The bus that stops here goes downtown.",
+          "translation": "在这儿停的公交开往市中心。",
+          "links": [
+            {
+              "title": "限定性定语从句",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/relative-clauses-defining-relative-clauses"
+            }
+          ]
+        },
+        {
+          "title": "转述别人说的话",
+          "rule": "转述陈述句常用 said；转述一般疑问句常用 asked if／whether，后面用陈述语序。",
+          "example": "She asked if I was free.",
+          "translation": "她问我有没有空。",
+          "links": [
+            {
+              "title": "转述陈述句",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-statements"
+            },
+            {
+              "title": "转述问句",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-questions"
+            }
+          ]
+        },
+        {
+          "title": "用情态动词推测",
+          "rule": "must 表示有较强把握，might／may／could 表示可能，can’t 可表示认为不可能。",
+          "example": "She might be on the bus.",
+          "translation": "她可能在公交车上。",
+          "links": [
+            {
+              "title": "推测练习",
+              "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-deductions-about-present"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "title": "英国文化教育协会完整语法手册",
+    "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference"
+  }
+}

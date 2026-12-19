@@ -1,0 +1,65 @@
+main.shell:not(.home) {
+  max-width: 1050px;
+}
+
+.feature {
+  margin: 0 0 30px;
+}
+
+.feature h2 {
+  font-size: 1.45rem;
+  margin: 0 0 12px;
+}
+
+.feature h3 {
+  font-size: 1.07rem;
+  margin: 0 0 5px;
+}
+
+.feature p {
+  margin: 4px 0 10px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.feature-tile {
+  display: flex;
+  flex-direction: column;
+  background: #fffcf7;
+  border: 1px solid #dbd1c3;
+  border-radius: 9px;
+  padding: 16px;
+}
+
+textarea {
+  font: inherit;
+  border: 1px solid #bdafa0;
+  border-radius: 7px;
+  background: #fffdfa;
+  color: inherit;
+  padding: 9px 12px;
+  width: 100%;
+  resize: vertical;
+}
+
+.archive {
+  border-top: 1px solid #e9dfd2;
+  padding-top: 10px;
+}
+
+.archive summary {
+  cursor: pointer;
+  padding: 7px 1px;
+  color: #592c23;
+  font-weight: 660;
+}
+
+@media (max-width: 680px) {
+  .feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

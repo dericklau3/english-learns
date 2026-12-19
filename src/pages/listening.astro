@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import VoaLessons from '../components/VoaLessons.astro';
+import listening from '../data/listening.json';
+import '../styles/listening.css';
+
+const { level1, level2, extra } = listening;
+const firstLesson = level1.lessons[0];
+const firstAdvancedLesson = level2.lessons[0];
+
+if (!firstLesson || !firstAdvancedLesson) {
+  throw new Error('听力页的 VOA Level 1 和 Level 2 各需要至少一课。');
+}
+---
+
+<Layout title="发音与听力" activities>
+  <main class="shell">
+    <div class="intro">
+      <h1>发音与听力</h1>
+      <p>VOA Let’s Learn English · <a href="#voa-level-1">Level 1</a> · <a href="#voa-level-2">Level 2</a></p>
+    </div>
+    <section class="feature listening-feature" aria-labelledby="american-ipa">
+      <h2 id="american-ipa">美式发音与音标</h2>
+      <p><a href="https://rachelsenglish.com/video-categories/">Rachel’s English · 发音视频课程</a>：到 Sounds 栏看音标、元音、双元音和辅音。可以先听 <i lang="en-US">ship</i> /ɪ/ 和 <i lang="en-US">sheep</i> /i/ 的区别。</p>
+      <p><a href="https://soundsamerican.net/">Sounds American · 美式语音互动图表</a>：练到哪个音，就点哪个音查听。</p>
+    </section>
+    <section id="voa-level-1" class="feature listening-feature">
+      <h2>从第 1 课开始</h2>
+      <p>先听一遍，再对照英文稿，最后挑几句跟读。听完这一课，就看下一课。不必先背音标；碰到老是听混的音，再单独练。</p>
+      <a class="voa-start" href={firstLesson.url}>开始第 1 课：{firstLesson.title}</a>
+    </section>
+    <section aria-label="VOA Level 1 全部课程">
+      <h2>全部 {level1.lessons.length} 课</h2>
+      <VoaLessons level={1} lessons={level1.lessons} />
+      <p><a href={level1.catalog}>查看 VOA 官方课程目录</a></p>
+    </section>
+    <section id="voa-level-2" aria-labelledby="voa-level-2-title">
+      <h2 id="voa-level-2-title">VOA Let’s Learn English · Level 2</h2>
+      <div class="feature listening-feature">
+        <p>继续练美式听力。{level2.lessons.length} 课按顺序排列，复习单独列出。</p>
+        <a class="voa-start" href={firstAdvancedLesson.url}>开始 Level 2 第 1 课：{firstAdvancedLesson.title}</a>
+      </div>
+      <VoaLessons level={2} lessons={level2.lessons} reviews={level2.reviews} />
+      <p><a href={level2.catalog}>查看 VOA Level 2 官方课程目录</a></p>
+    </section>
+    <section class="feature listening-feature" aria-labelledby="next-listening">
+      <h2 id="next-listening">补充听力练习</h2>
+      <ul>
+        {extra.map(({ title, url, description }) => (
+          <li><a href={url}>{title}</a>：{description}</li>
+        ))}
+      </ul>
+      <p>网站使用自己的难度分级；B1/B2 是选材建议，不是官方对应。</p>
+    </section>
+  </main>
+</Layout>

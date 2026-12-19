@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import cards from '../data/resources.json';
+import '../styles/home.css';
+---
+
+<Layout title="英语学习资源">
+  <main class="shell home">
+    <div class="intro">
+      <h1>英语学习资源</h1>
+      <p>按需要选一类，直接打开资料。</p>
+    </div>
+    <section class="grid" aria-label="六类英语资源">
+      {cards.map(({ href, label, title, description, icon, minutes }, index) => (
+        <a class="card" href={href} id={`card-${index + 1}`} aria-label={label}>
+          <div class="badge-row">
+            <span class="num">{String(index + 1).padStart(2, '0')}</span>
+            <span class="duration">{minutes} 分钟</span>
+          </div>
+          <div class="label-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+            <h2>{title}</h2>
+          </div>
+          <p>{description}</p>
+        </a>
+      ))}
+    </section>
+  </main>
+  <script>
+    // 旧版首页的课程书签统一进入语法页，目标地址固定在本站。
+    if (/^#lesson([1-9]|[12]\d|3[0-8])$/.test(location.hash)) {
+      location.replace('grammar.html' + location.hash);
+    }
+  </script>
+</Layout>

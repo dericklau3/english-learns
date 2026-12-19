@@ -1,0 +1,49 @@
+---
+interface Props {
+  level: 1 | 2;
+  lessons: { title: string; url: string }[];
+  reviews?: { start: number; end: number; url: string }[];
+}
+
+const { level, lessons, reviews } = Astro.props;
+const groupSize = 10;
+const blocks: { start: number; end: number; items: Props['lessons'] }[] = [];
+for (let i = 0; i < lessons.length; i += groupSize) {
+  const items = lessons.slice(i, i + groupSize);
+  blocks.push({ start: i + 1, end: i + items.length, items });
+}
+
+const label = (lesson: number) => String(lesson).padStart(2, '0');
+const range = (start: number, end: number) => `第 ${label(start)}–${label(end)} 课`;
+---
+
+{blocks.map(({ start, end, items }) => (
+  <details class="lesson-block" open={start === 1}>
+    <summary>{level === 2 ? 'Level 2 · ' : ''}{range(start, end)}</summary>
+    <ol start={start}>
+      {items.map(({ title, url }, index) => (
+        <li>
+          <a
+            class="voa-lesson"
+            data-lesson={level === 1 ? start + index : undefined}
+            data-level2-lesson={level === 2 ? start + index : undefined}
+            href={url}
+          >
+            <span class="lesson-num">{label(start + index)}</span>
+            <span lang="en">{title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </details>
+))}
+{reviews && reviews.length > 0 && (
+  <details class="lesson-block">
+    <summary>官方复习 · {reviews.length} 组</summary>
+    <ul>
+      {reviews.map(({ start, end, url }) => (
+        <li><a data-level2-review={`${start}-${end}`} href={url}>复习{range(start, end)}</a></li>
+      ))}
+    </ul>
+  </details>
+)}

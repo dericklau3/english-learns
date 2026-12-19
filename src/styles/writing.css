@@ -1,0 +1,68 @@
+#grammar-topics {
+  margin-bottom: 22px;
+}
+
+.topic-group {
+  margin: 8px 0;
+}
+
+.topic-group h3 {
+  font-size: 1rem;
+  margin: 3px 0;
+}
+
+.topic-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.topic-choice {
+  font: inherit;
+  font-size: 0.92rem;
+  color: #693c2f;
+  background: #fffcf7;
+  border: 1px solid #ccbaaa;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.topic-choice[aria-pressed='true'] {
+  background: #773b2b;
+  color: white;
+  border-color: #773b2b;
+}
+
+.handoff {
+  max-width: 720px;
+}
+
+.handoff textarea {
+  display: block;
+  margin: 8px 0 10px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.handoff-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.handoff-actions button {
+  font: inherit;
+  font-weight: 700;
+  background: #773b2b;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+
+.handoff-actions a {
+  padding: 5px 0;
+}

@@ -1,0 +1,45 @@
+.listening-feature {
+  background: #fffcf7;
+  border: 1px solid #ded1c4;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.voa-start {
+  display: inline-block;
+  background: #773b2b;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lesson-block {
+  border-bottom: 1px solid #ded1c4;
+  padding: 6px 0;
+}
+
+.lesson-block summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.lesson-block ol {
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.voa-lesson {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 5px 8px;
+}
+
+.lesson-num {
+  min-width: 2ch;
+  color: #6e5849;
+  font-variant-numeric: tabular-nums;
+}

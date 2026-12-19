@@ -1,0 +1,36 @@
+---
+import type { VocabularyGroup, Word } from '../lib/vocabulary';
+import AudioButton from './AudioButton.astro';
+
+interface Props {
+  entry: Word;
+  audioLabel: VocabularyGroup['audioLabel'];
+}
+
+const { entry: { word, gloss, examples }, audioLabel } = Astro.props;
+const cambridge = 'https://dictionary.cambridge.org';
+const href = /^[a-z]+$/i.test(word)
+  ? `${cambridge}/dictionary/english-chinese-simplified/${word.toLowerCase()}`
+  : `${cambridge}/search/direct/?datasetsearch=english-chinese-simplified&q=${encodeURIComponent(word)}`;
+const label = audioLabel === 'listen'
+  ? `在剑桥词典听 ${word} 的 US 原声`
+  : `在剑桥词典查找 ${word} 的 US 发音`;
+---
+
+<li class="word">
+  <div class="word-line">
+    <a href={href} target="_top">{word}</a>
+    <AudioButton kind="word" text={word} />
+    <a class="original" href={href} target="_top" aria-label={label}>US</a>
+    <span class="gloss">{gloss}</span>
+  </div>
+  <details class="word-example">
+    <summary>例句</summary>
+    {examples.map(({ en, zh }) => (
+      <>
+        <p lang="en-US">{en} <AudioButton kind="sentence" text={en} /></p>
+        <span class="translation">{zh}</span>
+      </>
+    ))}
+  </details>
+</li>

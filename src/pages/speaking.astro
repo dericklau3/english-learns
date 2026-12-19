@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import speaking from '../data/speaking.json';
+import '../styles/speaking.css';
+
+const { categories, instructions, alternateInstructions, opening } = speaking;
+
+function buildPrompt(scenario: { role: string; alternate?: boolean }) {
+  const guidance = scenario.alternate ? alternateInstructions : instructions;
+  return [guidance, scenario.role, opening].join(' ');
+}
+---
+
+<Layout title="开口说英语" activities>
+  <main class="shell">
+    <div class="intro">
+      <h1>开口说英语</h1>
+      <p>找对话示范与开口练习。</p>
+    </div>
+    <section class="feature speaking-feature">
+      <h2>选一个场景做语音陪练</h2>
+      <p>复制提示词，自己粘贴到 <a href="https://chatgpt.com/">ChatGPT 网页</a>。能使用语音时再开启麦克风；本站不会跳转或自动发消息。</p>
+      <nav class="scenario-index" aria-label="场景分类">
+        {categories.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+      </nav>
+      {categories.map(({ id, title, scenarios }) => (
+        <section class="scenario-category" id={id} aria-labelledby={`${id}-title`}>
+          <h3 id={`${id}-title`}>{title}</h3>
+          <div class="feature-grid">
+            {scenarios.map((scenario) => (
+              <article class="feature-tile scenario">
+                <h4>{scenario.title}</h4>
+                <p>{scenario.description}</p>
+                <textarea aria-label={`${scenario.title}提示词`} readonly rows="4">{buildPrompt(scenario)}</textarea>
+                <button type="button" class="copy-role">复制提示词</button>
+                <p class="copy-note" role="status"></p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+  </main>
+  <script src="../scripts/speaking.ts"></script>
+</Layout>

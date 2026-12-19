@@ -1,0 +1,13 @@
+---
+interface Props {
+  links: { title: string; href: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<p>
+  {links.map(({ title, href }, index) => (
+    <>{index > 0 && ' · '}<a href={href}>{title}</a></>
+  ))}
+</p>
