@@ -87,23 +87,21 @@ test('页面使用 CSP，禁止内联样式和事件处理器', () => {
 
 test('所有词条、例句和分组都能在静态页面使用', () => {
   const { nodes, ids } = pages.get('vocabulary.html');
-  const words = vocabulary.flatMap((group) => group.words);
-  const lines = words.flatMap(({ examples }) => examples.map(({ en }) => en));
-  const links = nodes.filter(({ tag, attrs }) => tag === 'a' && attrs.class === 'sound word-sound');
-  assert.equal(links.length, words.length);
-  links.forEach(({ attrs }, i) => {
-    const { word } = words[i];
-    const url = new URL(attrs.href);
-    assert.equal(url.origin, 'https://dictionary.cambridge.org');
-    assert.equal(url.hash, '#:~:text=US');
-    assert.equal(attrs.target, '_blank');
-    assert.match(attrs.rel, /noopener/);
-    if (/^[a-z]+$/i.test(word)) {
-      assert.equal(url.pathname, '/pronunciation/english/' + word.toLowerCase());
-    } else {
-      assert.equal(url.searchParams.get('q'), word);
-    }
-  });
+  const lines = vocabulary.flatMap(({ words }) =>
+    words.flatMap(({ word, examples }) => [word, ...examples.map(({ en }) => en)]),
+  );
+  const speakers = nodes.filter(({ attrs }) => attrs.class === 'sound word-sound');
+  assert.equal(speakers.length, vocabulary.flatMap(({ words }) => words).length);
+  for (const { tag, attrs, node } of speakers) {
+    assert.equal(tag, 'button');
+    assert.equal(attrs.type, 'button');
+    assert.equal(attrs.href, undefined);
+    assert.equal(node.parentNode.tagName, 'div');
+    assert.equal(
+      attrs['data-say'],
+      text(node.parentNode.childNodes.find((el) => el.tagName === 'a')),
+    );
+  }
   for (const { id } of vocabulary) assert.ok(ids.has('g' + id));
   assert.deepEqual(
     nodes
@@ -112,7 +110,7 @@ test('所有词条、例句和分组都能在静态页面使用', () => {
       .filter(Boolean),
     lines,
   );
-  assert.equal(nodes.filter(({ tag }) => tag === 'use').length, lines.length + words.length);
+  assert.equal(nodes.filter(({ tag }) => tag === 'use').length, lines.length);
   assert.equal(nodes.filter(({ tag }) => tag === 'symbol').length, 1);
 });
 

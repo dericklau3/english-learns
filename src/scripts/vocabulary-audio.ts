@@ -1,3 +1,18 @@
+// macOS 的 en-US 列表也包含铃声等特效音色，不能直接使用第一项。
+function americanVoice(engine: SpeechSynthesis) {
+  const voices = engine.getVoices().filter((voice) => /^en[-_]US$/i.test(voice.lang));
+  const natural = voices.filter((voice) =>
+    /Samantha|Ava|Allison|Alex$|Zira|Aria|Jenny|Google US English|Natural|Enhanced|Premium/i.test(
+      voice.name,
+    ),
+  );
+  return (
+    natural.find((voice) => voice.localService) ??
+    voices.find((voice) => voice.default) ??
+    natural[0]
+  );
+}
+
 export function bindSpeech(root: HTMLElement) {
   const status = root.querySelector<HTMLElement>('#audio-status')!;
   let active: HTMLButtonElement | null = null;
@@ -7,7 +22,9 @@ export function bindSpeech(root: HTMLElement) {
   function showStatus(message: string) {
     clearTimeout(timer);
     status.textContent = message;
-    timer = window.setTimeout(() => { status.textContent = ''; }, 4200);
+    timer = window.setTimeout(() => {
+      status.textContent = '';
+    }, 4200);
   }
 
   function speak(button: HTMLButtonElement, text: string) {
@@ -33,8 +50,7 @@ export function bindSpeech(root: HTMLElement) {
       active = button;
       button.classList.add('speaking');
       const line = new SpeechSynthesisUtterance(text);
-      const voices = engine.getVoices().filter((voice) => voice.lang.toLowerCase() === 'en-us');
-      const voice = voices.find((item) => item.localService) ?? voices[0];
+      const voice = americanVoice(engine);
       if (voice) line.voice = voice;
       line.lang = 'en-US';
       line.rate = 0.85;
@@ -46,6 +62,9 @@ export function bindSpeech(root: HTMLElement) {
       onError();
     }
   }
+
+  // 提前请求声音列表，部分浏览器首次调用时异步加载。未就绪时由 lang 指定美音。
+  window.speechSynthesis?.getVoices();
 
   root.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;

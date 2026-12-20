@@ -1,5 +1,5 @@
 .vocabulary [hidden],
-.vocabulary:not(.ready) :is(.interactive, .save-word, .sentence-sound),
+.vocabulary:not(.ready) :is(.interactive, .save-word, .sound),
 .vocabulary .scene-picker,
 .single-group .groups h3,
 #toggle[aria-pressed="true"] svg:first-child,
@@ -242,7 +242,7 @@
 
 .groups h3 a:hover,
 .vocabulary .original:hover,
-.term a[lang]:hover {
+.term a:hover {
   color: var(--green);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -284,7 +284,7 @@
   min-width: 0;
 }
 
-.term a[lang] {
+.term a {
   font-size: 1.13rem;
   font-weight: 620;
   letter-spacing: -0.012em;
@@ -645,7 +645,7 @@
     padding-right: 46px;
     gap: 3px 10px;
   }
-  .term a[lang] {
+  .term a {
     font-size: 1.07rem;
   }
   .gloss {
