@@ -13,6 +13,10 @@ const cambridge = 'https://dictionary.cambridge.org';
 const href = /^[a-z]+$/i.test(word)
   ? `${cambridge}/dictionary/english-chinese-simplified/${word.toLowerCase()}`
   : `${cambridge}/search/direct/?datasetsearch=english-chinese-simplified&q=${encodeURIComponent(word)}`;
+// 短语未必有独立发音页，使用剑桥的原词搜索，避免猜测词条路径。
+const pronunciation = /^[a-z]+$/i.test(word)
+  ? `${cambridge}/pronunciation/english/${word.toLowerCase()}`
+  : href;
 const label = audioLabel === 'listen'
   ? `在剑桥词典听 ${word} 的 US 原声`
   : `在剑桥词典查找 ${word} 的 US 发音`;
@@ -22,16 +26,27 @@ const label = audioLabel === 'listen'
   <div class="word-line">
     <div class="term">
       <a href={href} target="_top" lang="en">{word}</a>
-      <AudioButton kind="word" text={word} />
+      <a
+        class="sound word-sound"
+        href={pronunciation + '#:~:text=US'}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={label + '（新标签页）'}
+        aria-label={label + '（新标签页）'}
+      >
+        <svg width="17" height="17" aria-hidden="true" focusable="false">
+          <use href="#speaker-icon" />
+        </svg>
+      </a>
     </div>
     <span class="gloss">{gloss}</span>
-    <a class="original" href={href} target="_top" aria-label={label} title="打开剑桥词典">词典</a>
+    <a class="original" href={href} target="_top" aria-label={`在剑桥词典查阅 ${word}`} title="打开剑桥词典">词典</a>
   </div>
   <details class="word-example">
     <summary>例句</summary>
     {examples.map(({ en, zh }) => (
       <>
-        <p lang="en-US">{en} <AudioButton kind="sentence" text={en} /></p>
+        <p lang="en-US">{en} <AudioButton text={en} /></p>
         <span class="translation">{zh}</span>
       </>
     ))}

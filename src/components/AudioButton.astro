@@ -1,16 +1,15 @@
 ---
 interface Props {
-  kind: 'word' | 'sentence';
   text: string;
 }
 
-const { kind, text } = Astro.props;
-const label = kind === 'word' ? `朗读 ${text}` : '朗读例句';
+const { text } = Astro.props;
+const label = '朗读例句';
 ---
 
 <button
   type="button"
-  class={`sound ${kind}-sound`}
+  class="sound sentence-sound"
   data-say={text}
   aria-label={label}
   title={label}
