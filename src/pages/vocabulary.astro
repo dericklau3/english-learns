@@ -1,64 +1,120 @@
 ---
-import Layout from '../layouts/BaseLayout.astro';
+import Layout from '../layouts/DetailLayout.astro';
+import Icon from '../components/Icon.astro';
 import WordCard from '../components/WordCard.astro';
 import { vocabulary, wordCount } from '../lib/vocabulary';
 import '../styles/vocabulary.css';
 
-const first = vocabulary[0]!;
 const total = wordCount.toLocaleString('en-US');
-const sameSize = vocabulary.every(({ words }) => words.length === first.words.length);
 const groupNumber = (id: number) => String(id).padStart(2, '0');
-const shortcuts = [
-  { id: first.id, action: '到' },
-  { id: 61, action: '继续' },
-  { id: 101, action: '到' },
-].filter(({ id }) => vocabulary.some((group) => group.id === id));
 ---
 
-<Layout title={`日常英语常用词表 · ${total} 词`}>
-  <header>
-    <nav class="back-bar">
-      <a class="back-link" href="./">返回英语学习资源</a>
-      <b>English Learns</b>
-    </nav>
-  </header>
-  <svg class="audio-icons" width="0" height="0" aria-hidden="true" focusable="false">
-    <symbol id="speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" />
-      <path d="M15 9a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12" />
-    </symbol>
-  </svg>
-  <main>
-    <h1>日常英语常用词表</h1>
-    <p>按日常场景练词汇。点单词旁的小喇叭听单词，展开例句后，也可以点例句旁的小喇叭。用的是浏览器或设备的英语合成语音（设置为美式英语 en-US，具体音色由设备提供），不是词典原音，也不会使用麦克风。「US」会打开剑桥词典网页；有录音的词条可点 US 旁的扬声器；没有时，用本页的小喇叭。想看用法就展开词下的「例句」。</p>
-    <div class="scene-intro">
-      <strong>{vocabulary.length} 组，{sameSize ? `每组 ${first.words.length}` : `共 ${total}`} 词</strong>
-      <p>第一次打开，直接从第 {groupNumber(first.id)} 组「{first.scene}」开始；也可以按词或场景搜索。</p>
-      {shortcuts.map(({ id, action }, index) => (
-        <>{index > 0 && ' '}<a href={`#g${id}`}>{action}第 {groupNumber(id)} 组</a></>
-      ))}
+<Layout title="复习与词汇">
+  <main class="shell page vocabulary" id="saved">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Vocabulary</p>
+        <h1>复习与词汇</h1>
+        <p class="subtitle">从 {vocabulary.length} 个生活场景出发，听读 {total} 个常用词和短语。</p>
+      </div>
+      <div class="v-tools interactive">
+        <div class="v-search">
+          <Icon name="search" size={19} />
+          <input type="search" id="query" placeholder="查词、释义、例句或场景" aria-label="搜索全部词汇" />
+          <button id="clear-query" class="icon-btn" type="button" aria-label="清空搜索" hidden>
+            <Icon name="close" size={17} />
+          </button>
+        </div>
+        <a href="#saved" class="btn saved-link">
+          <Icon name="bookmark" size={18} />生词本<span id="saved-count">0</span>
+        </a>
+        <a href={`#g${vocabulary[0]!.id}`} class="btn return-link" hidden>
+          <Icon name="arrow-left" size={17} />返回词表
+        </a>
+      </div>
     </div>
-    <div class="toolbar tools">
-      <input type="search" id="query" placeholder="查英文、中文或场景" aria-label="查英文、中文或场景" />
-      <button id="toggle" type="button" aria-pressed="false">隐藏中文</button>
+
+    <svg class="audio-icons" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" />
+        <path d="M15 9a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12" />
+      </symbol>
+    </svg>
+    <noscript><p>可直接浏览以下词组、展开例句和查词。启用 JavaScript 后还可以搜索、朗读和收藏。</p></noscript>
+
+    <div class="study-layout">
+      <aside class="scene-panel panel">
+        <div class="scene-caption"><Icon name="list" size={19} />场景目录<span>{vocabulary.length} 组</span></div>
+        <nav class="scene-list" aria-label="按场景选词">
+          {vocabulary.map(({ id, scene }) => (
+            <a href={`#g${id}`}><span>{groupNumber(id)}</span>{scene}</a>
+          ))}
+        </nav>
+      </aside>
+      <label class="scene-picker interactive">
+        <Icon name="list" size={18} />
+        <select id="scene-select" aria-label="选择学习场景">
+          <option value="" disabled>选择学习场景</option>
+          {vocabulary.map(({ id, scene }) => <option value={`g${id}`}>{groupNumber(id)} · {scene}</option>)}
+        </select>
+        <Icon name="chevron-down" size={17} />
+      </label>
+
+      <div class="study-body">
+        <section class="panel word-panel" aria-label="词汇学习">
+          <div class="study-toolbar interactive">
+            <div class="study-title">
+              <span id="group-number"></span>
+              <h2 id="group-title"></h2>
+              <span id="count" role="status"></span>
+            </div>
+            <button type="button" class="btn" id="toggle" aria-pressed="false">
+              <Icon name="eye-off" size={17} /><Icon name="eye" size={17} /><span>隐藏中文</span>
+            </button>
+          </div>
+          <p id="audio-status" role="status"></p>
+          <div class="groups">
+            {vocabulary.map(({ id, scene, audioLabel, words }) => (
+              <article id={`g${id}`} data-scene={scene} aria-label={scene}>
+                <h3>
+                  <a href={`#g${id}`}>第 {groupNumber(id)} 组 · {scene}<Icon name="chevron-right" size={15} /></a>
+                </h3>
+                <ol>
+                  {words.map((entry, index) => (
+                    <WordCard entry={entry} audioLabel={audioLabel} id={`g${id}-w${index + 1}`} />
+                  ))}
+                </ol>
+              </article>
+            ))}
+          </div>
+          <div id="no-results" class="word-empty" hidden>
+            <Icon name="search" size={28} />
+            <h3>没有找到匹配的词</h3>
+            <p>试试更短的关键词，或搜索中文释义。</p>
+            <button type="button" class="btn" id="reset-search">清空搜索</button>
+          </div>
+          <div id="no-saved" class="word-empty" hidden>
+            <Icon name="bookmark" size={28} />
+            <h3>生词本还是空的</h3>
+            <p>点词条右侧的书签，就能把想复习的词留在这里。</p>
+            <a class="btn primary resume-link" href={`#g${vocabulary[0]!.id}`}>去学单词<Icon name="arrow-right" size={16} /></a>
+          </div>
+          <div class="word-pager interactive">
+            <button type="button" class="btn" id="prev-group"><Icon name="arrow-left" size={17} />上一组</button>
+            <span id="position"></span>
+            <button type="button" class="btn primary" id="next-group">下一组<Icon name="arrow-right" size={17} /></button>
+          </div>
+        </section>
+        <details class="v-notes">
+          <summary>关于词表、发音和收藏<Icon name="chevron-down" size={15} /></summary>
+          <p>点击单词或例句旁的扬声器听美式英语合成语音。音色由设备或浏览器提供，可能使用在线语音服务，不会使用麦克风。</p>
+          <p>点击单词或「词典」可查阅剑桥词典，有录音的词条可点 US 旁的扬声器听原声。收藏和上次学习的组号仅保存在当前浏览器中。</p>
+          <p>这些词按生活场景编排，不是考试清单。也可查阅 <a href="https://www.oxfordlearnersdictionaries.com/about/wordlists/oxford3000-5000" target="_top">Oxford 3000／5000 词表说明</a>。</p>
+        </details>
+      </div>
     </div>
-    <p id="audio-status" role="status"></p>
-    <p id="count" role="status">{vocabulary.length} 组 · {total} 词</p>
-    <div class="groups">
-      {vocabulary.map(({ id, scene, audioLabel, words }) => (
-        <article id={`g${id}`} data-scene={scene}>
-          <h2><small>{groupNumber(id)}</small> {scene}</h2>
-          <ol>
-            {words.map((entry) => <WordCard entry={entry} audioLabel={audioLabel} />)}
-          </ol>
-        </article>
-      ))}
-    </div>
-    <footer>
-      这些词按生活场景独立编排，不是全部英语词汇或考试清单。想继续扩展，可以查阅{' '}
-      <a href="https://www.oxfordlearnersdictionaries.com/about/wordlists/oxford3000-5000" target="_top">Oxford 3000／5000 词表说明</a>。
-    </footer>
+    <p id="save-status" role="status"></p>
   </main>
   <script src="../scripts/vocabulary.ts"></script>
 </Layout>

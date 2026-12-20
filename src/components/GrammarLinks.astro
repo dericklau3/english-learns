@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   links: { title: string; href: string }[];
 }
@@ -6,8 +8,8 @@ interface Props {
 const { links } = Astro.props;
 ---
 
-<p>
-  {links.map(({ title, href }, index) => (
-    <>{index > 0 && ' · '}<a href={href}>{title}</a></>
+<div class="grammar-links">
+  {links.map(({ title, href }) => (
+    <a href={href}>{title}<Icon name="arrow-up-right" size={14} /></a>
   ))}
-</p>
+</div>

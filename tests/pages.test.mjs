@@ -138,3 +138,24 @@ test('语法主题顺序与写作练习一致，口语提示和听力课程完�
     [...listening.level1.lessons, ...listening.level2.lessons].map(({ url }) => url),
   );
 });
+
+test('六个详情页共用模块导航，首页保持独立', () => {
+  const home = pages.get('index.html').nodes;
+  const cards = home.filter(({ attrs }) => attrs.class === 'card').map(({ attrs }) => attrs.href);
+  assert.equal(cards.length, 6);
+  assert.ok(!home.some(({ attrs }) => attrs.id === 'sections'));
+  for (const file of cards) {
+    const { nodes } = pages.get(file);
+    const nav = nodes.find(({ attrs }) => attrs.id === 'sections');
+    const links = [...elements(nav.node)].filter((node) => node.tagName === 'a');
+    assert.deepEqual(
+      links.map((link) => link.attrs.find(({ name }) => name === 'href').value),
+      cards,
+    );
+    assert.deepEqual(
+      nodes.filter(({ attrs }) => attrs['aria-current'] === 'page').map(({ attrs }) => attrs.href),
+      [file],
+    );
+    assert.ok(nodes.some(({ attrs }) => attrs.class === 'home-link' && attrs.href === './'));
+  }
+});

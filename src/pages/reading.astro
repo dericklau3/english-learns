@@ -1,25 +1,72 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/DetailLayout.astro';
+import Icon from '../components/Icon.astro';
 import { main, extra } from '../data/reading.json';
+import '../styles/reading.css';
+
+const levels = [
+  ['A1', '入门', '从菜单、时刻表和简短消息里找出关键信息。'],
+  ['A2', '初级', '阅读邮件、邀请函和通知，弄清时间、地点和要求。'],
+  ['B1', '中级', '读旅行指南、广告和书评，概括文章的主要内容。'],
+  ['B2', '中高级', '阅读报道和评论，分辨事实与作者的观点。'],
+  ['C1', '高级', '阅读人物传记与专题长文，梳理论点和论据。'],
+];
 ---
 
-<Layout title="阅读与复习" activities>
-  <main class="shell">
-    <div class="intro">
-      <h1>阅读与复习</h1>
-      <p>按话题找短文和理解练习。</p>
+<Layout title="阅读与复习">
+  <main class="shell page">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Reading</p>
+        <h1>阅读与复习</h1>
+        <p class="subtitle">按难度选一篇短文，读完后在原站完成理解练习。</p>
+      </div>
+      <a class="btn" href={main.url} target="_blank" rel="noopener noreferrer">
+        <Icon name="book" size={18} /> 全部阅读材料 <Icon name="arrow-up-right" size={16} />
+      </a>
     </div>
-    <section class="feature reading-feature">
-      <h2>按难度读短文</h2>
-      <p>主教材：<a href={main.url}>{main.title}</a>。{main.description}</p>
-    </section>
-    <section class="feature reading-feature" aria-labelledby="reading-extra">
-      <h2 id="reading-extra">补充阅读练习</h2>
-      <ul>
-        {extra.map(({ url, title, description }) => (
-          <li><a href={url}>{title}</a>：{description}</li>
+    <div class="reading-layout">
+      <section class="panel reading-levels">
+        <h2>分级阅读</h2>
+        <p>{main.title}</p>
+        {levels.map(([level, title, description]) => (
+          <a href={main.url + '/' + level.toLowerCase()} target="_blank" rel="noopener noreferrer">
+            <span class="level-code">{level}</span>
+            <span><strong>{title}</strong><span class="level-description">{description}</span></span>
+            <Icon name="arrow-up-right" size={18} />
+          </a>
         ))}
-      </ul>
-    </section>
+      </section>
+      <aside class="reading-side">
+        <section class="reading-note">
+          <svg viewBox="0 0 140 108" fill="none" aria-hidden="true">
+            <ellipse cx="70" cy="94" rx="62" ry="6" fill="#c7dfd0" />
+            <path d="M104 68q-1-33 15-51M110 51q7-12 21-15" stroke="#416b56" stroke-width="2"/>
+            <path d="M109 42Q84 36 91 15q18 7 18 27M115 25q-2-21 17-22-2 19-17 22M112 50q13-23 26-15-5 15-26 15" fill="#6baa88"/>
+            <path d="M93 56h31l-4 31H98z" fill="#dd8855"/>
+            <rect x="90" y="54" width="37" height="8" rx="3" fill="#b95f3e"/>
+            <g transform="rotate(-8 60 64)">
+              <path d="M10 30q29-6 48 7 25-11 48-5v60q-23-6-48 4-26-13-48-7Z" fill="#195b50"/>
+              <path d="M16 24q27-4 42 9 19-11 42-8v59q-20-4-42 7-18-13-42-9Z" fill="#fffdf3"/>
+              <path d="M58 33q19-11 42-8v59q-20-4-42 7Z" fill="#f7e8c8"/>
+              <path d="M26 42q13-1 23 5M26 53q13-1 23 5M26 64q13-1 18 3M68 46q10-5 22-5M68 57q10-5 22-5M68 68q10-5 14-4" stroke="#bda988" stroke-width="3" stroke-linecap="round"/>
+              <path d="M78 26l10-2v26l-5-4-5 6Z" fill="#e6854d"/>
+            </g>
+            <path d="M24 1q1 11 11 12-10 1-11 12-1-11-11-12Q23 12 24 1" fill="#e6a542"/>
+          </svg>
+          <h2>读完再复述</h2>
+          <p>合上原文，用一句英语说出大意。再回到文章里找两处细节，看看有没有遗漏。</p>
+        </section>
+        <section class="panel reading-more" aria-labelledby="reading-extra">
+          <h2 id="reading-extra">补充阅读练习</h2>
+          {extra.map(({ url, title, description }) => (
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              <strong>{title} <Icon name="arrow-up-right" size={17} /></strong>
+              <span class="level-description">{description}</span>
+            </a>
+          ))}
+        </section>
+      </aside>
+    </div>
   </main>
 </Layout>

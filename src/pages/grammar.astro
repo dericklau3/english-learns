@@ -1,61 +1,99 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/DetailLayout.astro';
+import Icon from '../components/Icon.astro';
 import GrammarLinks from '../components/GrammarLinks.astro';
 import grammar from '../data/grammar.json';
+import { numberTopics } from '../lib/grammar';
 import '../styles/grammar.css';
 
-const { sources, tutorials, groups, reference } = grammar;
+const { sources, tutorials, reference } = grammar;
+const groups = numberTopics(grammar.groups);
 ---
 
-<Layout title="语法" activities>
-  <main class="shell">
-    <div class="intro">
-      <h1>语法</h1>
-      <p>按问题查语法：每张卡都有一条规则、中英例句和原站练习。</p>
+<Layout title="语法">
+  <main class="shell page">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Grammar</p>
+        <h1>语法</h1>
+        <p class="subtitle">看懂一条规则，读一组中英例句，再动笔练一句。</p>
+      </div>
+      <a class="btn" href={reference.href} title={reference.title}>
+        <Icon name="book" size={18} /> 完整语法手册 <Icon name="arrow-up-right" size={16} />
+      </a>
     </div>
 
-    <section class="tutorial" id="tutorials">
-      <h2>常用语法教程</h2>
-      <p>中文先听懂，英文再做题。不用一次看完，可按下面顺序选一项。</p>
-      <div class="tutorial-sources">
-        {sources.map(({ label, title, href, description }) => (
-          <p><strong>{label}：</strong><a href={href}>{title}</a>。{description}</p>
+    <div class="grammar-layout">
+      <nav class="panel grammar-nav" aria-label="语法主题">
+        <h2>主题目录</h2>
+        {groups.map(({ id, title, topics }) => (
+          <a href={`#${id}`}>{title}<span>{topics.length}</span></a>
         ))}
+        <a href="#tutorials"><Icon name="book" size={17} />常用语法教程</a>
+      </nav>
+
+      <div class="grammar-content">
+        {groups.map(({ id, title, topics }, index) => (
+          <section class="grammar-section" id={id} aria-labelledby={`${id}-title`}>
+            <h2 id={`${id}-title`}>{title}</h2>
+            {topics.map((topic) => (
+              <article class="panel grammar-lesson" id={topic.id} tabindex="-1">
+                <h3 data-number={String(topic.number).padStart(2, '0')}>{topic.title}</h3>
+                <p class="grammar-rule">{topic.rule}</p>
+                <div class="grammar-example">
+                  <p lang="en">{topic.example}</p>
+                  <p>{topic.translation}</p>
+                </div>
+                <footer>
+                  <GrammarLinks links={topic.links} />
+                  <a class="grammar-practice" href={`writing.html#${topic.id}`}>
+                    练习写作 <Icon name="arrow-right" size={16} />
+                  </a>
+                </footer>
+              </article>
+            ))}
+            <div class="grammar-next">
+              <a class="btn" href={`#${groups[index + 1]?.id ?? 'tutorials'}`}>
+                {groups[index + 1] ? `下一组 · ${groups[index + 1].title}` : '常用语法教程'}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </section>
+        ))}
+
+        <section class="grammar-section" id="tutorials" aria-labelledby="tutorials-title">
+          <h2 id="tutorials-title">常用语法教程</h2>
+          <div class="panel grammar-guides">
+            <p>中文先听懂，英文再做题。不用一次看完，可按下面顺序选一项。</p>
+            <div class="grammar-sources">
+              {sources.map(({ label, title, href, description }) => (
+                <div>
+                  <span>{label}</span>
+                  <a href={href}>{title} <Icon name="arrow-up-right" size={15} /></a>
+                  <p>{description}</p>
+                </div>
+              ))}
+            </div>
+            <ol class="tutorial-steps">
+              {tutorials.map(({ title, description, links }, index) => (
+                <li>
+                  <details open={index === 0}>
+                    <summary>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      {title}
+                      <Icon name="chevron-down" size={18} />
+                    </summary>
+                    <p>{description}</p>
+                    <GrammarLinks links={links} />
+                  </details>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
       </div>
-      <ol class="tutorial-order">
-        {tutorials.map(({ title, description, links }) => (
-          <li>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <GrammarLinks links={links} />
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <nav class="grammar-nav" aria-label="语法主题">
-      {groups.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
-    </nav>
-
-    {groups.map(({ id, title, topics }) => (
-      <section class="grammar-group" id={id}>
-        <h2>{title}</h2>
-        <div class="grammar-grid">
-          {topics.map((topic) => (
-            <article>
-              <h3>{topic.title}</h3>
-              <p>{topic.rule}</p>
-              <p class="gex">
-                <strong lang="en">{topic.example}</strong><br />
-                <span>{topic.translation}</span>
-              </p>
-              <GrammarLinks links={topic.links} />
-            </article>
-          ))}
-        </div>
-      </section>
-    ))}
-
-    <p><a href={reference.href}>{reference.title}</a></p>
+    </div>
   </main>
+
+  <script src="../scripts/grammar.ts"></script>
 </Layout>

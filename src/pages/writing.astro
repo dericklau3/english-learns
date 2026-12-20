@@ -1,48 +1,119 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/DetailLayout.astro';
+import Icon from '../components/Icon.astro';
 import grammar from '../data/grammar.json';
-import { writingPrompt } from '../lib/grammar';
+import { numberTopics, writingPrompt } from '../lib/grammar';
 import '../styles/writing.css';
 
-const { groups } = grammar;
+const groups = numberTopics(grammar.groups);
 const firstTopic = groups[0]?.topics[0];
 if (!firstTopic) throw new Error('grammar.json 的首个分组至少需要一个语法主题。');
 ---
 
-<Layout title="造句与翻译" activities>
-  <main class="shell">
-    <div class="intro">
-      <h1>造句与翻译</h1>
-      <p>在 ChatGPT 网页里练习。选好语法主题，复制提示词，再到 ChatGPT 网页手动粘贴。</p>
+<Layout title="造句与翻译">
+  <main class="shell page">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Writing</p>
+        <h1>造句与翻译</h1>
+        <p class="subtitle">选一个语法点，试着把中文译成英文，再对照例句。</p>
+      </div>
+      <button class="btn" id="random-topic" type="button" hidden>
+        <Icon name="shuffle" size={18} /> 随机选题
+      </button>
     </div>
 
-    <section id="grammar-topics" aria-label="语法主题">
-      <h2>选一个主题</h2>
-      <p>顺序与语法页一致。选中后，下方提示词会自动带上该主题；本站不会跳转或发送。</p>
-      {groups.map(({ title, topics }) => (
-        <div class="topic-group">
-          <h3>{title}</h3>
-          <div class="topic-picks">
-            {topics.map((topic) => (
-              <button
-                class="topic-choice"
-                type="button"
-                aria-pressed={topic === firstTopic ? 'true' : 'false'}
-              >{topic.title}</button>
-            ))}
-          </div>
+    <div class="writing-layout">
+      <aside class="panel writing-picker" id="grammar-topics" aria-label="语法主题" hidden>
+        <h2>语法主题</h2>
+        <button id="topic-toggle" aria-expanded="false" aria-controls="topic-list" type="button">
+          <Icon name="list" size={18} /> 切换语法主题 <Icon name="chevron-down" size={18} />
+        </button>
+        <div id="topic-list">
+          {groups.map(({ title, topics }) => (
+            <section>
+              <h3>{title}</h3>
+              {topics.map((topic) => (
+                <button
+                  class="topic-choice"
+                  type="button"
+                  id={topic.id}
+                  data-sentence={topic.translation}
+                  data-answer={topic.example}
+                  aria-pressed={topic === firstTopic ? 'true' : 'false'}
+                  aria-controls="writing-exercise"
+                >
+                  {topic.title}<Icon name="check" size={16} />
+                </button>
+              ))}
+            </section>
+          ))}
         </div>
-      ))}
-    </section>
+      </aside>
 
-    <div class="feature handoff">
-      <label for="prompt"><strong>提示词</strong></label>
-      <textarea id="prompt" rows="6" readonly>{writingPrompt(firstTopic.title)}</textarea>
-      <div class="handoff-actions">
-        <button type="button" id="copy-prompt">复制提示词</button>
-        <a href="https://chatgpt.com/">打开 ChatGPT 网页</a>
+      <noscript>
+        <aside class="panel writing-fallback">
+          <h2>更多练习</h2>
+          {groups.flatMap(({ topics }) => topics).slice(1).map((topic) => (
+            <details>
+              <summary>{topic.title}</summary>
+              <p>{topic.translation}</p>
+              <p lang="en">{topic.example}</p>
+              <p>{writingPrompt(topic.title)}</p>
+            </details>
+          ))}
+        </aside>
+      </noscript>
+
+      <div class="writing-workspace">
+        <section class="panel writing-exercise" id="writing-exercise" aria-labelledby="exercise-title">
+          <div class="exercise-heading">
+            <h2 id="exercise-title" aria-live="polite">{firstTopic.title}</h2>
+            <a id="grammar-link" href={`grammar.html#${firstTopic.id}`}>
+              查看语法 <Icon name="arrow-up-right" size={15} />
+            </a>
+          </div>
+          <div class="writing-question">
+            <span>中译英</span>
+            <p id="writing-sentence">{firstTopic.translation}</p>
+          </div>
+          <div class="draft-heading">
+            <label for="writing-draft">我的译文</label>
+            <p id="draft-note">切换主题会保留草稿，刷新后清空。</p>
+          </div>
+          <textarea
+            id="writing-draft"
+            rows="3"
+            lang="en"
+            autocomplete="off"
+            placeholder="在这里写下你的英文句子…"
+            aria-describedby="draft-note"
+          ></textarea>
+          <details id="writing-answer">
+              <summary>
+                <Icon name="eye" size={17} />
+                <span>查看参考例句</span><span>收起参考例句</span>
+                <Icon name="chevron-down" size={16} />
+              </summary>
+              <p lang="en" id="answer-text">{firstTopic.example}</p>
+          </details>
+        </section>
+
+        <section class="panel writing-handoff" aria-labelledby="handoff-title">
+          <h2 id="handoff-title">继续练习</h2>
+          <p>复制当前主题的提示词，再到 ChatGPT 网页手动粘贴。提示词不包含你的译文。</p>
+          <textarea id="prompt" aria-label="练习提示词" rows="4" readonly>{writingPrompt(firstTopic.title)}</textarea>
+          <div class="writing-actions">
+            <button class="btn primary" type="button" id="copy-prompt" hidden>
+              <Icon name="copy" size={17} /> 复制提示词
+            </button>
+            <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+              打开 ChatGPT <Icon name="arrow-up-right" size={16} />
+            </a>
+            <span id="copy-status" role="status"></span>
+          </div>
+        </section>
       </div>
-      <p id="copy-status" role="status"></p>
     </div>
   </main>
 

@@ -1,0 +1,44 @@
+---
+const paths = {
+  search: 'M16 16l5 5M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 0 1 15 0',
+  'chevron-down': 'm6 9 6 6 6-6',
+  'chevron-right': 'm9 6 6 6-6 6',
+  'chevron-left': 'm15 6-6 6 6 6',
+  'chevron-up': 'm6 15 6-6 6 6',
+  check: 'm4 12 5 5L20 6',
+  close: 'M6 6l12 12M18 6 6 18',
+  'arrow-right': 'M4 12h16m-7-7 7 7-7 7',
+  'arrow-left': 'M20 12H4m7-7-7 7 7 7',
+  'arrow-up-right': 'M6 18 18 6M7 6h11v11',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  'eye-off': 'M3 3l18 18M9.5 5.3C17 3.7 22 12 22 12a16 16 0 0 1-3 4m-3 2a10 10 0 0 1-4 1C5.5 19 2 12 2 12a18 18 0 0 1 4-5m4 3a3 3 0 0 0 4 4',
+  bookmark: 'M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z',
+  list: 'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',
+  shuffle: 'M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-2.5m6-7Q17 6 19 6h2m-3-3 3 3-3 3',
+  book: 'M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  play: 'M6 4.8a1 1 0 0 1 1.5-.9l12 7.2a1 1 0 0 1 0 1.8l-12 7.2a1 1 0 0 1-1.5-.9Z',
+  volume: 'M11 5 6 9H3v6h3l5 4zM15 9a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12',
+  menu: 'M3 6h18M3 12h18M3 18h18',
+  copy: 'M9 9h12v12H9zM15 5V3H3v12h2',
+  headphones: 'M3 14v-2a9 9 0 1 1 18 0v2M3 13h5v7H5a2 2 0 0 1-2-2zM21 13h-5v7h3a2 2 0 0 0 2-2z',
+  message: 'M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-6 4v-4q-2-.7-2-3V7a3 3 0 0 1 3-3ZM8 9h8M8 13h5',
+  pen: 'M4 16 16 4q1-1 2 0l2 2q1 1 0 2L8 20l-5 1 1-5ZM14 6l4 4',
+  grammar: 'M4 5h16M4 12h12M4 19h8',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  home: 'M3 10 12 3l9 7v10H3zM10 20v-7h4v7',
+};
+
+interface Props {
+  name: keyof typeof paths;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size} height={size} viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+  class:list={['icon', className]} aria-hidden="true" focusable="false"
+><path d={paths[name]} /></svg>

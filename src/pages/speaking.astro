@@ -1,9 +1,18 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/DetailLayout.astro';
+import Icon from '../components/Icon.astro';
 import speaking from '../data/speaking.json';
 import '../styles/speaking.css';
 
-const { categories, instructions, alternateInstructions, opening } = speaking;
+const { instructions, alternateInstructions, opening } = speaking;
+let sceneNumber = 0;
+const categories = speaking.categories.map((category) => ({
+  ...category,
+  scenarios: category.scenarios.map((scenario) => ({
+    ...scenario,
+    id: `scenario-${++sceneNumber}`,
+  })),
+}));
 
 function buildPrompt(scenario: { role: string; alternate?: boolean }) {
   const guidance = scenario.alternate ? alternateInstructions : instructions;
@@ -11,35 +20,85 @@ function buildPrompt(scenario: { role: string; alternate?: boolean }) {
 }
 ---
 
-<Layout title="开口说英语" activities>
-  <main class="shell">
-    <div class="intro">
-      <h1>开口说英语</h1>
-      <p>找对话示范与开口练习。</p>
+<Layout title="开口说英语">
+  <main class="shell page speaking-page">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Speaking</p>
+        <h1>开口说英语</h1>
+        <p class="subtitle">选一个生活场景，和 ChatGPT 练一段英语对话。</p>
+      </div>
+      <button class="btn" id="shuffle-scene" type="button" hidden>
+        <Icon name="shuffle" size={17} /> 随机场景
+      </button>
     </div>
-    <section class="feature speaking-feature">
-      <h2>选一个场景做语音陪练</h2>
-      <p>复制提示词，自己粘贴到 <a href="https://chatgpt.com/">ChatGPT 网页</a>。能使用语音时再开启麦克风；本站不会跳转或自动发消息。</p>
-      <nav class="scenario-index" aria-label="场景分类">
-        {categories.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+
+    <div class="speaking-layout">
+      <nav class="panel scenario-index" aria-label="场景分类">
+        <h2>场景分类 <span>{sceneNumber} 个场景</span></h2>
+        {categories.map(({ id, title, scenarios }, index) => (
+          <a href={`#${id}`}>
+            <span class="category-number">{String(index + 1).padStart(2, '0')}</span>
+            {title}
+            <span class="category-size">{scenarios.length}</span>
+          </a>
+        ))}
       </nav>
-      {categories.map(({ id, title, scenarios }) => (
-        <section class="scenario-category" id={id} aria-labelledby={`${id}-title`}>
-          <h3 id={`${id}-title`}>{title}</h3>
-          <div class="feature-grid">
-            {scenarios.map((scenario) => (
-              <article class="feature-tile scenario">
-                <h4>{scenario.title}</h4>
-                <p>{scenario.description}</p>
-                <textarea aria-label={`${scenario.title}提示词`} readonly rows="4">{buildPrompt(scenario)}</textarea>
-                <button type="button" class="copy-role">复制提示词</button>
-                <p class="copy-note" role="status"></p>
+      <label class="panel category-picker" hidden>
+        选择分类
+        <select id="category-select">
+          {categories.map(({ id, title, scenarios }) => (
+            <option value={id}>{title}（{scenarios.length}）</option>
+          ))}
+        </select>
+        <Icon name="chevron-down" size={18} />
+      </label>
+
+      <div class="panel speaking-practice">
+        <div class="practice-top">
+          <h2>选择场景</h2>
+          <div class="scene-stepper" hidden>
+            <span id="scene-position" aria-live="polite"></span>
+            <button class="icon-btn" type="button" id="prev-scene" aria-label="上一个场景">
+              <Icon name="chevron-left" size={17} />
+            </button>
+            <button class="icon-btn" type="button" id="next-scene" aria-label="下一个场景">
+              <Icon name="chevron-right" size={17} />
+            </button>
+          </div>
+        </div>
+
+        {categories.map(({ id, title, scenarios }) => (
+          <section class="scenario-category" id={id} aria-labelledby={`${id}-title`}>
+            <h3 id={`${id}-title`}>{title}</h3>
+            <nav aria-label={`${title}的场景`} class="scene-choices">
+              {scenarios.map((scene) => <a href={`#${scene.id}`}>{scene.title}</a>)}
+            </nav>
+            {scenarios.map((scene) => (
+              <article class="scenario" id={scene.id}>
+                <div class="scene-brief">
+                  <h3>{scene.title}</h3>
+                  <p>{scene.description}</p>
+                </div>
+                <label for={`prompt-${scene.id}`}>对话提示词</label>
+                <textarea id={`prompt-${scene.id}`} aria-label={`${scene.title}提示词`} readonly rows="6">{buildPrompt(scene)}</textarea>
               </article>
             ))}
-          </div>
-        </section>
-      ))}
-    </section>
+          </section>
+        ))}
+
+        <div class="speaking-actions">
+          <button type="button" class="btn primary copy-role" hidden>
+            <Icon name="copy" size={17} /> 复制提示词
+          </button>
+          <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+            打开 ChatGPT <Icon name="arrow-up-right" size={17} />
+          </a>
+        </div>
+        <p class="copy-note" role="status"></p>
+        <p class="practice-tip">把提示词粘贴到 ChatGPT，开启语音对话后开始练习。本站不会自动发送消息或使用麦克风。</p>
+      </div>
+    </div>
   </main>
   <script src="../scripts/speaking.ts"></script>
 </Layout>
