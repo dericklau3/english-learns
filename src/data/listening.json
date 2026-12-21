@@ -369,37 +369,6 @@
       "title": "美式发音",
       "items": [
         {
-          "title": "Pronuncian",
-          "description": "从美式音标表开始。点开单个音看读法、听例词，也能查重音和连读。",
-          "url": "https://pronuncian.com/sounds",
-          "links": [
-            {
-              "title": "相似元音对照",
-              "url": "https://pronuncian.com/minimal-pairs",
-              "id": "ear-training"
-            },
-            {
-              "title": "音节与重音入门",
-              "url": "https://pronuncian.com/introduction-to-syllable-stress",
-              "id": "word-stress"
-            },
-            {
-              "title": "句子重音",
-              "url": "https://pronuncian.com/introduction-to-sentence-stress"
-            },
-            {
-              "title": "英语连读入门",
-              "url": "https://pronuncian.com/introduction-to-linking",
-              "id": "linking"
-            },
-            {
-              "title": "美式发音播客",
-              "url": "https://pronuncian.com/podcasts"
-            }
-          ],
-          "id": "american-ipa"
-        },
-        {
           "title": "Rachel’s English",
           "description": "跟真人视频看口型和舌位。主入口是元音合集，辅音和整句读法在下方。",
           "url": "https://rachelsenglish.com/pronunciation-compilation/",
@@ -418,12 +387,14 @@
               "url": "https://rachelsenglish.com/say-water/"
             },
             {
-              "title": "三音节单词",
-              "url": "https://rachelsenglish.com/word-stress-three-syllable-words/"
+              "title": "三音节单词的重音",
+              "url": "https://rachelsenglish.com/word-stress-three-syllable-words/",
+              "id": "word-stress"
             },
             {
-              "title": "辅音接元音",
-              "url": "https://rachelsenglish.com/english-pronunciation-linking-consonant-vowel/"
+              "title": "连读：辅音接元音",
+              "url": "https://rachelsenglish.com/english-pronunciation-linking-consonant-vowel/",
+              "id": "linking"
             },
             {
               "title": "功能词的轻读",
@@ -444,7 +415,8 @@
           "title": "Sounds American",
           "description": "用发音图解了解嘴唇和舌头的位置。",
           "url": "https://soundsamerican.net/",
-          "links": []
+          "links": [],
+          "id": "american-ipa"
         }
       ]
     },
@@ -471,7 +443,8 @@
             },
             {
               "title": "/ɛ/ 和 /æ/",
-              "url": "https://learningenglish.voanews.com/a/5609580.html"
+              "url": "https://learningenglish.voanews.com/a/5609580.html",
+              "id": "ear-training"
             },
             {
               "title": "/p/ 和 /b/",
