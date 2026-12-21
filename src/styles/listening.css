@@ -2,7 +2,7 @@
   --blue: #305971;
   --sky: #eaf3f9;
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 24px;
 }
@@ -19,7 +19,9 @@
 }
 
 .listening-library {
-  padding: 24px;
+  grid-column: 1 / -1;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+  padding: 20px 24px;
 }
 
 .lesson-tools,
@@ -218,48 +220,31 @@
   text-align: center;
 }
 
-.listening-resources h2 {
+.listening-resources { padding: 24px; }
+.listening-resources h2 { font-size: 19px; margin-bottom: 4px; }
+.source { padding: 18px 0; scroll-margin-top: var(--header-height); }
+.source details a:target { color: var(--green); background: var(--tint); }
+.source + .source { border-top: 1px solid var(--line); }
+.source:last-child { padding-bottom: 0; }
+.source h3 { font-size: 16px; }
+.source a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
 }
-
-.listening-resources h2 svg {
+.source p { line-height: 1.7; margin-top: 6px; }
+.source summary, .source .course-index {
   color: var(--blue);
+  font-size: 14px;
+  margin-top: 10px;
 }
-
-.listening-resources a {
-  margin-top: 15px;
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 5px;
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-
-.listening-resources a + a {
-  border-top: 1px solid var(--line);
-  padding-top: 15px;
-}
-
-.lesson-heading a:hover,
-.listening-resources a:hover {
-  color: var(--green);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.listening-resources p {
-  margin: 0;
-  grid-column: 1 / -1;
-  line-height: 1.7;
-  font-weight: 400;
-}
-
-.listening-resources .listening-note {
-  margin-top: 15px;
-  font-size: 0.78rem;
-}
-
+.source .course-index { justify-content: flex-start; font-weight: 600; }
+.source details a { font-size: 14px; padding: 10px 12px; background: #faf8f4; border-radius: 8px; margin-top: 6px; }
+.listening-library > summary { color: var(--blue); font-weight: 650; }
+.listening-library[open] > summary { margin-bottom: 18px; }
+.lesson-heading a:hover, .source a:hover, .source summary:hover { color: var(--green); text-decoration: underline; }
+.source summary, .listening-library > summary { cursor: pointer; }
 @media (max-width: 990px) {
   .lesson-search,
   .level-switch {
@@ -278,7 +263,7 @@
     gap: 16px;
   }
 
-  .listening-layout .listening-library {
+  .listening-layout .listening-library, .listening-resources {
     padding: 16px;
   }
 
@@ -306,56 +291,4 @@
     gap: 4px;
     font-size: 0.86rem;
   }
-}
-
-.listening-layout aside {
-  position: sticky;
-  top: calc(var(--header-height) + 14px);
-  max-height: calc(100dvh - var(--header-height) - 28px);
-  overflow: auto;
-  scrollbar-width: thin;
-}
-
-.study-nav { padding: 12px; }
-.study-nav a {
-  display: flex;
-  gap: 12px;
-  padding: 11px 12px;
-  align-items: center;
-  font-size: .94rem;
-  font-weight: 600;
-  border-radius: 10px;
-}
-.study-nav span {
-  font-size: .8rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-.study-nav a:hover { background: #f8f7f4; }
-.study-nav a[aria-current] {
-  background: var(--sky);
-  color: var(--blue);
-}
-.study-nav a[aria-current] span { color: inherit; }
-.listening-layout summary { cursor: pointer; font-weight: 600; }
-.resource-area { min-width: 0; }
-.unit, .listening-library {
-  scroll-margin-top: calc(var(--header-height) + 18px);
-}
-.unit h2 { font-size: 1.24rem; }
-.unit p {
-  margin: 8px 0;
-  line-height: 1.7;
-  color: var(--muted);
-  font-size: .92rem;
-}
-.listening-resources { padding: 22px; }
-.listening-resources strong { color: var(--blue); font-weight: 600; }
-.listening-resources a p { margin: 0; }
-.resource-area { display: grid; gap: 16px; }
-@media (max-width: 820px) {
-  .listening-layout aside { position: static; max-height: none; }
-  .study-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 7px; }
-  .study-nav a { gap: 6px; padding: 8px; font-size: .88rem; }
-  .listening-resources { padding: 16px; }
 }

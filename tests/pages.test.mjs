@@ -223,19 +223,20 @@ test('词条书签随词条移动，目录和组内词序与词表一致', () =>
 
 test('发音与听力只提供外部资源和课程目录，不加载站内练习', () => {
   const { ids, nodes } = pages.get('listening.html');
-  const urls = new Set();
-  for (const { id, items } of listening.resources) {
-    assert.ok(ids.has(id) && items.length);
-    assert.ok(nodes.some(n => n.attrs.href === '#' + id));
-    for (const { source, title, description, url } of items) {
-      assert.ok(source && title && description && !urls.has(url), url);
-      urls.add(url);
-      const links = nodes.filter(n => n.attrs.href === url);
-      assert.equal(links.length, 1, url);
-      assert.equal(links[0].attrs.target, '_blank');
-      assert.ok(text(links[0].node).includes(title));
-    }
-  }
+  const sources = listening.resources.flatMap(group => group.items);
+  assert.deepEqual(listening.resources.map(group => group.title), ['美式发音', '英语听力']);
+  assert.equal(new Set(sources.map(site => site.title)).size, sources.length);
+  const cards = nodes.filter(n => n.attrs.class === 'source');
+  assert.equal(cards.length, sources.length);
+  sources.forEach(({ title, description, url, links }, i) => {
+    const card = cards[i].node;
+    assert.ok(text(card).includes(title) && text(card).includes(description));
+    const anchors = [...elements(card)].filter(n => n.tagName === 'a')
+      .map(n => Object.fromEntries(n.attrs.map(a => [a.name, a.value])))
+      .filter(a => !a.href.startsWith('#'));
+    assert.deepEqual(anchors.map(a => a.href), [url, ...links.map(link => link.url)]);
+    assert.ok(anchors.every(a => a.target === '_blank'));
+  });
   assert.ok(!nodes.some(n => n.tag === 'audio' || n.tag === 'form' || 'data-say' in n.attrs));
   assert.ok(!ids.has('pair-game') && !ids.has('recorder'));
   assert.deepEqual(nodes.filter(n => n.tag === 'input').map(n => n.attrs.type), ['search']);

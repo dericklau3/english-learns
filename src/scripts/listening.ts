@@ -1,4 +1,4 @@
-const library = document.querySelector<HTMLElement>('.listening-library')!;
+const library = document.querySelector<HTMLDetailsElement>('.listening-library')!;
 const tabs = library.querySelectorAll<HTMLAnchorElement>('.level-switch a');
 const levels = [...library.querySelectorAll<HTMLElement>('.lesson-level')];
 const query = library.querySelector<HTMLInputElement>('#lesson-query')!;
@@ -63,31 +63,28 @@ library.querySelector('#clear-lessons')!.addEventListener('click', () => {
 });
 library.querySelector<HTMLElement>('.lesson-search')!.hidden = false;
 
-const units = [...document.querySelectorAll<HTMLElement>('.unit')];
-const nav = document.querySelectorAll<HTMLAnchorElement>('.study-nav a');
-
 function followHash() {
   const target = document.getElementById(location.hash.slice(1));
-  const level = target?.closest<HTMLElement>('.lesson-level');
-  const unit = level ? null : target?.closest<HTMLElement>('.unit') ?? units[0];
-  const active = level ?? unit;
-  library.hidden = !level;
-  if (level) showLevel(level);
-  for (const item of units) item.hidden = item !== unit;
-  for (const link of nav) {
-    if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  const section = target?.closest('.source details');
+  if (section instanceof HTMLDetailsElement && target) {
+    section.open = true;
+    target.scrollIntoView({ block: 'center' });
+    return;
   }
-  const block = target?.closest('details');
-  if (block && target) {
+  const level = target?.closest<HTMLElement>('.lesson-level');
+  if (!level || !target) return;
+  library.open = true;
+  showLevel(level);
+  const block = target.closest<HTMLDetailsElement>('.lesson-block');
+  if (block) {
     block.open = true;
     target.scrollIntoView({ block: 'center' });
     target.querySelector('a')?.focus({ preventScroll: true });
-  } else if (target) {
-    const top = level ? library : unit;
-    top?.scrollIntoView({ block: 'start' });
+  } else {
+    library.scrollIntoView({ block: 'start' });
   }
 }
 
+showLevel(levels[0]);
 window.addEventListener('hashchange', followHash);
 followHash();

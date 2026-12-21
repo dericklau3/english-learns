@@ -10,10 +10,7 @@ const levels = [
   { level: 1, ...level1, reviews: [] },
   { level: 2, ...level2 },
 ] as const;
-const units = [
-  ...resources.map(({ id, title }) => [id, title]),
-  ...levels.map(({ level }) => [`voa-level-${level}`, `VOA 听力 · Level ${level}`]),
-];
+const lessonCount = levels.reduce((sum, group) => sum + group.lessons.length, 0);
 ---
 
 <Layout title="发音与听力">
@@ -22,63 +19,71 @@ const units = [
       <div>
         <p class="eyebrow">American English</p>
         <h1>发音与听力</h1>
-        <p class="subtitle">按主题找美式发音视频、听力音频和英文原稿。点击标题在原站打开。</p>
+        <p class="subtitle">点网站名进入主课程，展开目录可直达单项内容。</p>
       </div>
-      <a href="#voa-level-1" class="btn"><Icon name="headphones" size={17} /> VOA 听力课</a>
     </div>
     <div class="listening-layout">
-      <aside>
-        <nav class="panel study-nav" aria-label="发音与听力目录">
-          {units.map(([id, title], i) => (
-            <a href={`#${id}`}><span>{String(i+1).padStart(2, '0')}</span>{title}</a>
+      {resources.map(({ title, items }) => (
+        <section class="panel listening-resources">
+          <h2>{title}</h2>
+          {items.map(({ id, title, url, description, links }) => (
+            <article class="source" id={id}>
+              <h3>
+                <a href={url} target="_blank" rel="noopener noreferrer">
+                  {title}<Icon name="arrow-up-right" size={17} />
+                </a>
+              </h3>
+              <p>{description}</p>
+              {id === 'voa' && (
+                <a class="course-index" href="#voa-level-1">查看全部 {lessonCount} 节听力课 <Icon name="arrow-right" size={15} /></a>
+              )}
+              {links.length > 0 && (
+                <details>
+                  <summary>{id === 'voa' ? '更多节目' : '课程目录'}</summary>
+                  {links.map(link => (
+                    <a id={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
+                      {link.title}<Icon name="arrow-up-right" size={15} />
+                    </a>
+                  ))}
+                </details>
+              )}
+            </article>
           ))}
-        </nav>
-      </aside>
-      <div class="resource-area">
-        {resources.map(({ id, title, items }) => (
-          <section class="unit panel listening-resources" id={id}>
-            <h2>{title}</h2>
-            {items.map(({ title, url, description, source }) => (
-              <a href={url} target="_blank" rel="noopener noreferrer">
-                <span>{title}</span><Icon name="arrow-up-right" size={16} />
-                <p><strong>{source}</strong> · {description}</p>
+        </section>
+      ))}
+      <details class="panel listening-library">
+        <summary>VOA 听力课程 · {lessonCount} 课</summary>
+        <div class="lesson-tools">
+          <nav aria-label="VOA 课程级别" class="level-switch">
+            {levels.map(({ level, lessons }) => (
+              <a href={`#voa-level-${level}`} data-level={level}>
+                Level {level}<span>{lessons.length} 课</span>
               </a>
             ))}
+          </nav>
+          <label class="lesson-search" hidden>
+            <Icon name="search" size={18} />
+            <input id="lesson-query" type="search" placeholder="搜索本级课名或课号" aria-label="搜索本级课名或课号" />
+          </label>
+        </div>
+        <p id="lesson-count" role="status"></p>
+        {levels.map(({ level, lessons, catalog, reviews }) => (
+          <section id={`voa-level-${level}`} class="lesson-level" aria-labelledby={`voa-level-${level}-title`}>
+            <div class="lesson-heading">
+              <h2 id={`voa-level-${level}-title`}>VOA Let’s Learn English <span>· Level {level}</span></h2>
+              <a href={catalog} target="_blank" rel="noopener noreferrer" aria-label={`查看 VOA Level ${level} 官方课程目录`}>
+                官方目录 <Icon name="arrow-up-right" size={15} />
+              </a>
+            </div>
+            <VoaLessons level={level} lessons={lessons} reviews={reviews} />
           </section>
         ))}
-        <div class="panel listening-library">
-          <div class="lesson-tools">
-            <nav aria-label="VOA 课程级别" class="level-switch">
-              {levels.map(({ level, lessons }) => (
-                <a href={`#voa-level-${level}`} data-level={level}>
-                  Level {level}<span>{lessons.length} 课</span>
-                </a>
-              ))}
-            </nav>
-            <label class="lesson-search" hidden>
-              <Icon name="search" size={18} />
-              <input id="lesson-query" type="search" placeholder="搜索本级课名或课号" aria-label="搜索本级课名或课号" />
-            </label>
-          </div>
-          <p id="lesson-count" role="status"></p>
-          {levels.map(({ level, lessons, catalog, reviews }) => (
-            <section id={`voa-level-${level}`} class="lesson-level" aria-labelledby={`voa-level-${level}-title`}>
-              <div class="lesson-heading">
-                <h2 id={`voa-level-${level}-title`}>VOA Let’s Learn English <span>· Level {level}</span></h2>
-                <a href={catalog} target="_blank" rel="noopener noreferrer" aria-label={`查看 VOA Level ${level} 官方课程目录`}>
-                  官方目录 <Icon name="arrow-up-right" size={15} />
-                </a>
-              </div>
-              <VoaLessons level={level} lessons={lessons} reviews={reviews} />
-            </section>
-          ))}
-          <div class="lesson-empty" hidden>
-            <Icon name="search" size={26} />
-            <p>本级没有匹配的课程，试试其他课名或课号。</p>
-            <button type="button" class="btn" id="clear-lessons">清空搜索</button>
-          </div>
+        <div class="lesson-empty" hidden>
+          <Icon name="search" size={26} />
+          <p>本级没有匹配的课程，试试其他课名或课号。</p>
+          <button type="button" class="btn" id="clear-lessons">清空搜索</button>
         </div>
-      </div>
+      </details>
     </div>
   </main>
   <script src="../scripts/listening.ts"></script>
