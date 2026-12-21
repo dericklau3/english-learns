@@ -16,7 +16,7 @@ const groups = numberTopics(grammar.groups);
       <div>
         <p class="eyebrow">Grammar</p>
         <h1>语法</h1>
-        <p class="subtitle">看懂一条规则，读一组中英例句，再动笔练一句。</p>
+        <p class="subtitle">共 {groups.reduce((sum, group) => sum + group.topics.length, 0)} 个主题。展开讲解，对照句型和常见错误，再动笔练一句。</p>
       </div>
       <a class="btn" href={reference.href} title={reference.title}>
         <Icon name="book" size={18} /> 完整语法手册 <Icon name="arrow-up-right" size={16} />
@@ -44,6 +44,44 @@ const groups = numberTopics(grammar.groups);
                   <p lang="en">{topic.example}</p>
                   <p>{topic.translation}</p>
                 </div>
+                <details class="lesson-details">
+                  <summary>
+                    <span>句型对照与易错点</span>
+                    <Icon name="chevron-down" size={16} />
+                  </summary>
+                  <p>{topic.lesson.usage}</p>
+                  <p class="lesson-pattern"><strong>句型</strong>{topic.lesson.pattern}</p>
+                  {topic.lesson.chart && (
+                    <table aria-label={topic.title + '速查表'}>
+                      <thead>
+                        <tr>{topic.lesson.chart[0].map((cell) => <th scope="col">{cell}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {topic.lesson.chart.slice(1).map(([first, ...rest]) => (
+                          <tr lang="en">
+                            <th scope="row">{first}</th>
+                            {rest.map((cell) => <td>{cell}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                  <table class="lesson-examples" aria-label={topic.title + '例句对照'}>
+                    <tbody>
+                      {topic.lesson.rows.map(({ label, en, zh }) => (
+                        <tr>
+                          <th scope="row">{label}</th>
+                          <td><span lang="en">{en}</span><span>{zh}</span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div class="lesson-correction">
+                    <p><strong>误写</strong><s lang="en">{topic.lesson.wrong}</s></p>
+                    <p><strong>改为</strong><span lang="en">{topic.lesson.right}</span></p>
+                    <p>{topic.lesson.reason}</p>
+                  </div>
+                </details>
                 <footer>
                   <GrammarLinks links={topic.links} />
                   <a class="grammar-practice" href={`writing.html#${topic.id}`}>

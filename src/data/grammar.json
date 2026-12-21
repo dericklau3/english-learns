@@ -132,7 +132,31 @@
               "title": "副词与状语",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/adverbials"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "说谁做了什么时，先找动作。例句里 I 是做事的人，read 是动作，emails 是读的内容，every morning 说明时间。",
+            "pattern": "主语 + 动词 +（宾语）+（时间）",
+            "wrong": "I every morning emails read.",
+            "right": "I read emails every morning.",
+            "reason": "read 后面直接接读的内容，时间也可以放在句首。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I read books at night.",
+                "zh": "我晚上看书。"
+              },
+              {
+                "label": "否定",
+                "en": "I don’t read books at night.",
+                "zh": "我晚上不看书。"
+              },
+              {
+                "label": "提问",
+                "en": "Do you read books at night?",
+                "zh": "你晚上看书吗？"
+              }
+            ]
+          }
         },
         {
           "title": "be 动词和人称代词",
@@ -148,7 +172,83 @@
               "title": "人称代词",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/pronouns"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "介绍身份、描述状态或说明位置时，用 be 把人或事物和后面的说明连起来。中文说“她很开心”，英文仍需要 is。",
+            "pattern": "主语 + am / is / are + 身份、状态或位置",
+            "wrong": "She happy.",
+            "right": "She is happy.",
+            "reason": "happy 是形容词，不能单独充当这个句子的谓语。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "She is happy.",
+                "zh": "她很开心。"
+              },
+              {
+                "label": "否定",
+                "en": "She is not happy.",
+                "zh": "她不开心。"
+              },
+              {
+                "label": "提问",
+                "en": "Is she happy?",
+                "zh": "她开心吗？"
+              },
+              {
+                "label": "肯定回答",
+                "en": "Yes, she is.",
+                "zh": "是的，她很开心。"
+              },
+              {
+                "label": "否定回答",
+                "en": "No, she isn’t.",
+                "zh": "不，她不开心。"
+              }
+            ],
+            "chart": [
+              [
+                "主语",
+                "现在",
+                "过去"
+              ],
+              [
+                "I",
+                "am",
+                "was"
+              ],
+              [
+                "you",
+                "are",
+                "were"
+              ],
+              [
+                "he",
+                "is",
+                "was"
+              ],
+              [
+                "she",
+                "is",
+                "was"
+              ],
+              [
+                "it",
+                "is",
+                "was"
+              ],
+              [
+                "we",
+                "are",
+                "were"
+              ],
+              [
+                "they",
+                "are",
+                "were"
+              ]
+            ]
+          }
         },
         {
           "title": "名词归谁：所有格",
@@ -164,7 +264,68 @@
               "title": "物主代词",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/possessives"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "指出东西归谁时，先看后面有没有名词。my bag 里的 my 修饰 bag，mine 本身就表示“我的包”。",
+            "pattern": "人名 + ’s + 名词 / 物主限定词 + 名词 / 名词性物主代词",
+            "wrong": "This is mine bag.",
+            "right": "This is my bag.",
+            "reason": "mine 已经包含物品的意思，后面不用再加 bag。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "This is Tom’s coat.",
+                "zh": "这是汤姆的外套。"
+              },
+              {
+                "label": "否定",
+                "en": "This coat isn’t his.",
+                "zh": "这件外套不是他的。"
+              },
+              {
+                "label": "提问",
+                "en": "Is this your coat?",
+                "zh": "这是你的外套吗？"
+              }
+            ],
+            "chart": [
+              [
+                "主格",
+                "名词前",
+                "单独用"
+              ],
+              [
+                "I",
+                "my",
+                "mine"
+              ],
+              [
+                "you",
+                "your",
+                "yours"
+              ],
+              [
+                "he",
+                "his",
+                "his"
+              ],
+              [
+                "she",
+                "her",
+                "hers"
+              ],
+              [
+                "we",
+                "our",
+                "ours"
+              ],
+              [
+                "they",
+                "their",
+                "theirs"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -182,7 +343,31 @@
               "title": "讲解与练习",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "讲每天的习惯时，先看主语。一个人名和 he、she 一样，一般要给动词加词尾。否定和提问时让 does 来体现这个变化。",
+            "pattern": "肯定用动词原形或第三人称单数形式，否定用 don’t / doesn’t + 原形",
+            "wrong": "She work here.",
+            "right": "She works here.",
+            "reason": "she 是第三人称单数，肯定句用 works。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "Tom watches TV after dinner.",
+                "zh": "汤姆晚饭后看电视。"
+              },
+              {
+                "label": "否定",
+                "en": "Tom doesn’t watch TV after dinner.",
+                "zh": "汤姆晚饭后不看电视。"
+              },
+              {
+                "label": "提问",
+                "en": "Does Tom watch TV after dinner?",
+                "zh": "汤姆晚饭后看电视吗？"
+              }
+            ]
+          }
         },
         {
           "title": "提问与否定：do、does、did",
@@ -194,7 +379,36 @@
               "title": "问句练习",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "问平常做不做某事，用 do 或 does 开头。问过去做没做，用 did 开头。否定时把相应的助动词和 not 放在主语后。",
+            "pattern": "Do / Does / Did + 主语 + 动词原形？",
+            "wrong": "Did you went home?",
+            "right": "Did you go home?",
+            "reason": "did 已经表示过去，后面把 went 还原成 go。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "She called me.",
+                "zh": "她给我打了电话。"
+              },
+              {
+                "label": "否定",
+                "en": "She didn’t call me.",
+                "zh": "她没给我打电话。"
+              },
+              {
+                "label": "提问",
+                "en": "Did she call you?",
+                "zh": "她给你打电话了吗？"
+              },
+              {
+                "label": "简答",
+                "en": "Yes, she did.",
+                "zh": "是的，她打了。"
+              }
+            ]
+          }
         },
         {
           "title": "一般过去时：已经发生的事",
@@ -206,7 +420,36 @@
               "title": "讲解与练习",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-simple"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "讲昨天或上周发生的事时，普通动词常加 -ed。说过去的状态时，I、he、she、it 用 was，you、we、they 用 were。",
+            "pattern": "主语 + 动词过去式 / 主语 + was 或 were + 状态",
+            "wrong": "We was busy.",
+            "right": "We were busy.",
+            "reason": "过去说“我们很忙”要用 were。提问时直接把 were 提到句首。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "We walked home.",
+                "zh": "我们走回了家。"
+              },
+              {
+                "label": "否定",
+                "en": "We didn’t walk home.",
+                "zh": "我们没有走回家。"
+              },
+              {
+                "label": "提问",
+                "en": "Did you walk home?",
+                "zh": "你们走回家了吗？"
+              },
+              {
+                "label": "状态",
+                "en": "Were you tired?",
+                "zh": "你们当时累吗？"
+              }
+            ]
+          }
         },
         {
           "title": "进行时：正在发生的事",
@@ -222,7 +465,36 @@
               "title": "过去进行时和一般过去时",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/past-continuous-past-simple"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "描述眼前画面用现在进行时。回忆电话响起那一刻正在做什么，用过去进行时交代背景。",
+            "pattern": "主语 + am / is / are 或 was / were + 动词-ing",
+            "wrong": "I cooking now.",
+            "right": "I’m cooking now.",
+            "reason": "进行时需要 be 和动词的 -ing 形式，两者缺一不可。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I’m cooking now.",
+                "zh": "我现在在做饭。"
+              },
+              {
+                "label": "否定",
+                "en": "I’m not cooking now.",
+                "zh": "我现在没在做饭。"
+              },
+              {
+                "label": "提问",
+                "en": "Are you cooking now?",
+                "zh": "你现在在做饭吗？"
+              },
+              {
+                "label": "过去",
+                "en": "Were you cooking at six?",
+                "zh": "六点时你在做饭吗？"
+              }
+            ]
+          }
         },
         {
           "title": "将来：计划、安排与临时决定",
@@ -234,7 +506,36 @@
               "title": "将来表达讲解与练习",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/future-forms-will-be-going-present-continuous"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "电话突然响了，临时说“我来接”用 will。早就有打算可用 going to，约好了时间地点可用现在进行时。",
+            "pattern": "主语 + will + 原形 / 主语 + be going to + 原形",
+            "wrong": "I will to call you.",
+            "right": "I will call you.",
+            "reason": "will 后直接接动词原形。will not 常缩写成 won’t。",
+            "rows": [
+              {
+                "label": "计划",
+                "en": "I’m going to visit Tom.",
+                "zh": "我打算去看汤姆。"
+              },
+              {
+                "label": "安排",
+                "en": "I’m meeting Tom at six.",
+                "zh": "我约了六点见汤姆。"
+              },
+              {
+                "label": "否定",
+                "en": "I won’t be late.",
+                "zh": "我不会迟到。"
+              },
+              {
+                "label": "提问",
+                "en": "Will you join us?",
+                "zh": "你要和我们一起吗？"
+              }
+            ]
+          }
         },
         {
           "title": "现在完成时：经历和持续",
@@ -250,7 +551,36 @@
               "title": "现在完成时与完成进行时",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect-simple-continuous"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "问截至现在有没有某种经历，或说明过去的事对现在的影响，用现在完成时。强调一个动作一直在进行时，可用现在完成进行时。",
+            "pattern": "主语 + have / has + 过去分词，持续动作可用 have / has been + 动词-ing",
+            "wrong": "I have seen him yesterday.",
+            "right": "I saw him yesterday.",
+            "reason": "yesterday 把事件限定在已经结束的昨天，这里用一般过去时。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "She has lost her keys.",
+                "zh": "她把钥匙弄丢了，现在还没找到。"
+              },
+              {
+                "label": "否定",
+                "en": "She hasn’t found them yet.",
+                "zh": "她还没找到钥匙。"
+              },
+              {
+                "label": "提问",
+                "en": "Have you seen her keys?",
+                "zh": "你见过她的钥匙吗？"
+              },
+              {
+                "label": "持续",
+                "en": "I’ve been looking for an hour.",
+                "zh": "我已经找了一个小时了。"
+              }
+            ]
+          }
         }
       ]
     },
@@ -272,7 +602,36 @@
               "title": "可数与不可数名词",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/nouns-countable-uncountable"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "第一次提到一个物品用 a 或 an，再提到双方都清楚的那一个时用 the。选 a 或 an 要听紧随其后的发音。",
+            "pattern": "a + 辅音音素开头的词 / an + 元音音素开头的词 / the + 特定对象",
+            "wrong": "I need an uniform.",
+            "right": "I need a uniform.",
+            "reason": "uniform 开头发音像 you，以辅音音素开头。hour 的 h 不发音，所以说 an hour。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I bought a book.",
+                "zh": "我买了一本书。"
+              },
+              {
+                "label": "否定",
+                "en": "The book isn’t expensive.",
+                "zh": "这本书不贵。"
+              },
+              {
+                "label": "提问",
+                "en": "Can I borrow the book?",
+                "zh": "我能借这本书吗？"
+              },
+              {
+                "label": "泛指",
+                "en": "I like books.",
+                "zh": "我喜欢书。"
+              }
+            ]
+          }
         },
         {
           "title": "时间、位置与 there is／are",
@@ -292,7 +651,31 @@
               "title": "there is／are",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "告诉别人某处有什么时，先说 there，再根据后面的名词选择 is 或 are。问有没有时，把 is 或 are 放到 there 前。",
+            "pattern": "There is + 单数或不可数名词 / There are + 复数名词",
+            "wrong": "There have two chairs.",
+            "right": "There are two chairs.",
+            "reason": "表示某处存在某物用 there be，表示某人拥有某物才常用 have。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "There is milk in the fridge.",
+                "zh": "冰箱里有牛奶。"
+              },
+              {
+                "label": "否定",
+                "en": "There isn’t any milk left.",
+                "zh": "没有剩下的牛奶了。"
+              },
+              {
+                "label": "提问",
+                "en": "Are there any eggs?",
+                "zh": "有鸡蛋吗？"
+              }
+            ]
+          }
         },
         {
           "title": "能力、许可与义务",
@@ -308,11 +691,40 @@
               "title": "许可与义务练习",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-permission-obligation"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "借东西可以说 Can I 或 Could I。说明规则时分清“必须做”“禁止做”和“可以不做”。",
+            "pattern": "主语 + can / could / must + 动词原形",
+            "wrong": "He can swims.",
+            "right": "He can swim.",
+            "reason": "情态动词后用原形，即使主语是 he 也不加 -s。",
+            "rows": [
+              {
+                "label": "必须",
+                "en": "You must wear a helmet.",
+                "zh": "你必须戴头盔。"
+              },
+              {
+                "label": "禁止",
+                "en": "You mustn’t park here.",
+                "zh": "这里禁止停车。"
+              },
+              {
+                "label": "不必",
+                "en": "You don’t have to drive.",
+                "zh": "你不必开车。"
+              },
+              {
+                "label": "提问",
+                "en": "Can you drive?",
+                "zh": "你会开车吗？"
+              }
+            ]
+          }
         },
         {
           "title": "比较与表达反差",
-          "rule": "比较常用 -er／more＋形容词＋than。although 后接句子，despite 后常接名词或 -ing。",
+          "rule": "短形容词常加 -er，较长的形容词常在前面加 more。用 than 引出比较对象，用 although 或 despite 表达反差。",
           "example": "Although it’s farther from the station, it’s cheaper.",
           "translation": "虽然离车站更远，但更便宜。",
           "links": [
@@ -324,7 +736,36 @@
               "title": "转折表达",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/contrasting-ideas-although-despite-others"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "选房时想说“虽然远，但便宜”，可以用 although 引出完整的小句，也可以用 despite 接名词或动词的 -ing 形式。",
+            "pattern": "形容词比较级 + than + 比较对象 / Although + 完整小句，主句",
+            "wrong": "Although it’s small, but I like it.",
+            "right": "Although it’s small, I like it.",
+            "reason": "although 已经表达让步，主句通常不再加 but。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "This room is cheaper than mine.",
+                "zh": "这个房间比我的便宜。"
+              },
+              {
+                "label": "否定",
+                "en": "It isn’t bigger than mine.",
+                "zh": "它不比我的大。"
+              },
+              {
+                "label": "提问",
+                "en": "Is it quieter than yours?",
+                "zh": "它比你的安静吗？"
+              },
+              {
+                "label": "反差",
+                "en": "Despite the noise, I slept well.",
+                "zh": "虽然很吵，我还是睡得很好。"
+              }
+            ]
+          }
         },
         {
           "title": "动词后接 -ing 或 to do",
@@ -340,7 +781,36 @@
               "title": "不定式表目的",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/infinitive-purpose"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "两个动作连在一起时，记住前一个动词的搭配。说喜欢某种活动用 enjoy doing，说想做什么用 want to do。",
+            "pattern": "enjoy / finish + 动词-ing，want / decide + to + 原形",
+            "wrong": "I enjoy to cook.",
+            "right": "I enjoy cooking.",
+            "reason": "enjoy 后接动词时要用 -ing 形式。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I enjoy reading.",
+                "zh": "我喜欢阅读。"
+              },
+              {
+                "label": "否定",
+                "en": "I don’t want to go out.",
+                "zh": "我不想出门。"
+              },
+              {
+                "label": "提问",
+                "en": "Do you want to stay?",
+                "zh": "你想留下吗？"
+              },
+              {
+                "label": "目的",
+                "en": "I came to help.",
+                "zh": "我是来帮忙的。"
+              }
+            ]
+          }
         }
       ]
     },
@@ -358,7 +828,36 @@
               "title": "条件句练习",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "讨论明天可能发生的事，用现在时写条件。想象与现在不同的情况，用过去式拉开与现实的距离。",
+            "pattern": "If + 一般现在时，主语 + will + 原形 / If + 一般过去时，主语 + would + 原形",
+            "wrong": "If it will rain, I’ll stay home.",
+            "right": "If it rains, I’ll stay home.",
+            "reason": "这里 if 引出将来可能发生的条件，用 rains 表示将来。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "If I’m free, I’ll come.",
+                "zh": "如果我有空，我就来。"
+              },
+              {
+                "label": "否定",
+                "en": "If I’m busy, I won’t come.",
+                "zh": "如果我忙，我就不来。"
+              },
+              {
+                "label": "提问",
+                "en": "Will you come if you’re free?",
+                "zh": "如果有空你会来吗？"
+              },
+              {
+                "label": "假设",
+                "en": "If I had more time, I’d travel.",
+                "zh": "要是时间更多，我就去旅行。"
+              }
+            ]
+          }
         },
         {
           "title": "被动语态",
@@ -370,7 +869,31 @@
               "title": "被动语态练习",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "通知包裹已送达时，听者更关心包裹。把包裹放在句首，动作用过去分词，必要时用 by 补充谁做的。",
+            "pattern": "承受动作的人或物 + be + 过去分词 +（by + 执行者）",
+            "wrong": "The door was lock.",
+            "right": "The door was locked.",
+            "reason": "was 后需要 lock 的过去分词 locked 才能表示门被锁上。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "The package was delivered.",
+                "zh": "包裹送到了。"
+              },
+              {
+                "label": "否定",
+                "en": "It wasn’t delivered yesterday.",
+                "zh": "包裹不是昨天送到的。"
+              },
+              {
+                "label": "提问",
+                "en": "Was it delivered today?",
+                "zh": "是今天送到的吗？"
+              }
+            ]
+          }
         },
         {
           "title": "定语从句",
@@ -382,7 +905,31 @@
               "title": "限定性定语从句",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/relative-clauses-defining-relative-clauses"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "有好几个人或物时，把说明“哪一个”的小句紧跟在名词后。关系词在小句里作主语时，不再重复同一个主语。",
+            "pattern": "名词 + who / that / which + 说明这个名词的内容",
+            "wrong": "The man who lives here he is Tom.",
+            "right": "The man who lives here is Tom.",
+            "reason": "The man who lives here 整体是主语，不需要再加 he。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "The woman who lives here is a doctor.",
+                "zh": "住在这里的女士是医生。"
+              },
+              {
+                "label": "否定",
+                "en": "This isn’t the bag that I bought.",
+                "zh": "这不是我买的包。"
+              },
+              {
+                "label": "提问",
+                "en": "Is that the bus that goes downtown?",
+                "zh": "那是去市中心的公交车吗？"
+              }
+            ]
+          }
         },
         {
           "title": "转述别人说的话",
@@ -398,7 +945,31 @@
               "title": "转述问句",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-questions"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "把别人的话告诉第三个人时，根据说话人调整人称。从过去回述当时的情况，时态往往也往过去移一步。",
+            "pattern": "said + 陈述句 / asked + if 或疑问词 + 主语 + 动词",
+            "wrong": "She asked where was I.",
+            "right": "She asked where I was.",
+            "reason": "where 后用陈述语序，先放 I 再放 was。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "He said he was tired.",
+                "zh": "他说他当时很累。"
+              },
+              {
+                "label": "否定",
+                "en": "He said he wasn’t hungry.",
+                "zh": "他说他当时不饿。"
+              },
+              {
+                "label": "转述问句",
+                "en": "He asked if I was hungry.",
+                "zh": "他问我当时饿不饿。"
+              }
+            ]
+          }
         },
         {
           "title": "用情态动词推测",
@@ -410,7 +981,1054 @@
               "title": "推测练习",
               "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-deductions-about-present"
             }
-          ]
+          ],
+          "lesson": {
+            "usage": "根据线索猜测情况时，must 表示很有把握，might 表示可能，can’t 表示认为不可能。",
+            "pattern": "主语 + must / might / can’t + 动词原形",
+            "wrong": "She might is busy.",
+            "right": "She might be busy.",
+            "reason": "is 的原形是 be，放在 might 后要还原。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "She must be tired.",
+                "zh": "她一定累了。"
+              },
+              {
+                "label": "否定",
+                "en": "She can’t be at work.",
+                "zh": "她不可能在上班。"
+              },
+              {
+                "label": "提问",
+                "en": "Could she be asleep?",
+                "zh": "她有没有可能睡着了？"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "basics",
+      "title": "名词与修饰语",
+      "topics": [
+        {
+          "title": "名词怎样变复数",
+          "rule": "多数名词加 -s，box 等词加 -es，辅音字母加 y 结尾常改成 -ies。",
+          "links": [],
+          "lesson": {
+            "usage": "数东西时，超过一个通常用复数。child → children、person → people、foot → feet 要单独记。",
+            "pattern": "数字 + 复数名词",
+            "wrong": "I have two childs.",
+            "right": "I have two children.",
+            "reason": "child 的复数是不规则形式 children。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I have two boxes.",
+                "zh": "我有两个盒子。"
+              },
+              {
+                "label": "否定",
+                "en": "We don’t have any batteries.",
+                "zh": "我们没有电池。"
+              },
+              {
+                "label": "提问",
+                "en": "How many children are there?",
+                "zh": "有多少个孩子？"
+              }
+            ]
+          },
+          "example": "There are three buses outside.",
+          "translation": "外面有三辆公交车。"
+        },
+        {
+          "title": "不可数名词怎么数",
+          "rule": "water、bread、advice 等通常不可数，要数份数时给计量单位加复数。",
+          "links": [],
+          "lesson": {
+            "usage": "买面包或提建议时，用 a loaf of 或 a piece of 表示一份。问多少水用 how much。",
+            "pattern": "数量 + 单位 + of + 不可数名词",
+            "wrong": "I need an advice.",
+            "right": "I need some advice.",
+            "reason": "advice 不直接加 an，一条建议是 a piece of advice。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "We need two bottles of water.",
+                "zh": "我们需要两瓶水。"
+              },
+              {
+                "label": "否定",
+                "en": "There isn’t much bread.",
+                "zh": "面包不多了。"
+              },
+              {
+                "label": "提问",
+                "en": "How much rice do we need?",
+                "zh": "我们需要多少米？"
+              }
+            ]
+          },
+          "example": "I’d like two pieces of cake.",
+          "translation": "我想要两块蛋糕。"
+        },
+        {
+          "title": "some、any 和数量词",
+          "rule": "肯定句常用 some，否定和一般疑问句常用 any。many 搭配可数复数，much 搭配不可数名词。",
+          "links": [],
+          "lesson": {
+            "usage": "主动请别人吃东西时，问句也常用 some。a few 接可数复数，a little 接不可数名词。",
+            "pattern": "some / any + 复数或不可数名词",
+            "wrong": "How much eggs do we need?",
+            "right": "How many eggs do we need?",
+            "reason": "鸡蛋可以一个个数，用 many。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I have some tea.",
+                "zh": "我有些茶。"
+              },
+              {
+                "label": "否定",
+                "en": "I don’t have any coffee.",
+                "zh": "我没有咖啡。"
+              },
+              {
+                "label": "提问",
+                "en": "Would you like some tea?",
+                "zh": "你想喝点茶吗？"
+              }
+            ]
+          },
+          "example": "Do we have any milk left?",
+          "translation": "我们还有牛奶吗？"
+        },
+        {
+          "title": "主格和宾格",
+          "rule": "做动作的人用主格，放在动词或介词后作宾语时用宾格。",
+          "links": [],
+          "lesson": {
+            "usage": "“我帮他”和“他帮我”里，两个人的位置交换了，代词也要变。常见搭配有 I / me、he / him、she / her、we / us、they / them。",
+            "pattern": "主格 + 动词 + 宾格",
+            "wrong": "Please call she.",
+            "right": "Please call her.",
+            "reason": "call 后是接电话的人，要用宾格 her。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "She knows me.",
+                "zh": "她认识我。"
+              },
+              {
+                "label": "否定",
+                "en": "I don’t know her.",
+                "zh": "我不认识她。"
+              },
+              {
+                "label": "提问",
+                "en": "Can you come with us?",
+                "zh": "你能和我们一起来吗？"
+              }
+            ]
+          },
+          "example": "They invited us to dinner.",
+          "translation": "他们邀请我们吃晚餐。"
+        },
+        {
+          "title": "this、that、these、those",
+          "rule": "近处单数用 this，远处单数用 that。复数分别用 these、those。",
+          "links": [],
+          "lesson": {
+            "usage": "在店里指着商品问价时，先看远近，再看数量。一个物品配 is，多个配 are。",
+            "pattern": "this / that + 单数名词，these / those + 复数名词",
+            "wrong": "These shoes is new.",
+            "right": "These shoes are new.",
+            "reason": "these shoes 是复数，动词用 are。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "This bag is mine.",
+                "zh": "这个包是我的。"
+              },
+              {
+                "label": "否定",
+                "en": "Those bags aren’t mine.",
+                "zh": "那些包不是我的。"
+              },
+              {
+                "label": "提问",
+                "en": "How much are these shoes?",
+                "zh": "这些鞋多少钱？"
+              }
+            ]
+          },
+          "example": "Are those your keys?",
+          "translation": "那些是你的钥匙吗？"
+        },
+        {
+          "title": "形容词放哪里",
+          "rule": "形容词可以放在名词前，也可以放在 be、look、feel、taste 等词后说明状态。",
+          "links": [],
+          "lesson": {
+            "usage": "介绍房间时，既可以说“一间安静的房间”，也可以说“房间很安静”。形容词不随名词变复数。",
+            "pattern": "形容词 + 名词 / 主语 + 系动词 + 形容词",
+            "wrong": "It’s a room quiet.",
+            "right": "It’s a quiet room.",
+            "reason": "quiet 直接修饰 room 时通常放在它前面。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "The soup tastes good.",
+                "zh": "汤味道很好。"
+              },
+              {
+                "label": "否定",
+                "en": "The room isn’t quiet.",
+                "zh": "房间不安静。"
+              },
+              {
+                "label": "提问",
+                "en": "Does this look strange?",
+                "zh": "这个看起来奇怪吗？"
+              }
+            ]
+          },
+          "example": "The coffee smells great.",
+          "translation": "咖啡闻起来很香。"
+        },
+        {
+          "title": "副词怎样说明动作",
+          "rule": "形容词描述人或物，方式副词说明动作怎么做。很多方式副词由形容词加 -ly 构成。",
+          "links": [],
+          "lesson": {
+            "usage": "提醒别人开车小心时，修饰的是 drive。good 对应的副词常用 well，fast 作副词仍是 fast。",
+            "pattern": "主语 + 动词 +（宾语）+ 方式副词",
+            "wrong": "She speaks English good.",
+            "right": "She speaks English well.",
+            "reason": "这里说的是英语说得怎么样，要用 well。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "He drives carefully.",
+                "zh": "他开车很小心。"
+              },
+              {
+                "label": "否定",
+                "en": "He doesn’t drive fast.",
+                "zh": "他开车不快。"
+              },
+              {
+                "label": "提问",
+                "en": "Could you speak slowly?",
+                "zh": "你能说慢一点吗？"
+              }
+            ]
+          },
+          "example": "Please read the instructions carefully.",
+          "translation": "请仔细阅读说明。"
+        },
+        {
+          "title": "频率副词的位置",
+          "rule": "always、usually、often、sometimes、never 常放在普通动词前、be 动词后。",
+          "links": [],
+          "lesson": {
+            "usage": "说平时多久做一次时，先找主要动词。never 本身表示从不，标准英语中通常不再加 don’t。",
+            "pattern": "主语 + 频率副词 + 普通动词 / 主语 + be + 频率副词",
+            "wrong": "I don’t never smoke.",
+            "right": "I never smoke.",
+            "reason": "never 已经表达否定。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I usually walk to work.",
+                "zh": "我通常步行上班。"
+              },
+              {
+                "label": "否定",
+                "en": "She is never late.",
+                "zh": "她从不迟到。"
+              },
+              {
+                "label": "提问",
+                "en": "Do you often cook?",
+                "zh": "你经常做饭吗？"
+              }
+            ]
+          },
+          "example": "We often eat together.",
+          "translation": "我们经常一起吃饭。"
+        },
+        {
+          "title": "比较级和最高级",
+          "rule": "比较两者常用 -er 或 more，表示一组中最突出的一个常用 the 加 -est 或 most。",
+          "links": [],
+          "lesson": {
+            "usage": "比价格时用 cheap → cheaper → cheapest。较长的词如 expensive 前加 more 或 most。good 的变化是 better、best。",
+            "pattern": "比较级 + than + 对象 / the + 最高级 + 范围",
+            "wrong": "This is more cheaper.",
+            "right": "This is cheaper.",
+            "reason": "cheaper 已是比较级，不再加 more。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "This is the cheapest room here.",
+                "zh": "这是这里最便宜的房间。"
+              },
+              {
+                "label": "否定",
+                "en": "It isn’t more expensive than mine.",
+                "zh": "它不比我的贵。"
+              },
+              {
+                "label": "提问",
+                "en": "Which one is better?",
+                "zh": "哪一个更好？"
+              }
+            ]
+          },
+          "example": "This route is shorter than that one.",
+          "translation": "这条路线比那条短。"
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "提问与日常表达",
+      "topics": [
+        {
+          "title": "一般疑问句和简短回答",
+          "rule": "有 be 或情态动词时把它提到主语前，普通动词的一般现在时借助 do 或 does。",
+          "links": [],
+          "lesson": {
+            "usage": "想让对方用是或否回答时，先找到开头的助动词。简答时通常重复它，并按回答者的身份换人称。",
+            "pattern": "Be / 情态动词 / Do / Does + 主语 + 其余部分？",
+            "wrong": "Do you are ready?",
+            "right": "Are you ready?",
+            "reason": "句中已有 are，直接提前即可。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "You are ready.",
+                "zh": "你准备好了。"
+              },
+              {
+                "label": "否定",
+                "en": "You aren’t ready.",
+                "zh": "你没准备好。"
+              },
+              {
+                "label": "提问",
+                "en": "Are you ready?",
+                "zh": "你准备好了吗？"
+              },
+              {
+                "label": "简答",
+                "en": "Yes, I am.",
+                "zh": "是的，我准备好了。"
+              }
+            ]
+          },
+          "example": "Can you swim? Yes, I can.",
+          "translation": "你会游泳吗？是的，我会。"
+        },
+        {
+          "title": "特殊疑问句",
+          "rule": "问时间用 when，地点用 where，原因用 why，方式用 how。先放疑问词，再接一般疑问句的语序。",
+          "links": [],
+          "lesson": {
+            "usage": "问“谁打给你”时，谁本身就是主语，不需要再借助 did。问“你打给谁”时，主语是你。",
+            "pattern": "疑问词 + 助动词 + 主语 + 动词原形？",
+            "wrong": "Where you live?",
+            "right": "Where do you live?",
+            "reason": "live 是普通动词，问地点要借助 do。",
+            "rows": [
+              {
+                "label": "地点",
+                "en": "Where does she work?",
+                "zh": "她在哪里工作？"
+              },
+              {
+                "label": "问主语",
+                "en": "Who called you?",
+                "zh": "谁给你打了电话？"
+              },
+              {
+                "label": "问宾语",
+                "en": "Who did you call?",
+                "zh": "你给谁打了电话？"
+              }
+            ]
+          },
+          "example": "Why did you leave early?",
+          "translation": "你为什么提前走了？"
+        },
+        {
+          "title": "how 系列问句",
+          "rule": "how long 问时长或长度，how often 问频率，how far 问距离，how soon 问还要多久。",
+          "links": [],
+          "lesson": {
+            "usage": "问到车站的距离用 how far，问走过去要多久用 how long，问车多久来一次用 how often。",
+            "pattern": "How + 形容词或副词 + 一般疑问句？",
+            "wrong": "How often does it take?",
+            "right": "How long does it take?",
+            "reason": "想问需要多长时间，用 how long。",
+            "rows": [
+              {
+                "label": "时长",
+                "en": "How long does the trip take?",
+                "zh": "这趟行程要多久？"
+              },
+              {
+                "label": "距离",
+                "en": "How far is the station?",
+                "zh": "车站有多远？"
+              },
+              {
+                "label": "频率",
+                "en": "How often does the bus come?",
+                "zh": "公交车多久来一趟？"
+              }
+            ]
+          },
+          "example": "How soon will you be back?",
+          "translation": "你还要多久才能回来？"
+        },
+        {
+          "title": "祈使句和提醒",
+          "rule": "请人做事时常省略主语 you，直接用动词原形开头。否定时在前面加 don’t。",
+          "links": [],
+          "lesson": {
+            "usage": "指路、提醒和给操作步骤时可以这样说。想委婉一些，可以加 please 或改用 Could you 提问。",
+            "pattern": "Please + 动词原形 / Don’t + 动词原形",
+            "wrong": "Don’t late.",
+            "right": "Don’t be late.",
+            "reason": "late 是形容词，要在前面补 be。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "Please close the door.",
+                "zh": "请关门。"
+              },
+              {
+                "label": "否定",
+                "en": "Don’t close the window.",
+                "zh": "别关窗。"
+              },
+              {
+                "label": "礼貌提问",
+                "en": "Could you close the door?",
+                "zh": "能请你关门吗？"
+              }
+            ]
+          },
+          "example": "Please don’t touch the screen.",
+          "translation": "请不要触摸屏幕。"
+        },
+        {
+          "title": "感叹句",
+          "rule": "突出名词时常用 What，突出形容词或副词时常用 How。感叹句中的主语在动词前。",
+          "links": [],
+          "lesson": {
+            "usage": "夸天气好时，如果说 day，要保留单数名词前的 a。只突出“多美”时可以用 How beautiful。",
+            "pattern": "What + 名词短语 + 主语 + 动词！ / How + 形容词 + 主语 + 动词！",
+            "wrong": "What beautiful day!",
+            "right": "What a beautiful day!",
+            "reason": "day 是单数可数名词，需要 a。",
+            "rows": [
+              {
+                "label": "单数",
+                "en": "What a nice room this is!",
+                "zh": "这房间真不错！"
+              },
+              {
+                "label": "复数",
+                "en": "What lovely flowers!",
+                "zh": "多漂亮的花啊！"
+              },
+              {
+                "label": "形容词",
+                "en": "How tall he is!",
+                "zh": "他真高啊！"
+              }
+            ]
+          },
+          "example": "What a beautiful day!",
+          "translation": "天气真好啊！"
+        },
+        {
+          "title": "提出建议和邀请",
+          "rule": "一起做某事用 Let’s，也可以用 Why don’t we 或 How about 征求意见。",
+          "links": [],
+          "lesson": {
+            "usage": "约朋友吃饭时，Let’s 后直接接动词。about 是介词，后面接活动时用动词的 -ing 形式。",
+            "pattern": "Let’s + 原形 / How about + 动词-ing？",
+            "wrong": "How about go out?",
+            "right": "How about going out?",
+            "reason": "about 后用 going。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "Let’s eat out.",
+                "zh": "我们出去吃吧。"
+              },
+              {
+                "label": "否定",
+                "en": "Let’s not eat out tonight.",
+                "zh": "今晚咱们别出去吃了。"
+              },
+              {
+                "label": "提问",
+                "en": "Why don’t we cook together?",
+                "zh": "我们一起做饭怎么样？"
+              }
+            ]
+          },
+          "example": "How about taking a walk?",
+          "translation": "去散散步怎么样？"
+        },
+        {
+          "title": "礼貌点餐和请求",
+          "rule": "would like 表示想要，后面可以接物品，也可以接 to 加动作。I would 常缩写成 I’d。",
+          "links": [],
+          "lesson": {
+            "usage": "点餐时说 I’d like，询问对方需要什么时把 would 放在主语前。拒绝邀请可以说 No, thanks。",
+            "pattern": "主语 + would like + 名词或 to + 动词原形",
+            "wrong": "I’d like order now.",
+            "right": "I’d like to order now.",
+            "reason": "order 在这里是动作，前面需要 to。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I’d like some tea.",
+                "zh": "我想要些茶。"
+              },
+              {
+                "label": "否定",
+                "en": "I wouldn’t like to wait outside.",
+                "zh": "我不想在外面等。"
+              },
+              {
+                "label": "提问",
+                "en": "Would you like to sit down?",
+                "zh": "你想坐下吗？"
+              }
+            ]
+          },
+          "example": "I’d like to book a table for two.",
+          "translation": "我想订一张两人桌。"
+        }
+      ]
+    },
+    {
+      "id": "verbs",
+      "title": "动词变化与时间",
+      "topics": [
+        {
+          "title": "动词的三种基本形式",
+          "rule": "原形用在 did、can 等词后，过去式讲过去的事，过去分词常跟在 have、has、had 后。",
+          "links": [],
+          "lesson": {
+            "usage": "遇到 went 和 gone 不知道选哪个时，先看前面是否有表示完成的 have。规则动词的过去式和过去分词通常相同。",
+            "pattern": "原形 → 过去式 → 过去分词",
+            "wrong": "I have went home.",
+            "right": "I have gone home.",
+            "reason": "went 单独表示过去，have 后要用 gone。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "She went out.",
+                "zh": "她出去了。"
+              },
+              {
+                "label": "否定",
+                "en": "She didn’t go out.",
+                "zh": "她没出去。"
+              },
+              {
+                "label": "提问",
+                "en": "Has she gone out?",
+                "zh": "她已经出去了吗？"
+              }
+            ],
+            "chart": [
+              [
+                "原形",
+                "过去式",
+                "过去分词"
+              ],
+              [
+                "be",
+                "was/were",
+                "been"
+              ],
+              [
+                "go",
+                "went",
+                "gone"
+              ],
+              [
+                "do",
+                "did",
+                "done"
+              ],
+              [
+                "have",
+                "had",
+                "had"
+              ],
+              [
+                "see",
+                "saw",
+                "seen"
+              ],
+              [
+                "eat",
+                "ate",
+                "eaten"
+              ],
+              [
+                "take",
+                "took",
+                "taken"
+              ],
+              [
+                "write",
+                "wrote",
+                "written"
+              ],
+              [
+                "come",
+                "came",
+                "come"
+              ],
+              [
+                "buy",
+                "bought",
+                "bought"
+              ],
+              [
+                "make",
+                "made",
+                "made"
+              ],
+              [
+                "leave",
+                "left",
+                "left"
+              ],
+              [
+                "get",
+                "got",
+                "gotten/got"
+              ],
+              [
+                "work",
+                "worked",
+                "worked"
+              ]
+            ]
+          },
+          "example": "I’ve written three emails today.",
+          "translation": "我今天已经写了三封邮件。"
+        },
+        {
+          "title": "动词拼写变化",
+          "rule": "加 -s、-ed、-ing 要看词尾。以不发音的 e 结尾的动词加 -ing 时通常先去 e。",
+          "links": [],
+          "lesson": {
+            "usage": "写工作日记时，先根据时间选形式，再看拼写。study 变 studies、studied，但加 -ing 时保留 y。",
+            "pattern": "原形 → 第三人称单数 → 过去式 → 动词-ing",
+            "wrong": "She is runing.",
+            "right": "She is running.",
+            "reason": "run 以重读短元音加一个辅音字母结尾，双写 n 再加 -ing。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "He studies English.",
+                "zh": "他学英语。"
+              },
+              {
+                "label": "否定",
+                "en": "He didn’t study yesterday.",
+                "zh": "他昨天没学习。"
+              },
+              {
+                "label": "提问",
+                "en": "Is he studying now?",
+                "zh": "他现在在学习吗？"
+              }
+            ],
+            "chart": [
+              [
+                "原形",
+                "第三人称单数",
+                "过去式",
+                "-ing"
+              ],
+              [
+                "work",
+                "works",
+                "worked",
+                "working"
+              ],
+              [
+                "watch",
+                "watches",
+                "watched",
+                "watching"
+              ],
+              [
+                "study",
+                "studies",
+                "studied",
+                "studying"
+              ],
+              [
+                "live",
+                "lives",
+                "lived",
+                "living"
+              ],
+              [
+                "stop",
+                "stops",
+                "stopped",
+                "stopping"
+              ],
+              [
+                "run",
+                "runs",
+                "ran",
+                "running"
+              ]
+            ]
+          },
+          "example": "She stopped at the red light.",
+          "translation": "她在红灯前停下了。"
+        },
+        {
+          "title": "一般现在时和现在进行时",
+          "rule": "平常的习惯用一般现在时，眼下正在做的动作或暂时的安排用现在进行时。",
+          "links": [],
+          "lesson": {
+            "usage": "平时在公司上班，今天临时在家办公，就可以在同一句话里切换两种时态。know 等表示状态的动词通常用一般现在时。",
+            "pattern": "平时用动词原形或第三人称单数，现在进行用 be + 动词-ing",
+            "wrong": "I am knowing him.",
+            "right": "I know him.",
+            "reason": "know 表示认识这种状态，通常不用进行时。",
+            "rows": [
+              {
+                "label": "习惯",
+                "en": "I usually work at the office.",
+                "zh": "我通常在办公室工作。"
+              },
+              {
+                "label": "临时",
+                "en": "I’m working from home today.",
+                "zh": "我今天在家办公。"
+              },
+              {
+                "label": "否定",
+                "en": "I’m not working today.",
+                "zh": "我今天不上班。"
+              },
+              {
+                "label": "提问",
+                "en": "Do you usually work here?",
+                "zh": "你平常在这里工作吗？"
+              }
+            ]
+          },
+          "example": "I usually walk, but today I’m taking the bus.",
+          "translation": "我平时走路，但今天坐公交车。"
+        },
+        {
+          "title": "一般过去时和现在完成时",
+          "rule": "说清哪天发生，用一般过去时。问到现在有没有做过，用现在完成时。",
+          "links": [],
+          "lesson": {
+            "usage": "问对方是否去过北京时可以用 Have you been to。接着问哪年去的，改用过去时。",
+            "pattern": "一般过去时 + 过去时间 / 截至现在的经历用 have 或 has + 过去分词",
+            "wrong": "When have you visited Beijing last year?",
+            "right": "When did you visit Beijing last year?",
+            "reason": "last year 给出了已经结束的过去时间。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I visited Beijing last year.",
+                "zh": "我去年去了北京。"
+              },
+              {
+                "label": "否定",
+                "en": "I haven’t been to Shanghai.",
+                "zh": "我没去过上海。"
+              },
+              {
+                "label": "提问",
+                "en": "Have you ever been to Beijing?",
+                "zh": "你去过北京吗？"
+              }
+            ]
+          },
+          "example": "Have you ever tried Thai food?",
+          "translation": "你吃过泰国菜吗？"
+        },
+        {
+          "title": "过去完成时",
+          "rule": "回顾过去某个时刻，在那之前就已经发生的事可以用 had 加过去分词。",
+          "links": [],
+          "lesson": {
+            "usage": "讲到车站才发现车已开走时，先找到过去的参照点“我到站”，再用 had left 说更早的动作。",
+            "pattern": "主语 + had + 过去分词 + 过去的参照时间",
+            "wrong": "The train had leave.",
+            "right": "The train had left.",
+            "reason": "had 后用 leave 的过去分词 left。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "The train had left when I arrived.",
+                "zh": "我到的时候火车已经开走了。"
+              },
+              {
+                "label": "否定",
+                "en": "The train hadn’t left when I arrived.",
+                "zh": "我到的时候火车还没开走。"
+              },
+              {
+                "label": "提问",
+                "en": "Had the train left by then?",
+                "zh": "到那时火车已经开走了吗？"
+              }
+            ]
+          },
+          "example": "The movie had already started when we arrived.",
+          "translation": "我们到的时候电影已经开始了。"
+        },
+        {
+          "title": "since 和 for",
+          "rule": "since 接起点，for 接时长。说从过去一直持续到现在，常配合现在完成时。",
+          "links": [],
+          "lesson": {
+            "usage": "从周一开始算用 since Monday，持续三天用 for three days。since 后面也能接说明起点的句子。",
+            "pattern": "have / has + 过去分词 + since 起点或 for 时长",
+            "wrong": "I’ve lived here since three years.",
+            "right": "I’ve lived here for three years.",
+            "reason": "三年是一段时间，用 for。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I’ve lived here since 2020.",
+                "zh": "我从2020年起一直住在这里。"
+              },
+              {
+                "label": "否定",
+                "en": "I haven’t seen him for a week.",
+                "zh": "我有一周没见他了。"
+              },
+              {
+                "label": "提问",
+                "en": "How long have you lived here?",
+                "zh": "你在这里住了多久？"
+              }
+            ]
+          },
+          "example": "We’ve known each other for ten years.",
+          "translation": "我们认识十年了。"
+        },
+        {
+          "title": "used to 和 be used to",
+          "rule": "used to do 说过去常做、现在有变化的事。be used to doing 表示已经习惯做某事。",
+          "links": [],
+          "lesson": {
+            "usage": "以前开车上班可以说 used to drive，现在习惯步行用 am used to walking。get used to 表示逐渐习惯。",
+            "pattern": "used to + 原形 / be used to + 名词或动词-ing",
+            "wrong": "I’m used to get up early.",
+            "right": "I’m used to getting up early.",
+            "reason": "表示习惯时 to 是介词，后面接 getting。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I used to drive to work.",
+                "zh": "我以前开车上班。"
+              },
+              {
+                "label": "否定",
+                "en": "I didn’t use to drive.",
+                "zh": "我以前不开车。"
+              },
+              {
+                "label": "提问",
+                "en": "Are you used to walking to work?",
+                "zh": "你习惯走路上班了吗？"
+              }
+            ]
+          },
+          "example": "I’m used to working at night.",
+          "translation": "我习惯晚上工作。"
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "title": "介词和复合句",
+      "topics": [
+        {
+          "title": "时间介词 at、on、in",
+          "rule": "几点用 at，哪一天用 on，月份、年份和大多数泛指的时段用 in。",
+          "links": [],
+          "lesson": {
+            "usage": "约时间时从具体程度来选。泛指早晨用 in the morning，具体到周一早上用 on Monday morning。today、next week 前通常不加介词。",
+            "pattern": "at + 时刻 / on + 日期或星期 / in + 月份或年份",
+            "wrong": "See you in Monday.",
+            "right": "See you on Monday.",
+            "reason": "Monday 指具体的一天。",
+            "rows": [
+              {
+                "label": "时刻",
+                "en": "We open at nine.",
+                "zh": "我们九点开门。"
+              },
+              {
+                "label": "否定",
+                "en": "We don’t open on Sundays.",
+                "zh": "我们周日不开门。"
+              },
+              {
+                "label": "提问",
+                "en": "Are you free in June?",
+                "zh": "你六月有空吗？"
+              }
+            ]
+          },
+          "example": "Let’s meet at ten on Friday.",
+          "translation": "我们星期五十点见吧。"
+        },
+        {
+          "title": "地点介词 at、on、in",
+          "rule": "把地点看成一个点常用 at，强调表面接触用 on，强调在内部用 in。",
+          "links": [],
+          "lesson": {
+            "usage": "约在车站碰面用 at the station。强调在车站里面等人，可以用 in the station。",
+            "pattern": "at + 地点 / on + 表面 / in + 内部空间",
+            "wrong": "My keys are on my pocket.",
+            "right": "My keys are in my pocket.",
+            "reason": "钥匙在口袋里面，用 in。放在桌面上才说 on the table。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I’m at the bus stop.",
+                "zh": "我在公交站。"
+              },
+              {
+                "label": "否定",
+                "en": "My phone isn’t in my bag.",
+                "zh": "我的手机不在包里。"
+              },
+              {
+                "label": "提问",
+                "en": "Is it on the desk?",
+                "zh": "它在书桌上吗？"
+              }
+            ]
+          },
+          "example": "Your glasses are on the sofa.",
+          "translation": "你的眼镜在沙发上。"
+        },
+        {
+          "title": "原因和结果",
+          "rule": "because 引出原因，so 引出结果。because of 后接名词短语。",
+          "links": [],
+          "lesson": {
+            "usage": "解释迟到时，可以先说迟到了再补原因，也可以从堵车说起，最后交代结果。",
+            "pattern": "结果 + because + 原因 / 原因 + so + 结果",
+            "wrong": "Because it rained, so we stayed home.",
+            "right": "Because it rained, we stayed home.",
+            "reason": "because 已经连接两个分句，这里去掉 so。",
+            "rows": [
+              {
+                "label": "原因",
+                "en": "I was late because the bus broke down.",
+                "zh": "公交车坏了，所以我迟到了。"
+              },
+              {
+                "label": "结果",
+                "en": "The bus broke down, so I was late.",
+                "zh": "公交车坏了，所以我迟到了。"
+              },
+              {
+                "label": "名词",
+                "en": "I was late because of traffic.",
+                "zh": "我因为堵车迟到了。"
+              }
+            ]
+          },
+          "example": "We took a taxi because it was raining.",
+          "translation": "因为当时在下雨，我们打了辆出租车。"
+        },
+        {
+          "title": "时间状语从句",
+          "rule": "用 when、before、after、as soon as 引出时间。说未来的事时，时间从句通常用一般现在时。",
+          "links": [],
+          "lesson": {
+            "usage": "约好到家后报平安时，主句说将要做的事，when 或 as soon as 后说触发这件事的时间。",
+            "pattern": "主语 + will + 原形 + when + 主语 + 一般现在时动词",
+            "wrong": "I’ll call when I will arrive.",
+            "right": "I’ll call when I arrive.",
+            "reason": "when 引导未来的时间状语从句，这里用 arrive。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I’ll call you when I get home.",
+                "zh": "我到家就给你打电话。"
+              },
+              {
+                "label": "否定",
+                "en": "I won’t leave until you arrive.",
+                "zh": "你到了我才走。"
+              },
+              {
+                "label": "提问",
+                "en": "Will you text me before you leave?",
+                "zh": "你走之前会给我发消息吗？"
+              }
+            ]
+          },
+          "example": "I’ll text you as soon as I arrive.",
+          "translation": "我一到就给你发消息。"
+        },
+        {
+          "title": "宾语从句和间接提问",
+          "rule": "把一个问题放在 Do you know 或 Could you tell me 后面时，里面的小句用陈述语序。",
+          "links": [],
+          "lesson": {
+            "usage": "礼貌问路时，先说 Could you tell me，再放疑问词和主语。原问题只能回答是或否时，用 if 或 whether 连接。",
+            "pattern": "主句 + 疑问词或 if / whether + 主语 + 动词",
+            "wrong": "Do you know where is the bank?",
+            "right": "Do you know where the bank is?",
+            "reason": "外层已经提问，内层用 the bank is 的顺序。",
+            "rows": [
+              {
+                "label": "肯定",
+                "en": "I know where she lives.",
+                "zh": "我知道她住在哪里。"
+              },
+              {
+                "label": "否定",
+                "en": "I don’t know if she’s home.",
+                "zh": "我不知道她是否在家。"
+              },
+              {
+                "label": "提问",
+                "en": "Could you tell me when the train leaves?",
+                "zh": "能告诉我火车何时开吗？"
+              }
+            ]
+          },
+          "example": "Do you know where the station is?",
+          "translation": "你知道车站在哪里吗？"
         }
       ]
     }

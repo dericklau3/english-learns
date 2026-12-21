@@ -8,6 +8,8 @@
 }
 
 .grammar-nav {
+  max-height: calc(100dvh - var(--header-height) - 40px);
+  overflow: auto;
   position: sticky;
   top: calc(var(--header-height) + 20px);
   display: grid;
@@ -143,6 +145,93 @@
 .grammar-example p + p {
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.lesson-details {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lesson-details summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  width: fit-content;
+  padding: 7px 0;
+  color: var(--plum);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.lesson-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.lesson-details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.lesson-details > p,
+.lesson-details table,
+.lesson-correction {
+  margin-top: 12px;
+}
+
+.lesson-pattern,
+.lesson-correction {
+  padding: 12px 14px;
+  background: var(--lavender);
+  border-radius: 10px;
+}
+
+.lesson-details strong {
+  color: var(--plum);
+  margin-right: 12px;
+}
+
+.lesson-details table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.lesson-details :is(th, td) {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lesson-details th {
+  background: #faf8f4;
+  font-weight: 600;
+}
+
+.lesson-examples th {
+  width: 6em;
+}
+
+.lesson-examples td span + span {
+  display: block;
+  color: var(--muted);
+}
+
+.lesson-correction {
+  background: #faf8f4;
+}
+
+.lesson-correction p:first-child strong {
+  color: #984135;
+}
+
+.lesson-correction p:nth-child(2) strong {
+  color: var(--green);
+}
+
+.lesson-correction p:last-child {
+  margin-top: 6px;
 }
 
 .grammar-lesson footer,
@@ -283,6 +372,7 @@
   }
 
   .grammar-nav {
+    max-height: none;
     position: static;
     display: flex;
     flex-wrap: wrap;
@@ -304,6 +394,15 @@
 }
 
 @media (max-width: 660px) {
+  .lesson-details :is(th, td) {
+    padding: 7px 4px;
+    font-size: 0.84rem;
+  }
+
+  .lesson-examples th {
+    width: 5em;
+  }
+
   .grammar-lesson,
   .grammar-sources {
     grid-template-columns: 1fr;
