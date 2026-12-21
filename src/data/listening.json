@@ -369,47 +369,44 @@
       "title": "美式发音",
       "items": [
         {
-          "title": "Rachel’s English",
-          "description": "跟真人视频看口型和舌位。主入口是元音合集，辅音和整句读法在下方。",
-          "url": "https://rachelsenglish.com/pronunciation-compilation/",
+          "title": "Rachel’s English · YouTube 美式发音合集",
+          "description": "点击标题打开元音、双元音和辅音的系统课程，按播放列表顺序学习。",
+          "url": "https://www.youtube.com/playlist?list=PLB043E64B8BE05FB7",
           "links": [
             {
-              "title": "美式英语辅音",
-              "url": "https://rachelsenglish.com/pronunciation-compilation-2/"
+              "title": "国际音标 IPA",
+              "url": "https://www.youtube.com/playlist?list=PL76E3034895AF6FF4"
             },
             {
-              "title": "T 的三种常见读法",
-              "url": "https://rachelsenglish.com/t-pronunciation/",
+              "title": "美式 T 的不同读法",
+              "url": "https://www.youtube.com/playlist?list=PLrqHrGoMJdTS7XYgdLUf05DWGyg_NCWjp",
               "id": "techniques"
             },
             {
-              "title": "water 的美式发音",
-              "url": "https://rachelsenglish.com/say-water/"
-            },
-            {
-              "title": "三音节单词的重音",
-              "url": "https://rachelsenglish.com/word-stress-three-syllable-words/",
+              "title": "双音节和三音节单词的重音",
+              "url": "https://www.youtube.com/playlist?list=PLrqHrGoMJdTRTVTTeFTa9Kn4zKB6kNKbb",
               "id": "word-stress"
             },
             {
-              "title": "连读：辅音接元音",
-              "url": "https://rachelsenglish.com/english-pronunciation-linking-consonant-vowel/",
+              "title": "连读与弱读",
+              "url": "https://www.youtube.com/playlist?list=PL8A78F4E25D2280A1",
               "id": "linking"
             },
             {
-              "title": "功能词的轻读",
-              "url": "https://rachelsenglish.com/function-words-pronunciation-intonationword-stress/"
-            },
-            {
-              "title": "疑问句的升降调",
-              "url": "https://rachelsenglish.com/questions-intonation/",
+              "title": "英语语调",
+              "url": "https://www.youtube.com/playlist?list=PLrqHrGoMJdTTSRNwRh0VVjO_KXA1La4Dw",
               "id": "intonation"
             },
             {
-              "title": "日常对话逐句拆解",
-              "url": "https://rachelsenglish.com/ben-franklin-exercise-a-double-date/"
+              "title": "从日常对话学美式发音",
+              "url": "https://www.youtube.com/playlist?list=PLrqHrGoMJdTQjpAE9LLYcpGqFOVQOyT7n"
+            },
+            {
+              "title": "查看频道全部播放列表",
+              "url": "https://www.youtube.com/@rachelsenglish/playlists"
             }
-          ]
+          ],
+          "id": "rachel"
         },
         {
           "title": "Sounds American",

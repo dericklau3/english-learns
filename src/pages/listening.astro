@@ -39,7 +39,7 @@ const lessonCount = levels.reduce((sum, group) => sum + group.lessons.length, 0)
               )}
               {links.length > 0 && (
                 <details>
-                  <summary>{id === 'voa' ? '更多节目' : '课程目录'}</summary>
+                  <summary>{id === 'rachel' ? 'YouTube 专题播放列表' : id === 'voa' ? '更多节目' : '课程目录'}</summary>
                   {links.map(link => (
                     <a id={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
                       {link.title}<Icon name="arrow-up-right" size={15} />
