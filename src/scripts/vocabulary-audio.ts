@@ -1,5 +1,5 @@
 // macOS 的 en-US 列表也包含铃声等特效音色，不能直接使用第一项。
-function americanVoice(engine: SpeechSynthesis) {
+export function americanVoice(engine: SpeechSynthesis) {
   const voices = engine.getVoices().filter((voice) => /^en[-_]US$/i.test(voice.lang));
   const natural = voices.filter((voice) =>
     /Samantha|Ava|Allison|Alex$|Zira|Aria|Jenny|Google US English|Natural|Enhanced|Premium/i.test(

@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+interface Props { text: string; label?: string }
+const { text, label = text } = Astro.props;
+---
+<button type="button" class="listen" data-say={text} aria-label={`美式朗读 ${text}`}>
+  <Icon name="volume" size={16} /><span>{label}</span>
+</button>

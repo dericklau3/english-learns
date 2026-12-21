@@ -1,0 +1,132 @@
+---
+import Recorder from './Recorder.astro';
+import data from '../data/pronunciation.json';
+import { vocabulary } from '../lib/vocabulary';
+import Listen from './ListenButton.astro';
+import Icon from './Icon.astro';
+
+const { sounds, pairs, stress, shadow, tips } = data;
+const terms = new Map(vocabulary.flatMap(({ words }) => words.map((entry) => [entry.word, entry] as const)));
+const video = 'https://rachelsenglish.com/';
+const topics = [
+  ['techniques', '技巧', '美式发音技巧', '先听目标词，再读整句话。闪音和弱读随语速、口音变化，不必刻意模仿每一次省音。', 'say-water/', '真人示范 · water'],
+  ['linking', '连读', '连读与弱读', '先慢读每个词，再把标出的部分连起来。听自然语速时，把注意力放在重读词上。', 'ben-franklin-exercise-a-double-date/', '真人对话拆解'],
+  ['intonation', '语调', '语调与节奏', '大写表示突出读，↗ 和 ↘ 表示音高变化。合成语音只供对照句子，语气变化请听真人示范。', 'ben-franklin-exercise-a-double-date/', '真人对话拆解'],
+];
+---
+<section id="american-ipa" class="unit">
+  <h2>美式音标 <small>{sounds.length} 张发音卡</small></h2>
+  <p>先看口型，再听词和例句。轻触喉咙，感受浊音的振动。先对比 <b>sheep</b> 和 <b>ship</b>。</p>
+  <div class="source-row">
+    <a href={video + 'pronunciation-compilation/'} target="_blank" rel="noopener noreferrer">真人示范 · 元音 ↗</a>
+    <a href={video + 'pronunciation-compilation-2/'} target="_blank" rel="noopener noreferrer">真人示范 · 辅音 ↗</a>
+    <a href="https://soundsamerican.net/" target="_blank" rel="noopener noreferrer">Sounds American ↗</a>
+  </div>
+  <div class="sound-cards">
+    {sounds.map(({ipa, words, category, voiced, position, tip, en, zh}, i) => (
+      <article class="panel drill" id={`sound-${i}`}>
+        <h3><b>/{ipa}/</b>{category} · {voiced ? '声带振动' : '声带不振动'}</h3>
+        <p>{position}</p>
+        <div class="model-words">
+          {words.map(({word, zh}) => <div><Listen text={word}/><span>{zh}</span></div>)}
+        </div>
+        <div class="sample"><Listen text={en}/><p>{zh}</p></div>
+        <p><strong>留意</strong>　{tip}</p>
+        <div class="source-row">
+          <a href={`https://dictionary.cambridge.org/pronunciation/english/${words[0].word}`} target="_blank" rel="noopener noreferrer">剑桥词典 · 听 {words[0].word} 的 US 发音 ↗</a>
+          <a href={video + (category === '辅音' ? 'pronunciation-compilation-2/' : 'pronunciation-compilation/')} target="_blank" rel="noopener noreferrer">真人口型合集 ↗</a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="sound-grid">
+    {sounds.map(({ipa, category, words}, i) => (
+      <>
+        {sounds[i - 1]?.category !== category && <h3>{category}</h3>}
+        <a href={`#sound-${i}`}><b>/{ipa}/</b><span lang="en">{words[0].word}</span></a>
+      </>
+    ))}
+  </div>
+</section>
+
+<section id="ear-training" class="unit">
+  <h2>听音辨词 <small>{pairs.length} 组</small></h2>
+  <p>先听一个词，选出你听到的拼写。答完再分别播放两个词，对比发音。</p>
+  <div class="panel drill" id="pair-game" data-pairs={JSON.stringify(pairs)} hidden>
+    <div class="pair-score"><span id="pair-number"></span><span id="pair-result"></span></div>
+    <button class="btn primary" id="play-pair" type="button"><Icon name="volume" size={17}/> 听题 / 重听</button>
+    <div class="pair-buttons">
+      {[0, 1].map(() => <button class="btn" type="button" disabled></button>)}
+    </div>
+    <p id="feedback" role="status">请先点「听题」。</p>
+    <button class="btn" id="next-pair" disabled type="button">下一组</button>
+  </div>
+  <details class="panel drill">
+    <summary>查看全部对比词</summary>
+    {pairs.map((pair) => (
+      <div class="pair-row">{pair.map(({word, ipa, zh}) => (
+        <div><Listen text={word}/><span>/{ipa}/ · {zh}</span></div>
+      ))}</div>
+    ))}
+  </details>
+</section>
+
+{topics.map(([id, category, title, intro, path, label]) => (
+  <section class="unit" id={id}>
+    <h2>{title}</h2>
+    <p>{intro}</p>
+    <div class="source-row"><a href={video + path} target="_blank" rel="noopener noreferrer">{label} ↗</a>
+      {id === 'techniques' && <a href={video + 't-pronunciation/'} target="_blank" rel="noopener noreferrer">T 的不同读法 ↗</a>}
+    </div>
+    {tips.filter((item) => item.category === category).map(({title, pattern, tip, en, zh}, index) => (
+      <details class="panel drill" open={index === 0}>
+        <summary>{title}<span>{pattern}</span></summary>
+        <p>{tip}</p>
+        <div class="sample"><Listen text={en}/><p>{zh}</p></div>
+      </details>
+    ))}
+  </section>
+))}
+<section class="unit" id="word-stress">
+  <h2>单词重音 <small>词表精选 · {stress.length} 词</small></h2>
+  <p>大写部分是主重音。拍一下手读出这一拍，其他音节轻快带过。先听单词，再听词表里的完整例句。</p>
+  <details class="panel drill" open>
+    <summary>同一个拼写，两种重音<span>PRE-sent / pre-SENT</span></summary>
+    <p>作名词表示礼物时重读第一音节，作动词表示展示时重读第二音节。先听整句，再对照词典里的两种美音。</p>
+    <div class="sample">
+      <Listen text="This present is for you." /><p>这份礼物是给你的。</p>
+      <Listen text="I’ll present the results tomorrow." /><p>我明天会展示结果。</p>
+    </div>
+    <div class="source-row">
+      <a href="https://dictionary.cambridge.org/pronunciation/english/present" target="_blank" rel="noopener noreferrer">听 present 的美音 ↗</a>
+      <a href="vocabulary.html">打开完整词表练习 →</a>
+    </div>
+  </details>
+  <div class="stress-list">
+    {stress.map((pattern) => {
+      const word = pattern.replaceAll('-', '').toLowerCase();
+      const entry = terms.get(word);
+      if (!entry) throw new Error('重音练习未找到词条 ' + word);
+      const {en, zh} = entry.examples[0];
+      return <article class="panel drill">
+        <Listen text={word} label={pattern} /> <a href={`vocabulary.html#${entry.anchor}`}>{entry.gloss} ↗</a>
+        <div class="sample"><Listen text={en}/><p>{zh}</p></div>
+      </article>
+    })}
+  </div>
+</section>
+
+<section class="unit" id="shadowing">
+  <h2>影子跟读 <small>{shadow.length} 个生活场景</small></h2>
+  <p>听完整句，再按斜线分段模仿。第二遍落后半拍跟读，最后录下自己的声音，对比重音、停顿和语调。</p>
+  <div class="source-row"><a href={video+'ben-franklin-exercise-a-double-date/'} target="_blank" rel="noopener noreferrer">跟真人对话练习 ↗</a></div>
+  <Recorder />
+  {shadow.map(({title, chunks, zh, tip}, i) => (
+    <article class="panel drill">
+      <h3>{String(i+1).padStart(2, '0')}　{title}</h3>
+      <div class="sample"><Listen text={chunks.replaceAll(' / ', ' ')} label={chunks}/><p>{zh}</p></div>
+      <p>{tip}</p>
+      <div class="source-row">{chunks.split(' / ').map((part) => <Listen text={part}/>)}</div>
+    </article>
+  ))}
+</section>

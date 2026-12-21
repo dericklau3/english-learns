@@ -1,7 +1,9 @@
 ---
+import SpeechTools from '../components/SpeechTools.astro';
 import Layout from '../layouts/DetailLayout.astro';
 import Icon from '../components/Icon.astro';
 import VoaLessons from '../components/VoaLessons.astro';
+import Pronunciation from '../components/Pronunciation.astro';
 import listening from '../data/listening.json';
 import '../styles/listening.css';
 
@@ -10,92 +12,85 @@ const levels = [
   { level: 1, ...level1, reviews: [] },
   { level: 2, ...level2 },
 ] as const;
-const firstLesson = level1.lessons[0];
-const firstAdvancedLesson = level2.lessons[0];
-if (!firstLesson || !firstAdvancedLesson) {
-  throw new Error('听力页的 VOA Level 1 和 Level 2 各需要至少一课。');
-}
+const units = [
+  ['american-ipa', '美式音标'], ['ear-training', '听音辨词'], ['techniques', '美式发音技巧'],
+  ['word-stress', '单词重音'], ['linking', '连读与弱读'], ['intonation', '语调与节奏'],
+  ['shadowing', '影子跟读'], ['voa-level-1', '初级听力'], ['voa-level-2', '进阶听力'],
+  ['next-listening', '听力测试'],
+];
 ---
 
 <Layout title="发音与听力">
   <main class="shell page listening-page">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Listening</p>
+        <p class="eyebrow">American English</p>
         <h1>发音与听力</h1>
-        <p class="subtitle">从 VOA 的日常对话开始，先听一遍，再对照英文稿跟读。</p>
+        <p class="subtitle">先听清词里的音，再跟着真人示范练习整句。</p>
       </div>
-      <a href="#american-ipa" class="btn"><Icon name="volume" size={17} /> 美式发音与音标</a>
+      <a href="#voa-level-1" class="btn"><Icon name="headphones" size={17} /> VOA 听力课</a>
     </div>
-
     <div class="listening-layout">
-      <div class="panel listening-library">
-        <div class="lesson-tools">
-          <nav aria-label="VOA 课程级别" class="level-switch">
-            {levels.map(({ level, lessons }) => (
-              <a href={`#voa-level-${level}`} data-level={level}>
-                Level {level}<span>{lessons.length} 课</span>
-              </a>
-            ))}
-          </nav>
-          <label class="lesson-search" hidden>
-            <Icon name="search" size={18} />
-            <input id="lesson-query" type="search" placeholder="搜索本级课名或课号" aria-label="搜索本级课名或课号" />
-          </label>
+      <aside>
+        <nav class="panel study-nav" aria-label="发音与听力目录">
+          {units.map(([id, title], i) => (
+            <a href={`#${id}`}><span>{String(i+1).padStart(2, '0')}</span>{title}</a>
+          ))}
+        </nav>
+        <details class="panel routine">
+          <summary>每天练习 40 分钟</summary>
+          <p>音标、辨音、发音技巧各 5 分钟。VOA 精听和影子跟读各 10 分钟。最后录音对比 5 分钟。</p>
+        </details>
+      </aside>
+      <div class="practice-area">
+        <SpeechTools />
+        <Pronunciation />
+        <div class="panel listening-library">
+          <p>先不看文字听一遍，再对照英文稿找出没听清的地方。选两句模仿，再到<a href="#shadowing">影子跟读</a>录音回听。</p>
+          <div class="lesson-tools">
+            <nav aria-label="VOA 课程级别" class="level-switch">
+              {levels.map(({ level, lessons }) => (
+                <a href={`#voa-level-${level}`} data-level={level}>
+                  Level {level}<span>{lessons.length} 课</span>
+                </a>
+              ))}
+            </nav>
+            <label class="lesson-search" hidden>
+              <Icon name="search" size={18} />
+              <input id="lesson-query" type="search" placeholder="搜索本级课名或课号" aria-label="搜索本级课名或课号" />
+            </label>
+          </div>
+          <p id="lesson-count" role="status"></p>
+          {levels.map(({ level, lessons, catalog, reviews }) => (
+            <section id={`voa-level-${level}`} class="lesson-level" aria-labelledby={`voa-level-${level}-title`}>
+              <div class="lesson-heading">
+                <h2 id={`voa-level-${level}-title`}>VOA Let’s Learn English <span>· Level {level}</span></h2>
+                <a href={catalog} target="_blank" rel="noopener noreferrer" aria-label={`查看 VOA Level ${level} 官方课程目录`}>
+                  官方目录 <Icon name="arrow-up-right" size={15} />
+                </a>
+              </div>
+              <VoaLessons level={level} lessons={lessons} reviews={reviews} />
+            </section>
+          ))}
+          <div class="lesson-empty" hidden>
+            <Icon name="search" size={26} />
+            <p>本级没有匹配的课程，试试其他课名或课号。</p>
+            <button type="button" class="btn" id="clear-lessons">清空搜索</button>
+          </div>
         </div>
-        <p id="lesson-count" role="status"></p>
-        {levels.map(({ level, lessons, catalog, reviews }) => (
-          <section id={`voa-level-${level}`} class="lesson-level" aria-labelledby={`voa-level-${level}-title`}>
-            <div class="lesson-heading">
-              <h2 id={`voa-level-${level}-title`}>VOA Let’s Learn English <span>· Level {level}</span></h2>
-              <a href={catalog} target="_blank" rel="noopener noreferrer" aria-label={`查看 VOA Level ${level} 官方课程目录`}>
-                官方目录 <Icon name="arrow-up-right" size={15} />
-              </a>
-            </div>
-            <VoaLessons level={level} lessons={lessons} reviews={reviews} />
-          </section>
-        ))}
-        <div class="lesson-empty" hidden>
-          <Icon name="search" size={26} />
-          <p>本级没有匹配的课程，试试其他课名或课号。</p>
-          <button type="button" class="btn" id="clear-lessons">清空搜索</button>
-        </div>
-      </div>
 
-      <aside class="listening-side" aria-label="发音与听力资源">
-        <div class="panel listening-guide">
-          <h2>跟读练习</h2>
-          <p>挑几句反复跟读，听不清的音再单独练习。</p>
-          <a class="voa-start" href={firstLesson.url} target="_blank" rel="noopener noreferrer">
-            <Icon name="play" size={16} /> 第 1 课 · {firstLesson.title}
-          </a>
-          <a class="voa-start" href={firstAdvancedLesson.url} target="_blank" rel="noopener noreferrer">
-            <Icon name="play" size={16} /> Level 2 第 1 课 · {firstAdvancedLesson.title}
-          </a>
-        </div>
-
-        <section class="panel listening-resources" aria-labelledby="american-ipa">
-          <h2 id="american-ipa"><Icon name="volume" size={20} /> 美式发音与音标</h2>
-          <a href="https://rachelsenglish.com/video-categories/" target="_blank" rel="noopener noreferrer">
-            <span>Rachel’s English</span> <Icon name="arrow-up-right" size={16} />
-            <p>在 Sounds 栏看元音、双元音和辅音视频。先听 <i lang="en-US">ship</i> /ɪ/ 和 <i lang="en-US">sheep</i> /i/ 的区别。</p>
-          </a>
-          <a href="https://soundsamerican.net/" target="_blank" rel="noopener noreferrer">
-            <span>Sounds American</span> <Icon name="arrow-up-right" size={16} />
-            <p>在美式语音互动图表上点选音标，逐个听示范。</p>
-          </a>
-        </section>
-        <section class="panel listening-resources" aria-labelledby="next-listening">
-          <h2 id="next-listening"><Icon name="headphones" size={20} /> 补充听力练习</h2>
+        <section class="unit panel listening-resources" id="next-listening">
+          <h2>听力测试</h2>
+          <p>打开 Randall’s ESL Lab，先盲听并做题，再读文字稿，最后关掉文字重听一次。</p>
           {extra.map(({ title, url, description }) => (
             <a href={url} target="_blank" rel="noopener noreferrer">
               <span>{title}</span> <Icon name="arrow-up-right" size={16} />
               <p>{description}</p>
             </a>
           ))}
-          <p class="listening-note">B1/B2 仅作选材参考，网站有自己的难度分级。</p>
+          <p class="listening-note">难度仅供选材参考。测试在外部网站完成。</p>
         </section>
-      </aside>
+      </div>
     </div>
   </main>
   <script src="../scripts/listening.ts"></script>

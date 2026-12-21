@@ -13,6 +13,7 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "base-uri 'none'",
+        "media-src 'self' blob:",
         "object-src 'none'",
         "form-action 'none'",
       ],

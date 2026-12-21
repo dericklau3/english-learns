@@ -1,0 +1,737 @@
+[
+  {
+    "level": "A1",
+    "id": "lunch",
+    "title": "午餐菜单",
+    "en": "Lunch at Green Café",
+    "paragraphs": [
+      {
+        "en": "We serve lunch from eleven to two. A chicken sandwich is six dollars. A cheese sandwich is five dollars.",
+        "zh": "午餐供应时间是十一点到两点。鸡肉三明治六美元，芝士三明治五美元。"
+      },
+      {
+        "en": "Both sandwiches come with a small salad. Water is free. Apple juice is two dollars a glass.",
+        "zh": "两种三明治都配一小份沙拉。水免费，苹果汁每杯两美元。"
+      }
+    ],
+    "phrases": [
+      [
+        "come with",
+        "随餐附送"
+      ],
+      [
+        "a glass",
+        "每杯"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "午餐几点结束？",
+        "options": [
+          "十一点",
+          "两点",
+          "六点"
+        ],
+        "answer": 1,
+        "reason": "from eleven to two 表示从十一点供应到两点。"
+      },
+      {
+        "prompt": "买一个芝士三明治，配沙拉和水，一共多少钱？",
+        "options": [
+          "五美元",
+          "六美元",
+          "七美元"
+        ],
+        "answer": 0,
+        "reason": "芝士三明治五美元，沙拉已包含在内，水也免费。"
+      }
+    ],
+    "summary": "The café serves sandwiches with salad from eleven to two."
+  },
+  {
+    "level": "A1",
+    "id": "bus",
+    "title": "周六的公交车",
+    "en": "The Saturday Bus",
+    "paragraphs": [
+      {
+        "en": "I take the bus to the pool. On school days, I get on at the park at eight. Today is Saturday.",
+        "zh": "我坐公交车去游泳池。上学的日子，我八点在公园上车。今天是星期六。"
+      },
+      {
+        "en": "On Saturdays, the first bus leaves the park at nine. It gets to the pool at nine twenty. My swim class starts at nine thirty.",
+        "zh": "星期六，首班车九点从公园出发，九点二十到游泳池。我的游泳课九点半开始。"
+      }
+    ],
+    "phrases": [
+      [
+        "get on",
+        "上车"
+      ],
+      [
+        "gets to",
+        "到达"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "今天首班车几点离开公园？",
+        "options": [
+          "八点",
+          "九点二十",
+          "九点"
+        ],
+        "answer": 2,
+        "reason": "今天是周六，用第二段的时刻表。九点二十是到达时间。"
+      },
+      {
+        "prompt": "坐首班车到游泳池后，离上课还有多久？",
+        "options": [
+          "十分钟",
+          "二十分钟",
+          "三十分钟"
+        ],
+        "answer": 0,
+        "reason": "九点二十到达，九点半上课，相差十分钟。"
+      }
+    ],
+    "summary": "On Saturday I can take the nine o’clock bus and get to the pool before class."
+  },
+  {
+    "level": "A1",
+    "id": "keys",
+    "title": "给室友的留言",
+    "en": "A Note for Ben",
+    "paragraphs": [
+      {
+        "en": "Hi Ben, I’m at work. Your keys are in the blue bowl by the door. My keys are in my bag.",
+        "zh": "本，我在上班。你的钥匙在门边的蓝碗里。我的钥匙在我的包里。"
+      },
+      {
+        "en": "Please take the dog for a walk before dinner. His red ball is under the chair. See you at seven!",
+        "zh": "晚饭前请带狗出去散步。它的红球在椅子下面。七点见！"
+      }
+    ],
+    "phrases": [
+      [
+        "by the door",
+        "在门边"
+      ],
+      [
+        "for a walk",
+        "去散步"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "本的钥匙在哪里？",
+        "options": [
+          "蓝碗里",
+          "包里",
+          "椅子下面"
+        ],
+        "answer": 0,
+        "reason": "留言写给 Ben，Your keys 指本的钥匙。包里是留言人的钥匙。"
+      },
+      {
+        "prompt": "本需要在晚饭前做什么？",
+        "options": [
+          "去上班",
+          "遛狗",
+          "买一个球"
+        ],
+        "answer": 1,
+        "reason": "take the dog for a walk 就是带狗散步，before dinner 限定了时间。"
+      }
+    ],
+    "summary": "Ben can find his keys by the door and needs to walk the dog before dinner."
+  },
+  {
+    "level": "A2",
+    "id": "picnic",
+    "title": "野餐改地点",
+    "en": "A Change of Plans",
+    "paragraphs": [
+      {
+        "en": "Hi everyone! We planned to meet at the lake this Sunday, but it might rain. Let’s have lunch at my apartment instead. The time is still twelve thirty.",
+        "zh": "大家好！我们原打算周日在湖边见面，但可能会下雨。改到我家吃午饭吧。时间还是十二点半。"
+      },
+      {
+        "en": "I’ll make soup and sandwiches. Please bring something to drink. If you need a ride, call me by Friday evening. My sister can pick you up at the station.",
+        "zh": "我会做汤和三明治。请带点喝的。需要搭车的话，最晚周五晚上给我打电话。我姐姐可以到车站接你。"
+      }
+    ],
+    "phrases": [
+      [
+        "by Friday evening",
+        "最晚周五晚上"
+      ],
+      [
+        "pick you up",
+        "去接你"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "邀请里哪一项变了？",
+        "options": [
+          "日期",
+          "时间",
+          "地点"
+        ],
+        "answer": 2,
+        "reason": "instead 引出替代地点，still 表明时间不变。"
+      },
+      {
+        "prompt": "需要搭车的朋友应该怎么做？",
+        "options": [
+          "周日直接去湖边",
+          "最晚周五晚上打电话",
+          "周六给姐姐写信"
+        ],
+        "answer": 1,
+        "reason": "call me by Friday evening 说明了联系方式和截止时间。"
+      }
+    ],
+    "summary": "Sunday lunch will be at the apartment, and guests should bring drinks."
+  },
+  {
+    "level": "A2",
+    "id": "package",
+    "title": "取件通知",
+    "en": "A Box at the Front Desk",
+    "paragraphs": [
+      {
+        "en": "A box arrived for you this morning. It was too big for your mailbox, so we left it at the front desk in Building B. Please bring a photo ID when you come.",
+        "zh": "今天上午有个包裹寄给你。包裹太大，放不进信箱，所以我们把它放在了 B 栋前台。来时请带有照片的身份证件。"
+      },
+      {
+        "en": "The desk closes at six on weekdays and at noon on Saturday. We’re closed on Sunday. If a friend comes for you, email us their name first. Your friend will also need a photo ID.",
+        "zh": "前台工作日六点下班，周六中午下班，周日不开。朋友代取的话，请先用邮件告诉我们对方的姓名。朋友也要带有照片的身份证件。"
+      }
+    ],
+    "phrases": [
+      [
+        "too big for",
+        "太大，放不进"
+      ],
+      [
+        "front desk",
+        "前台"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "为什么包裹在 B 栋？",
+        "options": [
+          "信箱装不下",
+          "收件人搬家了",
+          "周日没人上班"
+        ],
+        "answer": 0,
+        "reason": "too big 解释原因，so 后面是处理办法。"
+      },
+      {
+        "prompt": "让朋友代取时，哪种安排可行？",
+        "options": [
+          "周日带证件来",
+          "只发姓名，不带证件",
+          "提前发姓名，朋友周六上午带证件来"
+        ],
+        "answer": 2,
+        "reason": "代取要预先提供姓名并带证件，周六中午前前台开放。"
+      }
+    ],
+    "summary": "The box is at the front desk, and anyone who picks it up needs a photo ID."
+  },
+  {
+    "level": "A2",
+    "id": "shift",
+    "title": "交换班次",
+    "en": "Can We Trade Shifts?",
+    "paragraphs": [
+      {
+        "en": "Hi Luis, my daughter has a school concert on Thursday afternoon. I usually work from two to six that day. Could you take my shift this week? I can work your Friday morning shift in return.",
+        "zh": "路易斯，我女儿周四下午有学校音乐会。我那天通常两点到六点上班。这周你能替我吗？作为交换，我可以替你上周五的早班。"
+      },
+      {
+        "en": "Thanks for offering, Mia. I have a class on Thursday until three, but I can be at the store by three thirty. Can you ask Jo to cover the first hour and a half? I’d love to have Friday morning off.",
+        "zh": "米娅，谢谢你的提议。我周四上课到三点，但三点半前能到店里。你能请乔顶前一个半小时吗？我很想周五上午休息。"
+      }
+    ],
+    "phrases": [
+      [
+        "in return",
+        "作为交换"
+      ],
+      [
+        "have Friday morning off",
+        "周五上午休息"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "米娅为什么想换班？",
+        "options": [
+          "要上课",
+          "想参加女儿的音乐会",
+          "要去另一家店"
+        ],
+        "answer": 1,
+        "reason": "第一封消息提到女儿的音乐会，上课的是路易斯。"
+      },
+      {
+        "prompt": "如果乔同意帮忙，乔需要几点在店里替班？",
+        "options": [
+          "三点到六点",
+          "两点到三点",
+          "两点到三点半"
+        ],
+        "answer": 2,
+        "reason": "班次两点开始，路易斯三点半才能赶到，空缺一个半小时。"
+      }
+    ],
+    "summary": "Luis can cover most of Mia’s shift if Jo helps until three thirty."
+  },
+  {
+    "level": "B1",
+    "id": "library",
+    "title": "借一把电钻",
+    "en": "A Library of Things",
+    "paragraphs": [
+      {
+        "en": "When I moved into my first apartment, I spent more money on tools than on furniture. I used the drill once, put up two shelves, and never touched it again. So when a neighbor told me our library was lending tools, I decided to give it a try.",
+        "zh": "搬进第一套公寓时，我买工具花的钱比买家具还多。电钻只用过一次，装了两个架子就再也没碰过。所以邻居告诉我图书馆出借工具时，我决定试试。"
+      },
+      {
+        "en": "Last month I borrowed a carpet cleaner for free. The only problem was the wait. Every weekend was booked for a month, but a machine was available the following Tuesday. If your schedule is flexible, check the weekday list before you spend money on equipment.",
+        "zh": "上个月我免费借到了地毯清洗机。唯一的问题是得等。整个月的周末都约满了，但下周二还有一台。如果时间灵活，花钱买设备前先看看工作日的预约表。"
+      }
+    ],
+    "phrases": [
+      [
+        "give it a try",
+        "试试看"
+      ],
+      [
+        "was booked",
+        "已被预订"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "作者提到电钻是为了说明什么？",
+        "options": [
+          "装修公寓很容易",
+          "有些工具买来很少用",
+          "图书馆的电钻坏了"
+        ],
+        "answer": 1,
+        "reason": "once 和 never touched it again 突出了使用频率很低。"
+      },
+      {
+        "prompt": "按作者的建议，周末约满时应该先做什么？",
+        "options": [
+          "查看工作日档期",
+          "付费插队",
+          "换一家家具店"
+        ],
+        "answer": 0,
+        "reason": "作者用周二有空位的经历说明了最后一句的建议。"
+      }
+    ],
+    "summary": "Borrowing tools can save money if you can pick them up on a weekday."
+  },
+  {
+    "level": "B1",
+    "id": "trail",
+    "title": "两条步道",
+    "en": "Two Ways to the Falls",
+    "paragraphs": [
+      {
+        "en": "The map makes the river trail look like the obvious choice. It’s a mile shorter than the forest route, and you can hear the water almost the whole way. On a dry day, it’s the path I recommend to friends visiting for the first time.",
+        "zh": "从地图上看，沿河步道似乎是首选。它比森林路线短一英里，几乎一路都能听见水声。天气干燥时，我会推荐第一次来的朋友走这条路。"
+      },
+      {
+        "en": "After a storm, however, the rocks along the river stay wet for days. Last spring we spent so much time stepping around puddles that a family who took the longer trail reached the falls before we did. The forest route also has benches, which my parents appreciate whenever they come along.",
+        "zh": "不过暴雨过后，河边的石头好几天都晾不干。去年春天我们花了很多时间绕开水坑，走远路的一家人反倒比我们先到瀑布。森林路线还有长椅，我父母每次同行都很喜欢这一点。"
+      }
+    ],
+    "phrases": [
+      [
+        "the whole way",
+        "一路上"
+      ],
+      [
+        "stepping around puddles",
+        "绕开水坑"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "哪条路在地图上更短？",
+        "options": [
+          "森林路线",
+          "两条一样长",
+          "沿河步道"
+        ],
+        "answer": 2,
+        "reason": "a mile shorter than 表明沿河步道短一英里。"
+      },
+      {
+        "prompt": "去年春天的经历说明了什么？",
+        "options": [
+          "短路线也可能更费时",
+          "森林里的长椅不够用",
+          "两条路都关闭了"
+        ],
+        "answer": 0,
+        "reason": "绕水坑很费时，走远路的人反而先到。however 提示情况发生变化。"
+      }
+    ],
+    "summary": "The river trail is shorter, but the forest route may be faster after rain."
+  },
+  {
+    "level": "B1",
+    "id": "coffee",
+    "title": "咖啡店书评",
+    "en": "A Book for the Morning Train",
+    "paragraphs": [
+      {
+        "en": "I bought The Corner Table because the cover promised a mystery. A man leaves a notebook in a coffee shop, and the owner tries to find him. By the second chapter, I had already guessed who he was. I almost stopped reading.",
+        "zh": "我买《角落那张桌子》是因为封面说这是个悬疑故事。一个男人把笔记本落在咖啡店里，店主试图找到他。到第二章我就猜出了他的身份，差点弃读。"
+      },
+      {
+        "en": "What kept me going were the people who came in for coffee. Each chapter follows a different customer, and a tiny detail in one story often explains something in the next. The chapters are short enough to finish on my ride to work. I’d recommend it to anyone who enjoys stories about ordinary people.",
+        "zh": "让我读下去的是来喝咖啡的那些人。每章写一位不同的顾客，一个故事的小细节经常能解释下一个故事里的事。章节很短，上班途中就能读完一章。我会把它推荐给喜欢普通人故事的读者。"
+      }
+    ],
+    "phrases": [
+      [
+        "kept me going",
+        "让我继续下去"
+      ],
+      [
+        "short enough to finish",
+        "短到可以读完"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "作者为什么差点弃读？",
+        "options": [
+          "人物太多",
+          "谜底太容易猜",
+          "通勤时间太短"
+        ],
+        "answer": 1,
+        "reason": "第二章作者就猜到了男人的身份，悬念不足。"
+      },
+      {
+        "prompt": "哪类读者最可能喜欢这本书？",
+        "options": [
+          "只爱复杂谜题的人",
+          "想学经营咖啡店的人",
+          "喜欢相互关联的日常故事的人"
+        ],
+        "answer": 2,
+        "reason": "每章写不同顾客，细节相互呼应，而且结尾明确推荐给喜欢普通人故事的读者。"
+      }
+    ],
+    "summary": "The mystery is easy to solve, but the customers’ stories make the book worth reading."
+  },
+  {
+    "level": "B2",
+    "id": "square",
+    "title": "广场上的长椅",
+    "en": "Where People Sit",
+    "paragraphs": [
+      {
+        "en": "When the city replaced twelve fixed benches in the square with forty lightweight chairs, the local paper declared the project a success. On the first Saturday, a volunteer counted twice as many seated visitors at noon as on the previous Saturday. Photographs showed groups arranging chairs in circles while others moved into the shade.",
+        "zh": "市政府把广场上的十二张固定长椅换成四十把轻便椅子后，当地报纸宣布项目成功。第一个周六，一名志愿者统计到中午坐着的访客人数是前一个周六的两倍。照片里，有人把椅子围成圈，也有人把椅子搬到阴凉处。"
+      },
+      {
+        "en": "What the headline left out was the opening of a weekend food market that very morning. A crowd buying lunch would have needed somewhere to sit regardless of the furniture. The photographs offer convincing evidence that visitors value being able to rearrange their seats. Whether the chairs actually attract more people is a separate question, one that counts on ordinary weekdays might help answer.",
+        "zh": "标题没提的是，周末食品市集恰好在当天上午开张。不管用什么家具，买午饭的人都需要地方坐。照片有力地表明，访客看重能自由调整座位这一点。至于椅子能否真正吸引更多人，则是另一个问题，普通工作日的统计或许能帮忙回答。"
+      }
+    ],
+    "phrases": [
+      [
+        "left out",
+        "遗漏了"
+      ],
+      [
+        "regardless of",
+        "不管"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "照片能直接支持哪个判断？",
+        "options": [
+          "游客主动调整了座位布局",
+          "椅子使客流翻倍",
+          "市集每天都开放"
+        ],
+        "answer": 0,
+        "reason": "照片记录了围成圈和移到阴凉处的行为，没有证明客流增加的原因。"
+      },
+      {
+        "prompt": "作者为什么建议在普通工作日统计？",
+        "options": [
+          "了解志愿者的工作时间",
+          "减少周末市集对观察的干扰",
+          "确认椅子的采购成本"
+        ],
+        "answer": 1,
+        "reason": "市集与换椅子同时发生。工作日观察有助于区分两者的影响。"
+      }
+    ],
+    "summary": "Visitors used the chairs flexibly, but the new market may explain the larger crowd."
+  },
+  {
+    "level": "B2",
+    "id": "meetings",
+    "title": "取消例会之后",
+    "en": "The Missing Half Hour",
+    "paragraphs": [
+      {
+        "en": "Our design team voted to replace its Monday meeting with a shared document. The change gave each of us an extra half hour, at least on paper. By Wednesday, however, my inbox was full of private messages asking which version of a sketch had been approved. Several colleagues had been editing different copies of the same file.",
+        "zh": "设计团队投票决定用共享文档取代周一例会。至少从账面上看，每个人都多了半小时。然而到了周三，我收件箱里满是私信，都在问哪个版本的草图获批了。几位同事一直在编辑同一文件的不同副本。"
+      },
+      {
+        "en": "We kept the document but added a short section at the top for decisions, each with a date and a link to the approved file. Questions dropped sharply. Looking back, I suspect that what we missed about the meeting was the final minute, when someone usually summed up what we had agreed to. The rest of the conversation turned out to be optional.",
+        "zh": "我们保留了文档，在顶部加了一小栏记录决定，每项都附日期和获批文件链接。疑问大幅减少。回头看，我觉得大家怀念的是例会最后一分钟，那时通常会有人总结达成的共识。其余讨论原来可以省掉。"
+      }
+    ],
+    "phrases": [
+      [
+        "at least on paper",
+        "至少从账面上看"
+      ],
+      [
+        "summed up",
+        "总结了"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "为什么作者给节省的半小时加了限定？",
+        "options": [
+          "会议实际开了一个小时",
+          "团队只允许纸质文件",
+          "后续沟通可能抵消节省的时间"
+        ],
+        "answer": 2,
+        "reason": "on paper 后接大量私信，说明表面节省的时间可能又花在了确认信息上。"
+      },
+      {
+        "prompt": "团队最终保留了例会的哪项功能？",
+        "options": [
+          "明确并记录共同决定",
+          "现场绘制草图",
+          "每周投票"
+        ],
+        "answer": 0,
+        "reason": "文档顶部的决定栏承担了原先会议最后一分钟总结共识的作用。"
+      }
+    ],
+    "summary": "A shared record of decisions saved the team from repeated questions after meetings ended."
+  },
+  {
+    "level": "B2",
+    "id": "repair",
+    "title": "维修店的承诺",
+    "en": "What a Warranty Buys",
+    "paragraphs": [
+      {
+        "en": "A repair shop near my office offers two prices for the same screen replacement. The higher price includes a year of free repairs for accidental damage. A sign above the counter says that most customers choose the cheaper option, a detail the owner is surprisingly willing to advertise.",
+        "zh": "办公室附近的一家维修店为同一种换屏服务提供两种价格。高价方案包括一年内意外损坏免费维修。柜台上方的牌子说多数顾客选择便宜的方案，店主竟然乐意公开这个细节。"
+      },
+      {
+        "en": "At first I took the sign as a warning against paying extra. Then I watched a delivery driver put his phone back on his handlebars in the pouring rain. A cracked screen might cost him an entire shift. Even if the more expensive plan rarely pays for itself across all customers, the average tells us little about the risks faced by someone whose livelihood depends on a working phone.",
+        "zh": "起初我把这块牌子理解为提醒大家别多花钱。接着，我看到一位送货员在大雨中把手机装回车把上。屏幕碎了可能让他损失整班的收入。即使总体来看贵的方案很少能回本，平均情况也很难反映靠手机谋生的人所面对的风险。"
+      }
+    ],
+    "phrases": [
+      [
+        "took the sign as",
+        "把告示理解为"
+      ],
+      [
+        "pays for itself",
+        "值回成本"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "牌子公布的是哪项信息？",
+        "options": [
+          "每年碎屏的比例",
+          "大多数顾客选低价方案",
+          "送货员损失的收入"
+        ],
+        "answer": 1,
+        "reason": "most customers choose 描述顾客的选择，没有给出损坏概率。"
+      },
+      {
+        "prompt": "提到送货员主要是为了说明什么？",
+        "options": [
+          "雨天一定会损坏手机",
+          "店主不该提供两个价格",
+          "个人承担的后果可能与一般顾客不同"
+        ],
+        "answer": 2,
+        "reason": "作者用可能损失一班收入说明，个人工作对手机的依赖会影响保障的价值。"
+      }
+    ],
+    "summary": "The value of extra coverage depends on how much a broken phone would disrupt someone’s work."
+  },
+  {
+    "level": "C1",
+    "id": "archive",
+    "title": "档案中的沉默",
+    "en": "What the Archive Preserves",
+    "paragraphs": [
+      {
+        "en": "Among the thousands of letters preserved by the town’s first newspaper, scarcely a dozen object to the demolition of the old station. On the strength of this apparent consensus, a recent exhibition describes the project as an unusually popular instance of urban renewal. The claim would carry considerably more weight had the newspaper retained all the correspondence it received. Its editor, however, instructed staff to file only those letters that were eventually published.",
+        "zh": "镇上第一家报纸保存了数千封信，其中反对拆除老车站的寥寥无几，连十二封都难凑齐。最近的一场展览依据这种表面上的共识，把该工程描述为一个格外受欢迎的城市更新案例。假如报社保存了收到的所有来信，这一说法会有说服力得多。然而，编辑要求员工只把最终刊登的信件归档。"
+      },
+      {
+        "en": "There is a further complication. The station served workers who commuted from neighboring towns, yet the paper explicitly gave preference to local residents. Even a perfectly impartial selection from that narrower pool would tell us little about the passengers most affected. The archive remains invaluable, though perhaps for a different inquiry. It allows us to reconstruct, in considerable detail, whose objections the editors deemed worthy of a public hearing.",
+        "zh": "问题还不止于此。车站服务于从邻镇通勤的工人，报纸却明确优先考虑本地居民。即使从这个较窄的群体中完全公正地筛选，也很难让我们了解受影响最大的乘客。档案仍然极其宝贵，只是更适合回答另一个问题。它使我们能够相当细致地还原编辑认为哪些人的异议值得让公众听见。"
+      }
+    ],
+    "phrases": [
+      [
+        "On the strength of",
+        "依据，凭借"
+      ],
+      [
+        "gave preference to",
+        "优先考虑"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "什么最直接削弱了展览对民意的判断？",
+        "options": [
+          "档案信件总量很大",
+          "只有刊登过的来信才被留存",
+          "报社创办得很早"
+        ],
+        "answer": 1,
+        "reason": "had the newspaper retained 是倒装的过去虚拟条件，暗示来信保存不全，档案经过筛选。"
+      },
+      {
+        "prompt": "结尾如何重新界定档案的价值？",
+        "options": [
+          "可用于估算通勤人数",
+          "证明拆迁没有反对者",
+          "可研究编辑如何选择公开的声音"
+        ],
+        "answer": 2,
+        "reason": "最后一句将研究对象转向编辑的取舍，尤其是 deemed worthy 所体现的判断。"
+      }
+    ],
+    "summary": "The letters reveal editorial priorities more reliably than public opinion about the demolition."
+  },
+  {
+    "level": "C1",
+    "id": "translation",
+    "title": "译者的取舍",
+    "en": "A Deliberate Repetition",
+    "paragraphs": [
+      {
+        "en": "Reviewers of the new translation have singled out its elegance, reserving particular praise for the variety of verbs with which the translator renders a single recurring expression. In the original, whenever a member of the family leaves the house, the narrator uses precisely the same unremarkable phrase. By the fifth departure the repetition has become faintly irritating, as though the narrator were mechanically checking names off a list.",
+        "zh": "评论者特别肯定了新译本的优雅，尤其赞赏译者用多种动词翻译同一个反复出现的表达。原作中，每当有家庭成员离开房子，叙述者就会用完全相同、平淡无奇的措辞。到了第五次离家，这种重复已略显恼人，仿佛叙述者在机械地逐个勾掉名单上的名字。"
+      },
+      {
+        "en": "Only when the youngest child slips away without the customary announcement does the purpose of this monotony become apparent. The reader registers the omission a full page before anyone in the household notices her absence. In smoothing out what might reasonably have struck a translator as clumsy prose, the English version forfeits that brief, unsettling interval in which the reader alone knows that something has gone wrong.",
+        "zh": "直到最小的孩子悄悄离开，惯常的宣告却没有出现，这种单调的用意才显露出来。读者察觉到这处缺漏，整整一页之后家人才发现她不见了。译者觉得原文笨拙也情有可原，但英文版把文字润色流畅的同时，也失去了那段短暂而令人不安的时刻，当时只有读者知道出了问题。"
+      }
+    ],
+    "phrases": [
+      [
+        "singled out",
+        "特别指出"
+      ],
+      [
+        "smoothing out",
+        "把不顺畅之处改得流畅"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "原作的重复产生了什么叙事效果？",
+        "options": [
+          "建立规律，让读者察觉例外",
+          "让离家的顺序无法判断",
+          "让家人比读者更早发现异常"
+        ],
+        "answer": 0,
+        "reason": "固定表达建立预期，孩子离开时它没有出现，读者就先于家人意识到异常。"
+      },
+      {
+        "prompt": "作者对译者的态度最接近哪一项？",
+        "options": [
+          "完全赞同评论者的赞美",
+          "理解润色动机，同时指出损失",
+          "认为译者故意删去情节"
+        ],
+        "answer": 1,
+        "reason": "reasonably 承认选择有道理，forfeits 则强调英文版牺牲了悬念。"
+      }
+    ],
+    "summary": "By varying a repeated phrase, the translator inadvertently removes an early warning for the reader."
+  },
+  {
+    "level": "C1",
+    "id": "trial",
+    "title": "试点如何推广",
+    "en": "The Cost of a Successful Trial",
+    "paragraphs": [
+      {
+        "en": "The district’s proposal to extend its tutoring program to every school rests on an impressive statistic. In the six schools that piloted the scheme, attendance at voluntary study sessions nearly doubled. Less frequently remarked upon is the fact that each participating principal had spent years cultivating relationships with retired teachers, many of whom agreed to supervise the sessions without charge. The budget submitted to the board assumes that this arrangement can be replicated throughout the district.",
+        "zh": "学区打算把辅导项目推广到所有学校，依据是一项亮眼的统计结果。在六所试点学校，自愿参加自习辅导的人次几乎翻倍。很少有人提到，每位参与试点的校长都花了多年时间与退休教师建立联系，其中许多人同意无偿指导。提交给委员会的预算假定这种安排可以在整个学区复制。"
+      },
+      {
+        "en": "To insist on counting the value of those donated hours may sound like an exercise in accounting pedantry. Yet a school obliged to hire tutors would have to divert funds from somewhere else, quite possibly from the very activities that draw students to campus after class. A more revealing trial would include schools without an established volunteer network and document what they give up in order to participate.",
+        "zh": "坚持计算这些志愿工时的价值，听起来或许有些过分计较账目。但必须雇用辅导老师的学校就得从别处调钱，很可能恰好挤占那些吸引学生课后留校的活动经费。更有参考价值的试点应纳入缺乏成熟志愿者网络的学校，并记录它们为参与项目放弃了什么。"
+      }
+    ],
+    "phrases": [
+      [
+        "rests on",
+        "以……为依据"
+      ],
+      [
+        "divert funds from",
+        "从……调拨资金"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "预算暗含什么前提？",
+        "options": [
+          "所有学校的出勤人次都会翻倍",
+          "学生愿意付费",
+          "其他学校也能获得类似的免费人力"
+        ],
+        "answer": 2,
+        "reason": "this arrangement 指前文退休教师无偿指导的安排，预算假定它可以复制。"
+      },
+      {
+        "prompt": "作者期望新试点额外揭示什么？",
+        "options": [
+          "参与项目要牺牲哪些原有活动或资源",
+          "哪些校长最受欢迎",
+          "如何取消所有课后活动"
+        ],
+        "answer": 0,
+        "reason": "what they give up 对应前文调拨经费可能挤占其他活动，关注的是机会成本。"
+      }
+    ],
+    "summary": "A wider trial should measure what schools without volunteer tutors would have to sacrifice."
+  }
+]

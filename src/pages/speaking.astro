@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/DetailLayout.astro';
 import Icon from '../components/Icon.astro';
+import Listen from '../components/ListenButton.astro';
+import SpeechTools from '../components/SpeechTools.astro';
+import Recorder from '../components/Recorder.astro';
 import speaking from '../data/speaking.json';
 import '../styles/speaking.css';
 
@@ -16,7 +19,7 @@ const categories = speaking.categories.map((category) => ({
 
 function buildPrompt(scenario: { role: string; alternate?: boolean }) {
   const guidance = scenario.alternate ? alternateInstructions : instructions;
-  return [guidance, scenario.role, opening].join(' ');
+  return [guidance, '请使用自然的美式英语。有真实音频可供判断时再点评我的发音，优先指出一处重音或连读问题。只用虚构的个人信息。', scenario.role, opening].join(' ');
 }
 ---
 
@@ -26,7 +29,7 @@ function buildPrompt(scenario: { role: string; alternate?: boolean }) {
       <div>
         <p class="eyebrow">Speaking</p>
         <h1>开口说英语</h1>
-        <p class="subtitle">选一个生活场景，和 ChatGPT 练一段英语对话。</p>
+        <p class="subtitle">{sceneNumber} 个生活场景。先听美式对话，再接话，最后换个条件自己说。</p>
       </div>
       <button class="btn" id="shuffle-scene" type="button" hidden>
         <Icon name="shuffle" size={17} /> 随机场景
@@ -80,13 +83,46 @@ function buildPrompt(scenario: { role: string; alternate?: boolean }) {
                   <h3>{scene.title}</h3>
                   <p>{scene.description}</p>
                 </div>
-                <label for={`prompt-${scene.id}`}>对话提示词</label>
+                <div class="dialogue">
+                  {scene.dialogue.map(({ en, zh }, i) => (
+                    <div class:list={['line', { reply: i % 2 === 1 }]}>
+                      <span>{i % 2 === 0 ? '对方' : '你'}</span>
+                      <div><Listen text={en} /><p lang="zh-CN">{zh}</p></div>
+                    </div>
+                  ))}
+                </div>
+                <p class="focus-line">重点表达 <Listen text={scene.focus} /><span>{scene.focusZh}</span></p>
+                <div class="challenge">
+                  <h4>换个条件自己说</h4>
+                  <p>{scene.challenge}</p>
+                  <p>回听时检查：关键信息说全了吗？重音是否清楚？能不能少停顿一次？</p>
+                </div>
+                <label for={`prompt-${scene.id}`}>和 ChatGPT 继续练习</label>
                 <textarea id={`prompt-${scene.id}`} aria-label={`${scene.title}提示词`} readonly rows="6">{buildPrompt(scene)}</textarea>
               </article>
             ))}
           </section>
         ))}
 
+        <div id="studio" hidden>
+          <div class="speak-modes" role="group" aria-label="选择练习方式">
+            <button type="button" data-mode="model">听示范</button>
+            <button type="button" data-mode="reply">角色接话</button>
+            <button type="button" data-mode="solo">独立表达</button>
+          </div>
+          <SpeechTools />
+          <div class="dialogue-actions">
+            <button type="button" class="btn" id="play-lines"><Icon name="play" size={16} /><span>播放整段</span></button>
+            <button type="button" class="btn" id="translation-toggle" aria-pressed="false">隐藏中文</button>
+            <span id="turn-count" aria-live="polite"></span>
+          </div>
+        </div>
+        <div id="turn-actions" hidden>
+          <p>轮到你了。先说出自己的回答，再看参考句。</p>
+          <button type="button" class="btn" id="reveal-reply" aria-expanded="false">查看参考回答</button>
+          <button type="button" class="btn primary" id="next-turn">下一轮</button>
+        </div>
+        <Recorder />
         <div class="speaking-actions">
           <button type="button" class="btn primary copy-role" hidden>
             <Icon name="copy" size={17} /> 复制提示词
@@ -96,7 +132,7 @@ function buildPrompt(scenario: { role: string; alternate?: boolean }) {
           </a>
         </div>
         <p class="copy-note" role="status"></p>
-        <p class="practice-tip">把提示词粘贴到 ChatGPT，开启语音对话后开始练习。本站不会自动发送消息或使用麦克风。</p>
+        <p class="practice-tip">把提示词粘贴到 ChatGPT，开启语音对话即可继续练习。复制内容不含录音。</p>
       </div>
     </div>
   </main>

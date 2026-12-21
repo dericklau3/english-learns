@@ -15,5 +15,340 @@
       "url": "https://breakingnewsenglish.com/",
       "description": "用新闻练阅读和词汇；0–6 是网站自己的难度标记，不等同于 CEFR。"
     }
+  ],
+  "levels": [
+    {
+      "level": "A1",
+      "name": "入门",
+      "items": [
+        [
+          "办公室海报",
+          "poster-work"
+        ],
+        [
+          "考场须知",
+          "poster-exam-candidates"
+        ],
+        [
+          "餐厅菜单",
+          "restaurant-menu"
+        ],
+        [
+          "学习时间表",
+          "study-timetable"
+        ],
+        [
+          "机场出发信息屏",
+          "airport-departures-board"
+        ],
+        [
+          "读懂名片",
+          "business-cards"
+        ],
+        [
+          "看懂词典释义",
+          "dictionary-definitions"
+        ],
+        [
+          "度假屋出租广告",
+          "holiday-home-adverts"
+        ],
+        [
+          "招聘广告",
+          "job-adverts"
+        ],
+        [
+          "工作便条",
+          "notes-work"
+        ],
+        [
+          "学生证申请表",
+          "student-card-application"
+        ],
+        [
+          "朋友间的短信",
+          "text-messages-friend"
+        ]
+      ]
+    },
+    {
+      "level": "A2",
+      "name": "初级",
+      "items": [
+        [
+          "给新朋友的留言",
+          "message-new-friend"
+        ],
+        [
+          "机场通知",
+          "airport-notice"
+        ],
+        [
+          "朋友的来信",
+          "email-friend"
+        ],
+        [
+          "学期末成绩报告",
+          "end-term-report"
+        ],
+        [
+          "遗忘曲线图解",
+          "infographic-forgetting-curve"
+        ],
+        [
+          "面试邀请函",
+          "invitation-job-interview"
+        ],
+        [
+          "挑选会议场地",
+          "choosing-conference-venue"
+        ],
+        [
+          "英语课程简章",
+          "english-course-prospectus"
+        ],
+        [
+          "职业简介",
+          "professional-profile-summaries"
+        ],
+        [
+          "学习技巧",
+          "study-skills-tips"
+        ]
+      ]
+    },
+    {
+      "level": "B1",
+      "name": "中级",
+      "items": [
+        [
+          "健身房宣传单",
+          "flyer-gym"
+        ],
+        [
+          "旅行指南",
+          "travel-guide"
+        ],
+        [
+          "请求帮助的邮件",
+          "email-request-help"
+        ],
+        [
+          "不同年龄段的数字生活",
+          "digital-habits-across-generations"
+        ],
+        [
+          "百科词条",
+          "encyclopedia-entry"
+        ],
+        [
+          "识别假新闻",
+          "how-spot-fake-news"
+        ],
+        [
+          "企业创新",
+          "innovation-business"
+        ],
+        [
+          "筹备活动",
+          "planning-event"
+        ],
+        [
+          "机器人教师",
+          "robot-teachers"
+        ],
+        [
+          "社交媒体达人",
+          "social-media-influencers"
+        ],
+        [
+          "精灵传说",
+          "legend-fairies"
+        ],
+        [
+          "《火星救援》书评",
+          "martian-book-review"
+        ]
+      ]
+    },
+    {
+      "level": "B2",
+      "name": "中高级",
+      "items": [
+        [
+          "《塑料海洋》影评",
+          "plastic-ocean-film-review"
+        ],
+        [
+          "短篇小说选段",
+          "short-story-extract"
+        ],
+        [
+          "朋友的邮件",
+          "email-friend"
+        ],
+        [
+          "小行星",
+          "asteroids"
+        ],
+        [
+          "文化差异与领导力",
+          "cultural-expectations-leadership"
+        ],
+        [
+          "即时聊天记录",
+          "instant-messages"
+        ],
+        [
+          "星球大战与英雄神话",
+          "star-wars-hero-myth"
+        ],
+        [
+          "不购物运动",
+          "buy-nothing-movement"
+        ],
+        [
+          "共享经济",
+          "sharing-economy"
+        ],
+        [
+          "桥梁为何倒塌",
+          "why-bridges-collapse"
+        ],
+        [
+          "工作与生活的平衡",
+          "work-life-balance"
+        ]
+      ]
+    },
+    {
+      "level": "C1",
+      "name": "高级",
+      "items": [
+        [
+          "越野跑者人物传记",
+          "biography-kilian-jornet"
+        ],
+        [
+          "香蕉面临的威胁",
+          "threat-bananas"
+        ],
+        [
+          "商务交往中的文化差异",
+          "cultural-behaviour-business"
+        ],
+        [
+          "四本书的内容简介",
+          "four-book-summaries"
+        ],
+        [
+          "如何给予和接受正面反馈",
+          "giving-receiving-positive-feedback"
+        ],
+        [
+          "恐怖片的老套路",
+          "horror-film-cliches"
+        ],
+        [
+          "人类语言的演化",
+          "how-humans-evolved-language"
+        ],
+        [
+          "火星上的生命",
+          "life-mars"
+        ],
+        [
+          "处理棘手问题",
+          "managing-problem"
+        ],
+        [
+          "政治宣言",
+          "political-manifestos"
+        ],
+        [
+          "可持续发展的超市",
+          "sustainable-supermarkets"
+        ],
+        [
+          "世界现状",
+          "state-world"
+        ]
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "title": "入门短文",
+      "source": "ESL Fast",
+      "items": [
+        {
+          "title": "红色浆果",
+          "description": "用简单短句读一个小故事，配填空和听写。",
+          "url": "https://www.eslfast.com/supereasy/se/supereasy009.htm"
+        },
+        {
+          "title": "小宝宝和袜子",
+          "description": "读动作描写，练习常见动词。",
+          "url": "https://www.eslfast.com/easyread/es/easy001.htm"
+        },
+        {
+          "title": "更多超短故事",
+          "description": "从日常小事读起，每次选一篇。",
+          "url": "https://www.eslfast.com/supereasy/index.htm"
+        }
+      ]
+    },
+    {
+      "title": "美式听读",
+      "source": "VOA Learning English",
+      "items": [
+        {
+          "title": "咖啡还是茶？",
+          "description": "边听边读，认识和咖啡、茶有关的英语习语。",
+          "url": "https://learningenglish.voanews.com/a/coffee-or-tea-/4551468.html"
+        },
+        {
+          "title": "麦琪的礼物",
+          "description": "读欧·亨利的圣诞故事，留意两份礼物之间的联系。",
+          "url": "https://learningenglish.voanews.com/a/a-23-2008-12-19-voa2-83140277/129385.html"
+        },
+        {
+          "title": "词语背后的故事",
+          "description": "从实际语境理解美式习语。",
+          "url": "https://learningenglish.voanews.com/z/987"
+        },
+        {
+          "title": "美国短篇故事",
+          "description": "按作品选择故事，练习跟随情节阅读。",
+          "url": "https://learningenglish.voanews.com/z/1581"
+        },
+        {
+          "title": "时事报道",
+          "description": "用英语了解新闻，试着概括事件经过。",
+          "url": "https://learningenglish.voanews.com/z/3521"
+        },
+        {
+          "title": "科学新闻",
+          "description": "从科学报道里积累主题词汇。",
+          "url": "https://learningenglish.voanews.com/z/1579"
+        }
+      ]
+    },
+    {
+      "title": "英文原著",
+      "source": "Project Gutenberg",
+      "items": [
+        {
+          "title": "爱丽丝梦游仙境",
+          "description": "在书页选择 Read online now，按章阅读。",
+          "url": "https://www.gutenberg.org/ebooks/11"
+        },
+        {
+          "title": "福尔摩斯探案集",
+          "description": "从单个案件开始，读人物对话、找推理线索。",
+          "url": "https://www.gutenberg.org/ebooks/1661"
+        }
+      ]
+    }
   ]
 }
