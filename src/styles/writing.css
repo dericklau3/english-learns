@@ -90,7 +90,6 @@
   gap: 18px;
 }
 
-.writing-exercise,
 .writing-handoff,
 .writing-fallback {
   padding: 24px 28px;
@@ -150,76 +149,11 @@
   box-shadow: 0 1px 4px #38291518;
 }
 
-#writing-hint {
-  margin: 10px 0 16px;
-  color: var(--green);
-  font-size: 0.9rem;
-}
-
-#writing-hint summary {
-  cursor: pointer;
-  width: fit-content;
-}
-
-#writing-hint p,
-#answer-note {
-  margin: 8px 0;
-  color: var(--muted);
-  line-height: 1.65;
-  font-size: 0.9rem;
-}
-
-.exercise-pager {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 12px;
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-  font-size: 0.84rem;
-  color: var(--muted);
-}
-
-.exercise-pager button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.writing-question {
-  margin: 14px 0 0;
-  padding: 16px 20px;
-  background: #fcf1e4;
-  color: #633f20;
-  border-radius: 12px;
-}
-
-.writing-question span {
-  color: #985b27;
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-}
-
-.writing-question p {
-  margin: 4px 0 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.draft-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-bottom: 8px;
-}
-
-.draft-heading label {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
+#writing-reference { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+#writing-reference summary { color: var(--green); font-weight: 600; }
+#writing-reference p { margin-top: 8px; }
+#example { font-weight: 600; }
+#translation { color: var(--muted); }
 
 .writing-workspace textarea {
   display: block;
@@ -232,64 +166,6 @@
   color: var(--ink);
   font: inherit;
   line-height: 1.65;
-}
-
-#writing-draft {
-  min-height: 86px;
-}
-
-#writing-draft::placeholder {
-  color: #867e74;
-  font-size: 0.93rem;
-}
-
-#writing-draft:focus {
-  outline: none;
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px var(--tint);
-}
-
-#draft-note {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-#writing-answer {
-  margin-top: 10px;
-}
-
-#writing-answer summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  min-height: 32px;
-  margin-left: auto;
-  list-style: none;
-  cursor: pointer;
-  color: var(--green);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-#writing-answer summary::-webkit-details-marker,
-#writing-answer[open] summary span:first-of-type,
-#writing-answer:not([open]) summary span:last-of-type {
-  display: none;
-}
-
-#writing-answer[open] summary svg:last-child {
-  transform: rotate(180deg);
-}
-
-#answer-text {
-  margin: 8px 0 0;
-  background: var(--tint);
-  border-radius: 12px;
-  padding: 14px 18px;
-  color: var(--green);
-  line-height: 1.6;
-  font-weight: 600;
 }
 
 .writing-handoff > p {
@@ -371,7 +247,6 @@
 }
 
 @media (max-width: 550px) {
-  .writing-exercise,
   .writing-handoff,
   .writing-fallback {
     padding: 18px;
@@ -379,18 +254,6 @@
 
   .writing-layout h2 {
     font-size: 1.06rem;
-  }
-
-  .writing-question {
-    padding: 12px 16px;
-  }
-
-  .writing-question p {
-    font-size: 1.06rem;
-  }
-
-  #writing-answer {
-    margin-top: 6px;
   }
 
   .writing-actions {
