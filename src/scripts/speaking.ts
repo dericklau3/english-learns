@@ -1,50 +1,43 @@
-import { bindPracticeAudio } from './practice-audio';
 import { copyPrompt } from './clipboard';
 
 const page = document.querySelector<HTMLElement>('.speaking-page')!;
-const categories = [...page.querySelectorAll<HTMLElement>('.scenario-category')];
 const scenes = [...page.querySelectorAll<HTMLElement>('.scenario')];
-const links = page.querySelectorAll<HTMLAnchorElement>('.scenario-index a, .scene-choices a');
+const links = page.querySelectorAll<HTMLAnchorElement>('.scenario-index a');
 const picker = page.querySelector<HTMLSelectElement>('#category-select')!;
-const position = page.querySelector<HTMLElement>('#scene-position')!;
 const status = page.querySelector<HTMLElement>('.copy-note')!;
 let current = 0;
 
-const { tools, stopSpeech } = bindPracticeAudio();
-tools.hidden = false;
-for (const model of page.querySelectorAll<HTMLDetailsElement>('details.model')) {
-  model.addEventListener('toggle', () => {
-    if (!model.open && !model.closest<HTMLElement>('.scenario')!.hidden) stopSpeech();
-  });
-}
+// 旧版 50 个细分场景的书签仍指向各自的主题。
+const legacyTopics = [
+  'practice-01', 'practice-02', 'practice-03', 'practice-04', 'practice-05',
+  'practice-06', 'practice-07', 'practice-08', 'practice-09', 'practice-10',
+];
+const legacyEnds = [4, 10, 15, 20, 24, 28, 32, 39, 44, 50];
 
 function showScene(index: number, updateHash = true) {
   current = (index + scenes.length) % scenes.length;
   const scene = scenes[current]!;
-  const category = scene.closest<HTMLElement>('.scenario-category')!;
 
-  for (const item of categories) item.hidden = item !== category;
   for (const item of scenes) item.hidden = item !== scene;
   for (const link of links) {
-    if (link.hash === '#' + scene.id || link.hash === '#' + category.id) {
+    if (link.hash === '#' + scene.id) {
       link.setAttribute('aria-current', 'true');
     } else {
       link.removeAttribute('aria-current');
     }
   }
 
-  stopSpeech();
-  scene.querySelector('.model summary')!.after(tools);
-  picker.value = category.id;
-  position.textContent = `${current + 1} / ${scenes.length}`;
+  picker.value = scene.id;
   status.textContent = '';
   if (updateHash) history.replaceState(history.state, '', '#' + scene.id);
 }
 
 function showTarget(id: string, updateHash: boolean) {
-  const category = categories.find((item) => item.id === id || item.id + '-title' === id);
-  const scene = category?.querySelector('.scenario') ?? scenes.find((item) => item.id === id);
-  showScene(scene instanceof HTMLElement ? scenes.indexOf(scene) : 0, updateHash);
+  const legacy = /^scenario-([1-9]\d*)$/.exec(id);
+  const target = legacy
+    ? legacyTopics[legacyEnds.findIndex(end => Number(legacy[1]) <= end)]
+    : id.replace(/-title$/, '');
+  showScene(Math.max(0, scenes.findIndex(scene => scene.id === target)), updateHash);
 }
 
 for (const link of links) {
@@ -56,8 +49,6 @@ for (const link of links) {
 }
 
 picker.addEventListener('change', () => showTarget(picker.value, true));
-page.querySelector('#prev-scene')!.addEventListener('click', () => showScene(current - 1));
-page.querySelector('#next-scene')!.addEventListener('click', () => showScene(current + 1));
 page.querySelector('#shuffle-scene')!.addEventListener('click', () => {
   showScene(current + 1 + Math.floor(Math.random() * (scenes.length - 1)));
 });
@@ -70,7 +61,7 @@ window.addEventListener('hashchange', () => showTarget(location.hash.slice(1), f
 showTarget(location.hash.slice(1), false);
 page.classList.add('interactive');
 for (const control of page.querySelectorAll<HTMLElement>(
-  '#shuffle-scene, .scene-stepper, .category-picker, .copy-role',
+  '#shuffle-scene, .category-picker, .copy-role',
 )) {
   control.hidden = false;
 }

@@ -121,34 +121,6 @@
   text-underline-offset: 4px;
 }
 
-.practice-modes {
-  display: flex;
-  gap: 4px;
-  margin-top: 16px;
-  background: #f8f7f4;
-  border-radius: 12px;
-  padding: 4px;
-}
-
-.practice-modes button {
-  flex: 1;
-  padding: 9px 2px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.practice-modes button[aria-pressed="true"] {
-  background: white;
-  color: var(--green);
-  font-weight: 650;
-  box-shadow: 0 1px 4px #38291518;
-}
-
 #writing-reference { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
 #writing-reference summary { color: var(--green); font-weight: 600; }
 #writing-reference p { margin-top: 8px; }
@@ -168,14 +140,8 @@
   line-height: 1.65;
 }
 
-.writing-handoff > p {
-  margin: 6px 0 14px;
-  font-size: 0.93rem;
-  color: var(--muted);
-  line-height: 1.65;
-}
-
 #prompt {
+  margin-top: 16px;
   border-color: transparent;
   background: #f8f7f4;
   color: #514e48;

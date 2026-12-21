@@ -364,21 +364,198 @@
       }
     ]
   },
-  "extra": [
+  "resources": [
     {
-      "title": "Randall’s ESL Lab · Easy",
-      "url": "https://www.esl-lab.com/easy/",
-      "description": "先做简短的日常对话题，再读文字稿，重听漏掉的关键词。"
+      "id": "american-ipa",
+      "title": "美式音标与口型",
+      "items": [
+        {
+          "source": "Pronuncian",
+          "title": "美式发音表",
+          "description": "按元音、双元音和辅音查找单个音的发音讲解。",
+          "url": "https://pronuncian.com/sounds"
+        },
+        {
+          "source": "Rachel’s English",
+          "title": "元音与双元音",
+          "description": "真人视频展示嘴唇、下巴和舌头的位置变化。",
+          "url": "https://rachelsenglish.com/pronunciation-compilation/"
+        },
+        {
+          "source": "Rachel’s English",
+          "title": "美式英语辅音",
+          "description": "按音查找辅音的发音部位和示范词。",
+          "url": "https://rachelsenglish.com/pronunciation-compilation-2/"
+        },
+        {
+          "source": "VOA Learning English",
+          "title": "How to Pronounce",
+          "description": "按集浏览 VOA 的美式发音短视频。",
+          "url": "https://learningenglish.voanews.com/z/6042"
+        },
+        {
+          "source": "Sounds American",
+          "title": "发音图解",
+          "description": "按发音选择图解和示范视频。",
+          "url": "https://soundsamerican.net/"
+        }
+      ]
     },
     {
-      "title": "Randall’s ESL Lab · Intermediate",
-      "url": "https://www.esl-lab.com/intermediate/",
-      "description": "建议练到 B1 时使用。选日常对话练，带文字稿和练习。"
+      "id": "ear-training",
+      "title": "易混音对比",
+      "items": [
+        {
+          "source": "Pronuncian",
+          "title": "相似元音对照",
+          "description": "选两个容易混淆的元音，听只有一个音不同的单词。",
+          "url": "https://pronuncian.com/minimal-pairs"
+        },
+        {
+          "source": "VOA Learning English",
+          "title": "/ɛ/ 和 /æ/",
+          "description": "视频对比两种短元音的口型和声音。",
+          "url": "https://learningenglish.voanews.com/a/5609580.html"
+        },
+        {
+          "source": "VOA Learning English",
+          "title": "/p/ 和 /b/",
+          "description": "视频对比双唇音的发音和例词。",
+          "url": "https://learningenglish.voanews.com/a/4233022.html"
+        }
+      ]
     },
     {
-      "title": "Randall’s ESL Lab · Difficult",
-      "url": "https://www.esl-lab.com/difficult/",
-      "description": "建议练到 B2 时使用。内容更长、语速更快，也有文字稿和练习。"
+      "id": "techniques",
+      "title": "美式 T 的读法",
+      "items": [
+        {
+          "source": "Rachel’s English",
+          "title": "T 的三种常见读法",
+          "description": "听不同单词里的 T，观察舌尖如何移动。",
+          "url": "https://rachelsenglish.com/t-pronunciation/"
+        },
+        {
+          "source": "Rachel’s English",
+          "title": "water 的美式发音",
+          "description": "看慢动作口型，听 water 中间的闪音和词尾的 R。",
+          "url": "https://rachelsenglish.com/say-water/"
+        }
+      ]
+    },
+    {
+      "id": "word-stress",
+      "title": "单词重音",
+      "items": [
+        {
+          "source": "Pronuncian",
+          "title": "音节与重音入门",
+          "description": "了解重读音节和非重读音节在时长、音高上的区别。",
+          "url": "https://pronuncian.com/introduction-to-syllable-stress"
+        },
+        {
+          "source": "Rachel’s English",
+          "title": "三音节单词",
+          "description": "通过视频例词对比重音落在不同音节时的发音。",
+          "url": "https://rachelsenglish.com/word-stress-three-syllable-words/"
+        }
+      ]
+    },
+    {
+      "id": "linking",
+      "title": "连读与弱读",
+      "items": [
+        {
+          "source": "Pronuncian",
+          "title": "英语连读入门",
+          "description": "按前后两个音的组合了解词与词之间如何衔接。",
+          "url": "https://pronuncian.com/introduction-to-linking"
+        },
+        {
+          "source": "Rachel’s English",
+          "title": "辅音接元音",
+          "description": "真人示范前一个词的尾辅音怎样接上下一个词的元音。",
+          "url": "https://rachelsenglish.com/english-pronunciation-linking-consonant-vowel/"
+        },
+        {
+          "source": "Rachel’s English",
+          "title": "功能词的轻读",
+          "description": "结合整句话听功能词的重音和语调变化。",
+          "url": "https://rachelsenglish.com/function-words-pronunciation-intonationword-stress/"
+        }
+      ]
+    },
+    {
+      "id": "intonation",
+      "title": "语调与节奏",
+      "items": [
+        {
+          "source": "Pronuncian",
+          "title": "句子重音",
+          "description": "了解一句话里哪些词突出信息，哪些词通常轻读。",
+          "url": "https://pronuncian.com/introduction-to-sentence-stress"
+        },
+        {
+          "source": "Rachel’s English",
+          "title": "疑问句的升降调",
+          "description": "对比一般疑问句和特殊疑问句的句尾音高。",
+          "url": "https://rachelsenglish.com/questions-intonation/"
+        },
+        {
+          "source": "Pronuncian",
+          "title": "美式发音播客",
+          "description": "按主题浏览有关语音、节奏和语调的音频节目。",
+          "url": "https://pronuncian.com/podcasts"
+        }
+      ]
+    },
+    {
+      "id": "shadowing",
+      "title": "真实语速听读",
+      "items": [
+        {
+          "source": "Rachel’s English",
+          "title": "日常对话逐句拆解",
+          "description": "通过一次相约出游的对话听自然语速下的弱读和连读。",
+          "url": "https://rachelsenglish.com/ben-franklin-exercise-a-double-date/"
+        },
+        {
+          "source": "VOA Learning English",
+          "title": "American Stories · 美国故事",
+          "description": "按作品选英语短篇，打开节目页听故事、看英文稿。",
+          "url": "https://learningenglish.voanews.com/z/1581"
+        },
+        {
+          "source": "VOA Learning English",
+          "title": "As It Is · 时事英语",
+          "description": "按新闻主题选择带音频的英语报道。",
+          "url": "https://learningenglish.voanews.com/z/3521"
+        }
+      ]
+    },
+    {
+      "id": "next-listening",
+      "title": "分级对话听力",
+      "items": [
+        {
+          "source": "Randall’s ESL Lab",
+          "title": "入门 · Easy",
+          "description": "日常生活中的简短对话，按话题选择音频和文字稿。",
+          "url": "https://www.esl-lab.com/easy/"
+        },
+        {
+          "source": "Randall’s ESL Lab",
+          "title": "中级 · Intermediate",
+          "description": "更长的情景对话，包含人物、时间和事件细节。",
+          "url": "https://www.esl-lab.com/intermediate/"
+        },
+        {
+          "source": "Randall’s ESL Lab",
+          "title": "进阶 · Difficult",
+          "description": "语速和内容更有挑战的对话，附原站听力材料。",
+          "url": "https://www.esl-lab.com/difficult/"
+        }
+      ]
     }
   ]
 }

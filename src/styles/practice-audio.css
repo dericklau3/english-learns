@@ -1,4 +1,4 @@
-.sound-tools, .sound-tools label, .record-actions {
+.sound-tools, .sound-tools label {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -36,4 +36,3 @@
 }
 .listen svg { flex: none; }
 .listen:hover, .listen.speaking { color: var(--green); text-decoration: underline; }
-#recorder audio { margin-top: 10px; width: 100%; }

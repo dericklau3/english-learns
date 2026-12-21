@@ -1,24 +1,13 @@
 ---
 import Layout from '../layouts/DetailLayout.astro';
 import Icon from '../components/Icon.astro';
-import Listen from '../components/ListenButton.astro';
-import SpeechTools from '../components/SpeechTools.astro';
 import speaking from '../data/speaking.json';
 import '../styles/speaking.css';
 
-const { instructions, alternateInstructions, opening } = speaking;
-let sceneNumber = 0;
-const categories = speaking.categories.map((category) => ({
-  ...category,
-  scenarios: category.scenarios.map((scenario) => ({
-    ...scenario,
-    id: `scenario-${++sceneNumber}`,
-  })),
-}));
+const { categories, instructions, conversation } = speaking;
 
-function buildPrompt(scenario: { role: string; challenge: string; alternate?: boolean }) {
-  const guidance = scenario.alternate ? alternateInstructions : instructions;
-  return [guidance, '请使用自然的美式英语。有真实音频可供判断时再点评我的发音，优先指出一处重音或连读问题。只用虚构的个人信息。', scenario.role, `完成第一轮对话后，请按这个要求引导我再练一次：「${scenario.challenge}」`, opening].join(' ');
+function buildPrompt(title: string) {
+  return [`请当我的美式英语口语陪练。今天的主题是「${title}」。`, instructions, conversation].join('\n\n');
 }
 ---
 
@@ -28,7 +17,7 @@ function buildPrompt(scenario: { role: string; challenge: string; alternate?: bo
       <div>
         <p class="eyebrow">Speaking</p>
         <h1>开口说英语</h1>
-        <p class="subtitle">{sceneNumber} 个生活场景。选择场景，复制提示词到 ChatGPT 开启美式英语语音对话。</p>
+        <p class="subtitle">选一个主题，把提示词粘贴到 ChatGPT，再从它给出的情境中选择。</p>
       </div>
       <button class="btn" id="shuffle-scene" type="button" hidden>
         <Icon name="shuffle" size={17} /> 随机场景
@@ -36,72 +25,37 @@ function buildPrompt(scenario: { role: string; challenge: string; alternate?: bo
     </div>
 
     <div class="speaking-layout">
-      <nav class="panel scenario-index" aria-label="场景分类">
-        <h2>场景分类 <span>{sceneNumber} 个场景</span></h2>
-        {categories.map(({ id, title, scenarios }, index) => (
+      <nav class="panel scenario-index" aria-label="场景主题">
+        <h2>场景主题 <span>{categories.length} 个</span></h2>
+        {categories.map(({ id, title }, index) => (
           <a href={`#${id}`}>
             <span class="category-number">{String(index + 1).padStart(2, '0')}</span>
             {title}
-            <span class="category-size">{scenarios.length}</span>
           </a>
         ))}
       </nav>
       <label class="panel category-picker" hidden>
-        选择分类
+        选择主题
         <select id="category-select">
-          {categories.map(({ id, title, scenarios }) => (
-            <option value={id}>{title}（{scenarios.length}）</option>
+          {categories.map(({ id, title }) => (
+            <option value={id}>{title}</option>
           ))}
         </select>
         <Icon name="chevron-down" size={18} />
       </label>
 
       <div class="panel speaking-practice">
-        <div class="practice-top">
-          <h2>选择场景</h2>
-          <div class="scene-stepper" hidden>
-            <span id="scene-position" aria-live="polite"></span>
-            <button class="icon-btn" type="button" id="prev-scene" aria-label="上一个场景">
-              <Icon name="chevron-left" size={17} />
-            </button>
-            <button class="icon-btn" type="button" id="next-scene" aria-label="下一个场景">
-              <Icon name="chevron-right" size={17} />
-            </button>
-          </div>
-        </div>
-
-        {categories.map(({ id, title, scenarios }) => (
-          <section class="scenario-category" id={id} aria-labelledby={`${id}-title`}>
-            <h3 id={`${id}-title`}>{title}</h3>
-            <nav aria-label={`${title}的场景`} class="scene-choices">
-              {scenarios.map((scene) => <a href={`#${scene.id}`}>{scene.title}</a>)}
-            </nav>
-            {scenarios.map((scene) => (
-              <article class="scenario" id={scene.id}>
-                <div class="scene-brief">
-                  <h3>{scene.title}</h3>
-                  <p>{scene.description}</p>
-                </div>
-                <details class="model">
-                  <summary>查看双语对话与重点表达</summary>
-                <div class="dialogue">
-                  {scene.dialogue.map(({ en, zh }, i) => (
-                    <div class:list={['line', { reply: i % 2 === 1 }]}>
-                      <span>{i % 2 === 0 ? '对方' : '你'}</span>
-                      <div><Listen text={en} /><p lang="zh-CN">{zh}</p></div>
-                    </div>
-                  ))}
-                </div>
-                <p class="focus-line">重点表达 <Listen text={scene.focus} /><span>{scene.focusZh}</span></p>
-                </details>
-                <label for={`prompt-${scene.id}`}>ChatGPT 语音对话提示词</label>
-                <textarea id={`prompt-${scene.id}`} aria-label={`${scene.title}提示词`} readonly rows="6">{buildPrompt(scene)}</textarea>
-              </article>
-            ))}
-          </section>
+        {categories.map(({ id, title }) => (
+          <article class="scenario" id={id}>
+            <div class="scene-brief">
+              <h2>{title}</h2>
+              <p>回复编号选择情境，或说“换一批”获取更多选项。</p>
+            </div>
+            <label for={`prompt-${id}`}>ChatGPT 语音对话提示词</label>
+            <textarea id={`prompt-${id}`} aria-label={`${title}提示词`} readonly rows="9">{buildPrompt(title)}</textarea>
+          </article>
         ))}
 
-        <SpeechTools />
         <div class="speaking-actions">
           <button type="button" class="btn primary copy-role" hidden>
             <Icon name="copy" size={17} /> 复制提示词
@@ -111,7 +65,7 @@ function buildPrompt(scenario: { role: string; challenge: string; alternate?: bo
           </a>
         </div>
         <p class="copy-note" role="status"></p>
-        <p class="practice-tip">粘贴提示词后，在 ChatGPT 中开启语音对话。</p>
+        <p class="practice-tip">选好情境后，在 ChatGPT 中开启语音对话。</p>
       </div>
     </div>
   </main>

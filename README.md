@@ -14,9 +14,8 @@
 | [vocabulary.json](src/data/vocabulary.json) | 生活场景、单词、中英文例句 |
 | [words.json](src/data/words.json) | 旧版 `words.html` 的补充词汇 |
 | [grammar.json](src/data/grammar.json) | 教程、语法卡片和写作主题，两个页面共享主题顺序 |
-| [listening.json](src/data/listening.json) | VOA 两级课程、复习和补充资源 |
-| [pronunciation.json](src/data/pronunciation.json) | 美式发音卡、辨音题、技巧、重音和分段跟读 |
-| [speaking.json](src/data/speaking.json) | 口语场景、双语对话、练习词组、独立表达任务和提示词 |
+| [listening.json](src/data/listening.json) | 美式发音、听力资源和 VOA 两级课程目录 |
+| [speaking.json](src/data/speaking.json) | 口语主题与 ChatGPT 对话提示词 |
 | [reading.json](src/data/reading.json) | 分级原文目录、入门短文、美式听读、英文原著和补充阅读链接 |
 | [passages.json](src/data/passages.json) | 原创分级短文、中文对照、重点表达、理解题和复述示范 |
 
@@ -36,9 +35,9 @@
 - 每组按使用场景收录单词和短语，数量不限。目录按数组顺序连续编号，分组 `id` 仅用于书签和学习记录。新组使用未使用过的编号，合并时在 [vocabulary.ts](src/scripts/vocabulary.ts) 的 `oldGroups` 保留旧编号跳转。
 - 词条的 `anchor` 是固定书签。排序、换组时随词条原样保留。新增词条按 `g组号-w序号` 分配全表未用过的书签，勿按当前显示位置重新编号。
 - `audioLabel` 影响词典 US 链接的无障碍说明。`listen` 表示可听原声，`lookup` 表示前往词典查找。单词和例句的喇叭都在本页使用浏览器的美式英语语音（`en-US`），具体音色取决于设备。点击单词或「词典」才会打开剑桥词典。
-- 造句与翻译按语法主题和出题方式生成 ChatGPT 提示词，附句型与双语例句供查阅。
-- 开口说英语按场景生成 ChatGPT 语音对话提示词，附可朗读的双语示范。两页的练习都在 ChatGPT 中完成。
-- 发音和口语页使用设备的 en-US 合成语音，真人示范通过外链打开。重音练习的大写部分表示主重音，去掉连字符并转成小写后须匹配词表。发音与听力页的跟读录音需要 HTTPS 或 localhost 和麦克风权限，仅在本页暂存，不上传。
+- 造句与翻译每个语法主题只生成一份 ChatGPT 提示词，统一包含中译英、情景造句和句子纠错，附句型与双语例句供查阅。
+- 开口说英语每个主题只提供一份提示词，由 ChatGPT 列出情境，用户选定后再开始对话。两页的练习都在 ChatGPT 中完成。
+- 发音与听力页按主题链接到原站课程，站内只提供目录和 VOA 课程搜索。阅读页的示例朗读使用设备的 en-US 合成语音。
 - 写作提示词模板在 [grammar.ts](src/lib/grammar.ts)。修改常用提示词时只需改模板，不必逐个修改主题。
 - 页面、布局、复用组件、浏览器交互和样式分别在 `src/pages/`、`src/layouts/`、`src/components/`、`src/scripts/`、`src/styles/`。
 

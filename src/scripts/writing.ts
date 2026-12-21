@@ -1,4 +1,4 @@
-import { practiceModes, writingPrompt, type PracticeMode } from '../lib/grammar';
+import { writingPrompt } from '../lib/grammar';
 import { copyPrompt } from './clipboard';
 
 const picker = document.querySelector<HTMLElement>('#grammar-topics')!;
@@ -12,17 +12,12 @@ const promptBox = document.querySelector<HTMLTextAreaElement>('#prompt')!;
 const copy = document.querySelector<HTMLButtonElement>('#copy-prompt')!;
 const status = document.querySelector<HTMLElement>('#copy-status')!;
 
-const modeBar = document.querySelector<HTMLElement>('.practice-modes')!;
-const modes = modeBar.querySelectorAll<HTMLButtonElement>('button');
-let mode: PracticeMode = '中译英';
 let current: HTMLButtonElement;
 
 function showTopic(topic: HTMLButtonElement) {
   current = topic;
   toggle.setAttribute('aria-expanded', 'false');
   for (const item of topics) item.setAttribute('aria-pressed', String(item === current));
-  for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-
   const name = current.textContent.trim();
   title.textContent = name;
   grammar.hash = current.id;
@@ -30,7 +25,7 @@ function showTopic(topic: HTMLButtonElement) {
   document.getElementById('pattern')!.textContent = pattern!;
   document.getElementById('example')!.textContent = example!;
   document.getElementById('translation')!.textContent = translation!;
-  promptBox.value = writingPrompt(name, pattern!, mode);
+  promptBox.value = writingPrompt(name, pattern!);
   status.textContent = '';
 
   if (current.offsetTop < list.scrollTop ||
@@ -49,11 +44,6 @@ function readHash() {
 }
 
 for (const topic of topics) topic.addEventListener('click', () => selectTopic(topic));
-modes.forEach((button, i) => button.addEventListener('click', () => {
-  mode = practiceModes[i];
-  showTopic(current);
-}));
-
 toggle.addEventListener('click', () => {
   const opening = toggle.getAttribute('aria-expanded') === 'false';
   toggle.setAttribute('aria-expanded', String(opening));
@@ -70,7 +60,6 @@ copy.addEventListener('click', () => {
   void copyPrompt(promptBox, status, '已复制。打开 ChatGPT 后粘贴即可。');
 });
 
-modeBar.hidden = false;
 picker.hidden = false;
 random.hidden = topics.length < 2;
 copy.hidden = false;

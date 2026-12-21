@@ -1,22 +1,18 @@
 ---
-import SpeechTools from '../components/SpeechTools.astro';
 import Layout from '../layouts/DetailLayout.astro';
 import Icon from '../components/Icon.astro';
 import VoaLessons from '../components/VoaLessons.astro';
-import Pronunciation from '../components/Pronunciation.astro';
 import listening from '../data/listening.json';
 import '../styles/listening.css';
 
-const { level1, level2, extra } = listening;
+const { level1, level2, resources } = listening;
 const levels = [
   { level: 1, ...level1, reviews: [] },
   { level: 2, ...level2 },
 ] as const;
 const units = [
-  ['american-ipa', '美式音标'], ['ear-training', '听音辨词'], ['techniques', '美式发音技巧'],
-  ['word-stress', '单词重音'], ['linking', '连读与弱读'], ['intonation', '语调与节奏'],
-  ['shadowing', '影子跟读'], ['voa-level-1', '初级听力'], ['voa-level-2', '进阶听力'],
-  ['next-listening', '听力测试'],
+  ...resources.map(({ id, title }) => [id, title]),
+  ...levels.map(({ level }) => [`voa-level-${level}`, `VOA 听力 · Level ${level}`]),
 ];
 ---
 
@@ -26,7 +22,7 @@ const units = [
       <div>
         <p class="eyebrow">American English</p>
         <h1>发音与听力</h1>
-        <p class="subtitle">先听清词里的音，再跟着真人示范练习整句。</p>
+        <p class="subtitle">按主题找美式发音视频、听力音频和英文原稿。点击标题在原站打开。</p>
       </div>
       <a href="#voa-level-1" class="btn"><Icon name="headphones" size={17} /> VOA 听力课</a>
     </div>
@@ -37,16 +33,20 @@ const units = [
             <a href={`#${id}`}><span>{String(i+1).padStart(2, '0')}</span>{title}</a>
           ))}
         </nav>
-        <details class="panel routine">
-          <summary>每天练习 40 分钟</summary>
-          <p>音标、辨音、发音技巧各 5 分钟。VOA 精听和影子跟读各 10 分钟。最后录音对比 5 分钟。</p>
-        </details>
       </aside>
-      <div class="practice-area">
-        <SpeechTools />
-        <Pronunciation />
+      <div class="resource-area">
+        {resources.map(({ id, title, items }) => (
+          <section class="unit panel listening-resources" id={id}>
+            <h2>{title}</h2>
+            {items.map(({ title, url, description, source }) => (
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                <span>{title}</span><Icon name="arrow-up-right" size={16} />
+                <p><strong>{source}</strong> · {description}</p>
+              </a>
+            ))}
+          </section>
+        ))}
         <div class="panel listening-library">
-          <p>先不看文字听一遍，再对照英文稿找出没听清的地方。选两句模仿，再到<a href="#shadowing">影子跟读</a>录音回听。</p>
           <div class="lesson-tools">
             <nav aria-label="VOA 课程级别" class="level-switch">
               {levels.map(({ level, lessons }) => (
@@ -78,18 +78,6 @@ const units = [
             <button type="button" class="btn" id="clear-lessons">清空搜索</button>
           </div>
         </div>
-
-        <section class="unit panel listening-resources" id="next-listening">
-          <h2>听力测试</h2>
-          <p>打开 Randall’s ESL Lab，先盲听并做题，再读文字稿，最后关掉文字重听一次。</p>
-          {extra.map(({ title, url, description }) => (
-            <a href={url} target="_blank" rel="noopener noreferrer">
-              <span>{title}</span> <Icon name="arrow-up-right" size={16} />
-              <p>{description}</p>
-            </a>
-          ))}
-          <p class="listening-note">难度仅供选材参考。测试在外部网站完成。</p>
-        </section>
       </div>
     </div>
   </main>

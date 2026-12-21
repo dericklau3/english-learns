@@ -2,7 +2,7 @@
 import Layout from '../layouts/DetailLayout.astro';
 import Icon from '../components/Icon.astro';
 import grammar from '../data/grammar.json';
-import { numberTopics, practiceModes, writingPrompt } from '../lib/grammar';
+import { numberTopics, writingPrompt } from '../lib/grammar';
 import '../styles/writing.css';
 
 const groups = numberTopics(grammar.groups);
@@ -59,7 +59,7 @@ if (!firstTopic) throw new Error('grammar.json 的首个分组至少需要一个
           {topics.map((topic) => (
             <details>
               <summary>{topic.title}</summary>
-              {practiceModes.map(mode => <p>{writingPrompt(topic.title, topic.lesson.pattern, mode)}</p>)}
+              <p>{writingPrompt(topic.title, topic.lesson.pattern)}</p>
             </details>
           ))}
         </aside>
@@ -73,13 +73,7 @@ if (!firstTopic) throw new Error('grammar.json 的首个分组至少需要一个
               查看语法 <Icon name="arrow-up-right" size={15} />
             </a>
           </div>
-          <div class="practice-modes" role="group" aria-label="ChatGPT 出题方式" hidden>
-            {practiceModes.map((mode, i) => (
-              <button type="button" data-mode={mode} aria-pressed={i === 0 ? 'true' : 'false'}>{mode}</button>
-            ))}
-          </div>
-          <p>选择 ChatGPT 出题方式，复制下面的提示词并粘贴到对话中。</p>
-          <textarea id="prompt" aria-label="练习提示词" rows="4" readonly>{writingPrompt(firstTopic.title, firstTopic.lesson.pattern, '中译英')}</textarea>
+          <textarea id="prompt" aria-label="练习提示词" rows="4" readonly>{writingPrompt(firstTopic.title, firstTopic.lesson.pattern)}</textarea>
           <div class="writing-actions">
             <button class="btn primary" type="button" id="copy-prompt" hidden>
               <Icon name="copy" size={17} /> 复制提示词
