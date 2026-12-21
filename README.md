@@ -63,7 +63,7 @@ npm run preview
 
 ## GitHub Pages
 
-仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**。提交到 `main` 会触发 [发布工作流](.github/workflows/pages.yml)。工作流只在测试通过后上传 `dist/` 并部署。拉取请求只构建和测试。可从 [Actions](https://github.com/dericklau3/english-learns/actions/workflows/pages.yml) 查看日志，或选择 `main` 手动重新发布。
+仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**。提交到 `main` 会触发 [发布工作流](.github/workflows/pages.yml)。工作流依次运行 `npm ci`、`npm run check` 和 `npm run build`，成功后上传 `dist/` 并部署。拉取请求只安装依赖、检查类型和构建。产物测试可在本地运行 `npm test`，不参与部署。可从 [Actions](https://github.com/dericklau3/english-learns/actions/workflows/pages.yml) 查看日志，或选择 `main` 手动重新发布。
 
 [astro.config.mjs](astro.config.mjs) 中的 `site` 和 `base` 对应当前 GitHub Pages 地址。站点使用 `file` 格式保留原来的 `.html` 链接，资源路径包含 `/english-learns/`。更换仓库名或域名时请同时调整配置。构建目录由工作流生成，不需要提交。
 
