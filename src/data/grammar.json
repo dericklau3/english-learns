@@ -156,6 +156,11 @@
                 "zh": "你晚上看书吗？"
               }
             ]
+          },
+          "writing": {
+            "task": "说一件你每天都会做的事，写清楚谁、做什么、什么时候做。",
+            "en": "I walk my dog after dinner.",
+            "zh": "我晚饭后遛狗。"
           }
         },
         {
@@ -248,6 +253,11 @@
                 "were"
               ]
             ]
+          },
+          "writing": {
+            "task": "你和朋友先到了餐厅，用 we 和 be 告诉其他人你们坐在哪里。",
+            "en": "We’re by the window.",
+            "zh": "我们在窗边。"
           }
         },
         {
@@ -325,6 +335,11 @@
                 "theirs"
               ]
             ]
+          },
+          "writing": {
+            "task": "同事在找水杯。用一个物主代词说明哪个杯子是你的。",
+            "en": "The blue cup is mine.",
+            "zh": "蓝色的杯子是我的。"
           }
         }
       ]
@@ -367,6 +382,11 @@
                 "zh": "汤姆晚饭后看电视吗？"
               }
             ]
+          },
+          "writing": {
+            "task": "介绍一位家人平常怎么去上班，注意动词的词尾。",
+            "en": "My sister rides her bike to work.",
+            "zh": "我姐姐骑自行车上班。"
           }
         },
         {
@@ -408,6 +428,11 @@
                 "zh": "是的，她打了。"
               }
             ]
+          },
+          "writing": {
+            "task": "你错过了一场球赛，用 did 问朋友有没有看。",
+            "en": "Did you watch the game?",
+            "zh": "你看那场比赛了吗？"
           }
         },
         {
@@ -449,6 +474,11 @@
                 "zh": "你们当时累吗？"
               }
             ]
+          },
+          "writing": {
+            "task": "用一个不规则动词说说你昨天买了什么。",
+            "en": "I bought some fruit yesterday.",
+            "zh": "我昨天买了些水果。"
           }
         },
         {
@@ -494,6 +524,11 @@
                 "zh": "六点时你在做饭吗？"
               }
             ]
+          },
+          "writing": {
+            "task": "朋友打电话时你正在做家务。用过去进行时交代当时的动作。",
+            "en": "I was washing the dishes when you called.",
+            "zh": "你打电话时我正在洗碗。"
           }
         },
         {
@@ -535,6 +570,11 @@
                 "zh": "你要和我们一起吗？"
               }
             ]
+          },
+          "writing": {
+            "task": "你早就打算周末去一个地方。用 be going to 告诉朋友你的安排。",
+            "en": "I’m going to visit the museum this weekend.",
+            "zh": "我这个周末打算去博物馆。"
           }
         },
         {
@@ -580,6 +620,11 @@
                 "zh": "我已经找了一个小时了。"
               }
             ]
+          },
+          "writing": {
+            "task": "用 Have you ever 问对方有没有尝试过一项运动。",
+            "en": "Have you ever tried skiing?",
+            "zh": "你滑过雪吗？"
           }
         }
       ]
@@ -631,6 +676,11 @@
                 "zh": "我喜欢书。"
               }
             ]
+          },
+          "writing": {
+            "task": "先说你买了一件东西，再说它是什么颜色。第二次提到它时用 the。",
+            "en": "I bought a hat. The hat is green.",
+            "zh": "我买了一顶帽子。那顶帽子是绿色的。"
           }
         },
         {
@@ -675,6 +725,11 @@
                 "zh": "有鸡蛋吗？"
               }
             ]
+          },
+          "writing": {
+            "task": "介绍房间里有什么。用 there are 说出物品数量和位置。",
+            "en": "There are three plants by the window.",
+            "zh": "窗边有三盆植物。"
           }
         },
         {
@@ -720,6 +775,11 @@
                 "zh": "你会开车吗？"
               }
             ]
+          },
+          "writing": {
+            "task": "你想借用同事的东西。用 Could I 礼貌地请求许可。",
+            "en": "Could I use your pen for a minute?",
+            "zh": "我能用一下你的笔吗？"
           }
         },
         {
@@ -765,6 +825,11 @@
                 "zh": "虽然很吵，我还是睡得很好。"
               }
             ]
+          },
+          "writing": {
+            "task": "用 although 比较两种出行方式，说明其中一种虽然慢却更便宜。",
+            "en": "Although the bus is slower, it’s cheaper than the train.",
+            "zh": "公交车虽然慢一些，但比火车便宜。"
           }
         },
         {
@@ -810,6 +875,11 @@
                 "zh": "我是来帮忙的。"
               }
             ]
+          },
+          "writing": {
+            "task": "用 enjoy 说一件你喜欢做的事，再用 want 说你想学什么。",
+            "en": "I enjoy cooking and want to learn to bake.",
+            "zh": "我喜欢做饭，还想学烘焙。"
           }
         }
       ]
@@ -857,6 +927,11 @@
                 "zh": "要是时间更多，我就去旅行。"
               }
             ]
+          },
+          "writing": {
+            "task": "如果明天天气好，你会做什么？用 if 写出条件和计划。",
+            "en": "If it’s sunny tomorrow, I’ll go hiking.",
+            "zh": "如果明天是晴天，我就去远足。"
           }
         },
         {
@@ -893,6 +968,11 @@
                 "zh": "是今天送到的吗？"
               }
             ]
+          },
+          "writing": {
+            "task": "通知同事某个活动改期了。用被动语态，省略谁改的。",
+            "en": "The workshop was moved to Friday.",
+            "zh": "研讨会改到了星期五。"
           }
         },
         {
@@ -929,6 +1009,11 @@
                 "zh": "那是去市中心的公交车吗？"
               }
             ]
+          },
+          "writing": {
+            "task": "用 who 描述一位你认识的人，让朋友知道你指的是哪一位。",
+            "en": "The woman who runs the café is my aunt.",
+            "zh": "经营那家咖啡馆的女士是我阿姨。"
           }
         },
         {
@@ -969,6 +1054,11 @@
                 "zh": "他问我当时饿不饿。"
               }
             ]
+          },
+          "writing": {
+            "task": "朋友刚问你“Do you like coffee?”。用 asked if 转述她的问题。",
+            "en": "She asked if I liked coffee.",
+            "zh": "她问我喜不喜欢咖啡。"
           }
         },
         {
@@ -1005,6 +1095,11 @@
                 "zh": "她有没有可能睡着了？"
               }
             ]
+          },
+          "writing": {
+            "task": "朋友没接电话。用 might 猜测他正在做什么。",
+            "en": "He might be driving.",
+            "zh": "他可能在开车。"
           }
         }
       ]
@@ -1042,7 +1137,12 @@
             ]
           },
           "example": "There are three buses outside.",
-          "translation": "外面有三辆公交车。"
+          "translation": "外面有三辆公交车。",
+          "writing": {
+            "task": "你正在收拾行李。写一句话，提到两件以上以 -s 或 -es 结尾的复数物品。",
+            "en": "I packed three dresses and two watches.",
+            "zh": "我装了三条裙子和两块手表。"
+          }
         },
         {
           "title": "不可数名词怎么数",
@@ -1073,7 +1173,12 @@
             ]
           },
           "example": "I’d like two pieces of cake.",
-          "translation": "我想要两块蛋糕。"
+          "translation": "我想要两块蛋糕。",
+          "writing": {
+            "task": "在面包店买面包。用数量和 loaf 的复数形式告诉店员你要多少。",
+            "en": "I’d like two loaves of bread, please.",
+            "zh": "请给我两条面包。"
+          }
         },
         {
           "title": "some、any 和数量词",
@@ -1104,7 +1209,12 @@
             ]
           },
           "example": "Do we have any milk left?",
-          "translation": "我们还有牛奶吗？"
+          "translation": "我们还有牛奶吗？",
+          "writing": {
+            "task": "你要做晚饭。用 any 问家里还有没有某种食材。",
+            "en": "Do we have any tomatoes left?",
+            "zh": "我们还有西红柿吗？"
+          }
         },
         {
           "title": "主格和宾格",
@@ -1135,7 +1245,12 @@
             ]
           },
           "example": "They invited us to dinner.",
-          "translation": "他们邀请我们吃晚餐。"
+          "translation": "他们邀请我们吃晚餐。",
+          "writing": {
+            "task": "用 they 作主语、us 作宾语，描述朋友们为你们做的一件事。",
+            "en": "They helped us move.",
+            "zh": "他们帮我们搬了家。"
+          }
         },
         {
           "title": "this、that、these、those",
@@ -1166,7 +1281,12 @@
             ]
           },
           "example": "Are those your keys?",
-          "translation": "那些是你的钥匙吗？"
+          "translation": "那些是你的钥匙吗？",
+          "writing": {
+            "task": "你在商店指着远处的几件商品。用 those 询问价格。",
+            "en": "How much are those jackets?",
+            "zh": "那些夹克多少钱？"
+          }
         },
         {
           "title": "形容词放哪里",
@@ -1197,7 +1317,12 @@
             ]
           },
           "example": "The coffee smells great.",
-          "translation": "咖啡闻起来很香。"
+          "translation": "咖啡闻起来很香。",
+          "writing": {
+            "task": "介绍你喜欢的一件物品。把表示颜色或大小的形容词放在名词前。",
+            "en": "I love my little blue bag.",
+            "zh": "我很喜欢我的蓝色小包。"
+          }
         },
         {
           "title": "副词怎样说明动作",
@@ -1228,7 +1353,12 @@
             ]
           },
           "example": "Please read the instructions carefully.",
-          "translation": "请仔细阅读说明。"
+          "translation": "请仔细阅读说明。",
+          "writing": {
+            "task": "用一个方式副词描述朋友怎样完成某个动作。",
+            "en": "She closed the door quietly.",
+            "zh": "她轻轻地关上了门。"
+          }
         },
         {
           "title": "频率副词的位置",
@@ -1259,7 +1389,12 @@
             ]
           },
           "example": "We often eat together.",
-          "translation": "我们经常一起吃饭。"
+          "translation": "我们经常一起吃饭。",
+          "writing": {
+            "task": "用 usually 说说周末常做的事，把它放在普通动词前。",
+            "en": "I usually sleep late on Sundays.",
+            "zh": "我星期天通常睡到很晚。"
+          }
         },
         {
           "title": "比较级和最高级",
@@ -1290,7 +1425,12 @@
             ]
           },
           "example": "This route is shorter than that one.",
-          "translation": "这条路线比那条短。"
+          "translation": "这条路线比那条短。",
+          "writing": {
+            "task": "从三家店里推荐最便宜的一家，用最高级说明。",
+            "en": "Of the three shops, this one is the cheapest.",
+            "zh": "这三家店里，这家最便宜。"
+          }
         }
       ]
     },
@@ -1332,7 +1472,12 @@
             ]
           },
           "example": "Can you swim? Yes, I can.",
-          "translation": "你会游泳吗？是的，我会。"
+          "translation": "你会游泳吗？是的，我会。",
+          "writing": {
+            "task": "问朋友会不会做一件事，再用 can 写一句简短的肯定回答。",
+            "en": "Can you ride a bike? Yes, I can.",
+            "zh": "你会骑自行车吗？是的，我会。"
+          }
         },
         {
           "title": "特殊疑问句",
@@ -1363,7 +1508,12 @@
             ]
           },
           "example": "Why did you leave early?",
-          "translation": "你为什么提前走了？"
+          "translation": "你为什么提前走了？",
+          "writing": {
+            "task": "朋友昨天提前回家了。用 why 问原因。",
+            "en": "Why did you go home early yesterday?",
+            "zh": "你昨天为什么提前回家了？"
+          }
         },
         {
           "title": "how 系列问句",
@@ -1394,7 +1544,12 @@
             ]
           },
           "example": "How soon will you be back?",
-          "translation": "你还要多久才能回来？"
+          "translation": "你还要多久才能回来？",
+          "writing": {
+            "task": "想了解朋友多久锻炼一次。用 how 开头提问。",
+            "en": "How often do you exercise?",
+            "zh": "你多久锻炼一次？"
+          }
         },
         {
           "title": "祈使句和提醒",
@@ -1425,7 +1580,12 @@
             ]
           },
           "example": "Please don’t touch the screen.",
-          "translation": "请不要触摸屏幕。"
+          "translation": "请不要触摸屏幕。",
+          "writing": {
+            "task": "给图书馆写一条提醒，用 Please don’t 告诉大家不要做什么。",
+            "en": "Please don’t eat in the library.",
+            "zh": "请不要在图书馆里吃东西。"
+          }
         },
         {
           "title": "感叹句",
@@ -1456,7 +1616,12 @@
             ]
           },
           "example": "What a beautiful day!",
-          "translation": "天气真好啊！"
+          "translation": "天气真好啊！",
+          "writing": {
+            "task": "你看到一幅漂亮的画。用 What 开头表达赞叹。",
+            "en": "What a beautiful painting!",
+            "zh": "多漂亮的一幅画啊！"
+          }
         },
         {
           "title": "提出建议和邀请",
@@ -1487,7 +1652,12 @@
             ]
           },
           "example": "How about taking a walk?",
-          "translation": "去散散步怎么样？"
+          "translation": "去散散步怎么样？",
+          "writing": {
+            "task": "用 How about 提议下班后和同事一起做一件事。",
+            "en": "How about getting coffee after work?",
+            "zh": "下班后一起喝杯咖啡怎么样？"
+          }
         },
         {
           "title": "礼貌点餐和请求",
@@ -1518,7 +1688,12 @@
             ]
           },
           "example": "I’d like to book a table for two.",
-          "translation": "我想订一张两人桌。"
+          "translation": "我想订一张两人桌。",
+          "writing": {
+            "task": "在餐厅用 I’d like 点一份主食和一杯饮料。",
+            "en": "I’d like a sandwich and a glass of juice, please.",
+            "zh": "请给我一份三明治和一杯果汁。"
+          }
         }
       ]
     },
@@ -1632,7 +1807,12 @@
             ]
           },
           "example": "I’ve written three emails today.",
-          "translation": "我今天已经写了三封邮件。"
+          "translation": "我今天已经写了三封邮件。",
+          "writing": {
+            "task": "用 eat 的过去分词告诉同事你已经吃过午饭了。",
+            "en": "I’ve already eaten lunch.",
+            "zh": "我已经吃过午饭了。"
+          }
         },
         {
           "title": "动词拼写变化",
@@ -1707,7 +1887,12 @@
             ]
           },
           "example": "She stopped at the red light.",
-          "translation": "她在红灯前停下了。"
+          "translation": "她在红灯前停下了。",
+          "writing": {
+            "task": "用现在进行时描述一个正在游泳的人，注意 swim 的拼写。",
+            "en": "My brother is swimming in the pool.",
+            "zh": "我弟弟正在泳池里游泳。"
+          }
         },
         {
           "title": "一般现在时和现在进行时",
@@ -1743,7 +1928,12 @@
             ]
           },
           "example": "I usually walk, but today I’m taking the bus.",
-          "translation": "我平时走路，但今天坐公交车。"
+          "translation": "我平时走路，但今天坐公交车。",
+          "writing": {
+            "task": "平时和今天的交通方式不同。用两种时态写出这个反差。",
+            "en": "I usually drive, but today I’m taking the train.",
+            "zh": "我平时开车，但今天坐火车。"
+          }
         },
         {
           "title": "一般过去时和现在完成时",
@@ -1774,7 +1964,12 @@
             ]
           },
           "example": "Have you ever tried Thai food?",
-          "translation": "你吃过泰国菜吗？"
+          "translation": "你吃过泰国菜吗？",
+          "writing": {
+            "task": "先说你去过某个城市，再说上一次是什么时候去的。",
+            "en": "I’ve been to Paris. I went there last summer.",
+            "zh": "我去过巴黎。我去年夏天去的。"
+          }
         },
         {
           "title": "过去完成时",
@@ -1805,7 +2000,12 @@
             ]
           },
           "example": "The movie had already started when we arrived.",
-          "translation": "我们到的时候电影已经开始了。"
+          "translation": "我们到的时候电影已经开始了。",
+          "writing": {
+            "task": "到电影院时朋友已经买好了票。用过去完成时写出先发生的动作。",
+            "en": "My friend had already bought the tickets when I arrived.",
+            "zh": "我到的时候朋友已经买好票了。"
+          }
         },
         {
           "title": "since 和 for",
@@ -1836,7 +2036,12 @@
             ]
           },
           "example": "We’ve known each other for ten years.",
-          "translation": "我们认识十年了。"
+          "translation": "我们认识十年了。",
+          "writing": {
+            "task": "用 since 和一个起始年份说说你从什么时候开始住在这里。",
+            "en": "I’ve lived here since 2021.",
+            "zh": "我从2021年起就住在这里。"
+          }
         },
         {
           "title": "used to 和 be used to",
@@ -1867,7 +2072,12 @@
             ]
           },
           "example": "I’m used to working at night.",
-          "translation": "我习惯晚上工作。"
+          "translation": "我习惯晚上工作。",
+          "writing": {
+            "task": "写一句话对比你过去的作息和现在习惯的作息，用上 used to 和 be used to。",
+            "en": "I used to stay up late, but now I’m used to going to bed early.",
+            "zh": "我以前常熬夜，现在习惯早睡了。"
+          }
         }
       ]
     },
@@ -1904,7 +2114,12 @@
             ]
           },
           "example": "Let’s meet at ten on Friday.",
-          "translation": "我们星期五十点见吧。"
+          "translation": "我们星期五十点见吧。",
+          "writing": {
+            "task": "约朋友见面，在一句话里说清星期几和几点。",
+            "en": "Let’s meet at three on Saturday.",
+            "zh": "我们星期六三点见吧。"
+          }
         },
         {
           "title": "地点介词 at、on、in",
@@ -1935,7 +2150,12 @@
             ]
           },
           "example": "Your glasses are on the sofa.",
-          "translation": "你的眼镜在沙发上。"
+          "translation": "你的眼镜在沙发上。",
+          "writing": {
+            "task": "帮家人找钥匙。用地点介词说出钥匙在哪件物品里。",
+            "en": "The keys are in my jacket pocket.",
+            "zh": "钥匙在我的夹克口袋里。"
+          }
         },
         {
           "title": "原因和结果",
@@ -1966,7 +2186,12 @@
             ]
           },
           "example": "We took a taxi because it was raining.",
-          "translation": "因为当时在下雨，我们打了辆出租车。"
+          "translation": "因为当时在下雨，我们打了辆出租车。",
+          "writing": {
+            "task": "用 because 解释你为什么改了出行计划。",
+            "en": "I took the subway because the roads were busy.",
+            "zh": "因为路上很堵，我改坐了地铁。"
+          }
         },
         {
           "title": "时间状语从句",
@@ -1997,7 +2222,12 @@
             ]
           },
           "example": "I’ll text you as soon as I arrive.",
-          "translation": "我一到就给你发消息。"
+          "translation": "我一到就给你发消息。",
+          "writing": {
+            "task": "用 as soon as 告诉朋友，你一到酒店就会做什么。",
+            "en": "I’ll call you as soon as I reach the hotel.",
+            "zh": "我一到酒店就给你打电话。"
+          }
         },
         {
           "title": "宾语从句和间接提问",
@@ -2028,7 +2258,12 @@
             ]
           },
           "example": "Do you know where the station is?",
-          "translation": "你知道车站在哪里吗？"
+          "translation": "你知道车站在哪里吗？",
+          "writing": {
+            "task": "在车站用 Could you tell me 礼貌地询问售票处在哪里。",
+            "en": "Could you tell me where the ticket office is?",
+            "zh": "请问售票处在哪里？"
+          }
         }
       ]
     }

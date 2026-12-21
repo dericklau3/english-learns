@@ -2,10 +2,11 @@
 import Layout from '../layouts/DetailLayout.astro';
 import Icon from '../components/Icon.astro';
 import grammar from '../data/grammar.json';
-import { numberTopics, writingPrompt } from '../lib/grammar';
+import { numberTopics, practiceModes, practiceSet, writingPrompt } from '../lib/grammar';
 import '../styles/writing.css';
 
 const groups = numberTopics(grammar.groups);
+const topics = groups.flatMap(({ topics }) => topics);
 const firstTopic = groups[0]?.topics[0];
 if (!firstTopic) throw new Error('grammar.json 的首个分组至少需要一个语法主题。');
 ---
@@ -16,7 +17,7 @@ if (!firstTopic) throw new Error('grammar.json 的首个分组至少需要一个
       <div>
         <p class="eyebrow">Writing</p>
         <h1>造句与翻译</h1>
-        <p class="subtitle">选一个语法点，试着把中文译成英文，再对照例句。</p>
+        <p class="subtitle">围绕 {topics.length} 个语法主题练翻译、造句和纠错。先自己写，再展开参考答案。</p>
       </div>
       <button class="btn" id="random-topic" type="button" hidden>
         <Icon name="shuffle" size={18} /> 随机选题
@@ -38,8 +39,7 @@ if (!firstTopic) throw new Error('grammar.json 的首个分组至少需要一个
                   class="topic-choice"
                   type="button"
                   id={topic.id}
-                  data-sentence={topic.translation}
-                  data-answer={topic.example}
+                  data-practice={JSON.stringify(practiceSet(topic))}
                   aria-pressed={topic === firstTopic ? 'true' : 'false'}
                   aria-controls="writing-exercise"
                 >
@@ -54,12 +54,21 @@ if (!firstTopic) throw new Error('grammar.json 的首个分组至少需要一个
       <noscript>
         <aside class="panel writing-fallback">
           <h2>更多练习</h2>
-          {groups.flatMap(({ topics }) => topics).slice(1).map((topic) => (
+          {topics.map((topic) => (
             <details>
               <summary>{topic.title}</summary>
-              <p>{topic.translation}</p>
-              <p lang="en">{topic.example}</p>
-              <p>{writingPrompt(topic.title)}</p>
+              {practiceModes.map((mode) => (
+                <section>
+                  <h3>{mode}</h3>
+                  {practiceSet(topic).exercises[mode].map(({ question, answer, note }) => (
+                    <details>
+                      <summary>{question}</summary>
+                      <p lang="en">{answer}</p>
+                      <p>{note}</p>
+                    </details>
+                  ))}
+                </section>
+              ))}
             </details>
           ))}
         </aside>
@@ -73,13 +82,22 @@ if (!firstTopic) throw new Error('grammar.json 的首个分组至少需要一个
               查看语法 <Icon name="arrow-up-right" size={15} />
             </a>
           </div>
-          <div class="writing-question">
-            <span>中译英</span>
+          <div class="practice-modes" role="group" aria-label="选择题型" hidden>
+            {practiceModes.map((mode, i) => (
+              <button type="button" data-mode={mode} aria-pressed={i === 0 ? 'true' : 'false'}>{mode}</button>
+            ))}
+          </div>
+          <div class="writing-question" aria-live="polite">
+            <span id="exercise-kind">中译英</span>
             <p id="writing-sentence">{firstTopic.translation}</p>
           </div>
+          <details id="writing-hint">
+            <summary>句型提示</summary>
+            <p>{firstTopic.lesson.pattern}</p>
+          </details>
           <div class="draft-heading">
-            <label for="writing-draft">我的译文</label>
-            <p id="draft-note">切换主题会保留草稿，刷新后清空。</p>
+            <label for="writing-draft">我的答案</label>
+            <p id="draft-note">每题单独保留草稿，刷新后清空。</p>
           </div>
           <textarea
             id="writing-draft"
@@ -87,22 +105,28 @@ if (!firstTopic) throw new Error('grammar.json 的首个分组至少需要一个
             lang="en"
             autocomplete="off"
             placeholder="在这里写下你的英文句子…"
-            aria-describedby="draft-note"
+            aria-describedby="writing-sentence draft-note"
           ></textarea>
           <details id="writing-answer">
               <summary>
                 <Icon name="eye" size={17} />
-                <span>查看参考例句</span><span>收起参考例句</span>
+                <span>查看参考答案</span><span>收起参考答案</span>
                 <Icon name="chevron-down" size={16} />
               </summary>
               <p lang="en" id="answer-text">{firstTopic.example}</p>
+              <p id="answer-note">{firstTopic.rule}</p>
           </details>
+          <div class="exercise-pager" hidden>
+            <button class="btn" id="prev-exercise" type="button">上一题</button>
+            <span id="exercise-position"></span>
+            <button class="btn primary" id="next-exercise" type="button">下一题</button>
+          </div>
         </section>
 
         <section class="panel writing-handoff" aria-labelledby="handoff-title">
           <h2 id="handoff-title">继续练习</h2>
-          <p>复制当前主题的提示词，再到 ChatGPT 网页手动粘贴。提示词不包含你的译文。</p>
-          <textarea id="prompt" aria-label="练习提示词" rows="4" readonly>{writingPrompt(firstTopic.title)}</textarea>
+          <p>复制提示词到 ChatGPT，按当前主题和题型继续练习。提示词不含你的答案。</p>
+          <textarea id="prompt" aria-label="练习提示词" rows="4" readonly>{writingPrompt(firstTopic.title, '中译英')}</textarea>
           <div class="writing-actions">
             <button class="btn primary" type="button" id="copy-prompt" hidden>
               <Icon name="copy" size={17} /> 复制提示词

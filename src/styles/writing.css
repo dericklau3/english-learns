@@ -122,8 +122,71 @@
   text-underline-offset: 4px;
 }
 
+.practice-modes {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+  background: #f8f7f4;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.practice-modes button {
+  flex: 1;
+  padding: 9px 2px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.practice-modes button[aria-pressed="true"] {
+  background: white;
+  color: var(--green);
+  font-weight: 650;
+  box-shadow: 0 1px 4px #38291518;
+}
+
+#writing-hint {
+  margin: 10px 0 16px;
+  color: var(--green);
+  font-size: 0.9rem;
+}
+
+#writing-hint summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+#writing-hint p,
+#answer-note {
+  margin: 8px 0;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.9rem;
+}
+
+.exercise-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.exercise-pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .writing-question {
-  margin: 18px 0;
+  margin: 14px 0 0;
   padding: 16px 20px;
   background: #fcf1e4;
   color: #633f20;

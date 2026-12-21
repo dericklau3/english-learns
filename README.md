@@ -18,20 +18,23 @@
 | [speaking.json](src/data/speaking.json) | 口语练习的分类、场景和提示词 |
 | [reading.json](src/data/reading.json) | 主教材和补充阅读链接 |
 
-例如，向一个场景的 `words` 数组追加下面的词条即可添加单词。页面会自动生成词典链接、朗读按钮和中英文例句。
+下面是 `words` 数组中已有词条的格式。添加单词时请使用新的书签。页面会自动生成词典链接、朗读按钮和中英文例句。
 
 ```json
 {
+  "anchor": "g108-w7",
   "word": "notebook",
   "gloss": "笔记本",
   "examples": [
-    { "en": "I keep a notebook in my bag.", "zh": "我包里放着一本笔记本。" }
+    { "en": "Write the new words in your notebook.", "zh": "把新单词写在笔记本上。" }
   ]
 }
 ```
 
-- 每组的 `id` 是唯一正整数，对应 `vocabulary.html#g1` 等书签。调整排序时保留已使用的编号。每组按场景收录 1–20 个词或短语，无需凑满 10 个。新场景可以复制现有组再修改内容。
+- 每组按使用场景收录单词和短语，数量不限。目录按数组顺序连续编号，分组 `id` 仅用于书签和学习记录。新组使用未使用过的编号，合并时在 [vocabulary.ts](src/scripts/vocabulary.ts) 的 `oldGroups` 保留旧编号跳转。
+- 词条的 `anchor` 是固定书签。排序、换组时随词条原样保留。新增词条按 `g组号-w序号` 分配全表未用过的书签，勿按当前显示位置重新编号。
 - `audioLabel` 影响词典 US 链接的无障碍说明。`listen` 表示可听原声，`lookup` 表示前往词典查找。单词和例句的喇叭都在本页使用浏览器的美式英语语音（`en-US`），具体音色取决于设备。点击单词或「词典」才会打开剑桥词典。
+- 造句与翻译从每个语法主题的主例句和 `lesson.rows` 生成中译英题，从 `lesson.wrong/right/reason` 生成纠错题。情景造句使用 `writing.task`（题目）、`writing.en`（参考句）和 `writing.zh`（中文意思）。
 - 写作提示词模板在 [grammar.ts](src/lib/grammar.ts)。修改常用提示词时只需改模板，不必逐个修改主题。
 - 页面、布局、复用组件、浏览器交互和样式分别在 `src/pages/`、`src/layouts/`、`src/components/`、`src/scripts/`、`src/styles/`。
 

@@ -248,6 +248,22 @@
   text-underline-offset: 4px;
 }
 
+.related-words {
+  margin: 0;
+  padding: 14px var(--inset);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.related-words a {
+  margin-left: 12px;
+  color: var(--green);
+}
+
+.ready:not(.single-group) .related-words {
+  display: none;
+}
+
 .groups ol {
   padding: 0;
   margin: 0;

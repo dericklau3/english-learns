@@ -1,6 +1,7 @@
 import data from '../data/vocabulary.json';
 
 export interface Word {
+  anchor: string;
   word: string;
   gloss: string;
   examples: { en: string; zh: string }[];
@@ -23,6 +24,8 @@ function loadGroups(): VocabularyGroup[] {
     throw new Error('vocabulary.json 至少需要一个词组');
   }
   const ids = new Set<number>();
+  const anchors = new Set<string>();
+  const terms = new Set<string>();
 
   return data.map(({ id, scene, audioLabel, words }) => {
     if (!Number.isSafeInteger(id) || id < 1 || ids.has(id)) {
@@ -32,18 +35,23 @@ function loadGroups(): VocabularyGroup[] {
     if (!hasText(scene) || !Array.isArray(words) || !words.length) {
       throw new Error(`第 ${id} 组缺少场景名或词条`);
     }
-    if (words.length > 20) {
-      throw new Error(`第 ${id} 组有 ${words.length} 个词条，每组最多 20 个`);
-    }
     if (audioLabel !== 'listen' && audioLabel !== 'lookup') {
       throw new Error(`第 ${id} 组的 audioLabel 只能是 listen 或 lookup`);
     }
 
-    for (const [index, { word, gloss, examples }] of words.entries()) {
+    for (const [index, { anchor, word, gloss, examples }] of words.entries()) {
       const entry = `第 ${id} 组第 ${index + 1} 个词`;
+      if (!/^g[1-9]\d*-w[1-9]\d*$/.test(anchor) || anchors.has(anchor)) {
+        throw new Error(`${entry} 的书签无效或重复：${anchor}`);
+      }
+      anchors.add(anchor);
       if (!hasText(word) || !hasText(gloss)) {
         throw new Error(`${entry} 缺少英文或中文释义`);
       }
+      // May（五月）与 may（可以）保留为两个词条。
+      const term = word.trim().replaceAll('’', "'");
+      if (terms.has(term)) throw new Error(`${entry} 重复收录了 ${word}`);
+      terms.add(term);
       if (
         !Array.isArray(examples) ||
         !examples.length ||

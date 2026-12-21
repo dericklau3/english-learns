@@ -5,10 +5,9 @@ import AudioButton from './AudioButton.astro';
 interface Props {
   entry: Word;
   audioLabel: VocabularyGroup['audioLabel'];
-  id: string;
 }
 
-const { entry: { word, gloss, examples }, audioLabel } = Astro.props;
+const { entry: { anchor, word, gloss, examples }, audioLabel } = Astro.props;
 const cambridge = 'https://dictionary.cambridge.org';
 const href = /^[a-z]+$/i.test(word)
   ? `${cambridge}/dictionary/english-chinese-simplified/${word.toLowerCase()}`
@@ -18,7 +17,7 @@ const label = audioLabel === 'listen'
   : `在剑桥词典查找 ${word} 的 US 发音`;
 ---
 
-<li class="word" id={Astro.props.id}>
+<li class="word" id={anchor}>
   <div class="word-line">
     <div class="term">
       <a href={href} target="_top" lang="en">{word}</a>

@@ -5,8 +5,14 @@ import WordCard from '../components/WordCard.astro';
 import { vocabulary, wordCount } from '../lib/vocabulary';
 import '../styles/vocabulary.css';
 
+const related = new Map([
+  [112, ['orange']],
+  [20, ['turn it on', 'turn it off']],
+  [86, ['turn on', 'turn off']],
+]);
+const anchors = new Map(vocabulary.flatMap(({ words }) => words.map(({ word, anchor }) => [word, anchor] as const)));
 const total = wordCount.toLocaleString('en-US');
-const groupNumber = (id: number) => String(id).padStart(2, '0');
+const groupNumber = (index: number) => String(index + 1).padStart(2, '0');
 ---
 
 <Layout title="复习与词汇">
@@ -47,8 +53,8 @@ const groupNumber = (id: number) => String(id).padStart(2, '0');
       <aside class="scene-panel panel">
         <div class="scene-caption"><Icon name="list" size={19} />场景目录<span>{vocabulary.length} 组</span></div>
         <nav class="scene-list" aria-label="按场景选词">
-          {vocabulary.map(({ id, scene }) => (
-            <a href={`#g${id}`}><span>{groupNumber(id)}</span>{scene}</a>
+          {vocabulary.map(({ id, scene }, index) => (
+            <a href={`#g${id}`}><span>{groupNumber(index)}</span>{scene}</a>
           ))}
         </nav>
       </aside>
@@ -56,7 +62,7 @@ const groupNumber = (id: number) => String(id).padStart(2, '0');
         <Icon name="list" size={18} />
         <select id="scene-select" aria-label="选择学习场景">
           <option value="" disabled>选择学习场景</option>
-          {vocabulary.map(({ id, scene }) => <option value={`g${id}`}>{groupNumber(id)} · {scene}</option>)}
+          {vocabulary.map(({ id, scene }, index) => <option value={`g${id}`}>{groupNumber(index)} · {scene}</option>)}
         </select>
         <Icon name="chevron-down" size={17} />
       </label>
@@ -75,16 +81,21 @@ const groupNumber = (id: number) => String(id).padStart(2, '0');
           </div>
           <p id="audio-status" role="status"></p>
           <div class="groups">
-            {vocabulary.map(({ id, scene, audioLabel, words }) => (
+            {vocabulary.map(({ id, scene, audioLabel, words }, index) => (
               <article id={`g${id}`} data-scene={scene} aria-label={scene}>
                 <h3>
-                  <a href={`#g${id}`}>第 {groupNumber(id)} 组 · {scene}<Icon name="chevron-right" size={15} /></a>
+                  <a href={`#g${id}`}>第 {groupNumber(index)} 组 · {scene}<Icon name="chevron-right" size={15} /></a>
                 </h3>
                 <ol>
-                  {words.map((entry, index) => (
-                    <WordCard entry={entry} audioLabel={audioLabel} id={`g${id}-w${index + 1}`} />
+                  {words.map((entry) => (
+                    <WordCard entry={entry} audioLabel={audioLabel} />
                   ))}
                 </ol>
+                {related.has(id) && (
+                  <p class="related-words">关联词条
+                    {related.get(id)?.map((word) => <a lang="en" href={`#${anchors.get(word)}`}>{word}</a>)}
+                  </p>
+                )}
               </article>
             ))}
           </div>

@@ -10,6 +10,11 @@ const next = root.querySelector<HTMLButtonElement>('#next-group')!;
 const savedKey = 'english-learns:saved';
 const groupKey = 'english-learns:group';
 
+// 手机输入法常把英文撇号替换为弯引号。
+function searchText(value: string) {
+  return value.toLowerCase().replaceAll('’', "'");
+}
+
 // 从静态词表建立一次索引，不额外下载 JSON，也不把按钮文字算进搜索结果。
 const groups = Array.from(root.querySelectorAll<HTMLElement>('.groups article'), (article) => ({
   article,
@@ -21,9 +26,10 @@ const groups = Array.from(root.querySelectorAll<HTMLElement>('.groups article'),
     const examples = row.querySelector<HTMLDetailsElement>('details')!;
     return {
       row, word, examples,
-      entry: `${word} ${gloss}`.toLowerCase(),
-      sentences: Array.from(examples.querySelectorAll('p, .translation'), (el) => el.textContent)
-        .join(' ').toLowerCase(),
+      entry: searchText(`${word} ${gloss}`),
+      sentences: searchText(
+        Array.from(examples.querySelectorAll('p, .translation'), (el) => el.textContent).join(' '),
+      ),
       button: row.querySelector<HTMLButtonElement>('.save-word')!,
     };
   }),
@@ -63,7 +69,15 @@ function readSaved(): Set<string> {
 
 let saved = readSaved();
 let savedView = false;
-const lastGroup = 'g' + read(groupKey);
+// 旧分组链接和本地学习记录都使用原始组号。
+const oldGroups = new Map([
+  ['foundation', 'g1'], ['a1', 'g1'], ['advanced', 'g25'], ['a2', 'g25'], ['b1', 'g25'], ['b2', 'g25'],
+  ['g31', 'g25'], ['g62', 'g34'], ['g71', 'g43'], ['g73', 'g45'], ['g75', 'g49'],
+  ['g76', 'g50'], ['g88', 'g21'], ['g100', 'g22'], ['g101', 'g85'], ['g102', 'g32'],
+  ['g106', 'g105'], ['g107', 'g5'], ['g110', 'g20'], ['g125', 'g124'], ['g138', 'g137'],
+]);
+const storedGroup = 'g' + read(groupKey);
+const lastGroup = oldGroups.get(storedGroup) ?? storedGroup;
 let current = Math.max(0, groups.findIndex(({ article }) => article.id === lastGroup));
 let marked: HTMLElement | null = null;
 
@@ -80,7 +94,7 @@ function updateBookmarks() {
 }
 
 function render() {
-  const term = query.value.trim().toLowerCase();
+  const term = searchText(query.value.trim());
   const study = !savedView && !term;
   const group = groups[current]!;
   let count = 0;
@@ -98,7 +112,7 @@ function render() {
   picker.value = study ? group.article.id : '';
   const label = document.getElementById('group-number')!;
   label.hidden = !study;
-  label.textContent = '第 ' + group.article.id.slice(1).padStart(2, '0') + ' 组';
+  label.textContent = '第 ' + String(current + 1).padStart(2, '0') + ' 组';
   document.getElementById('group-title')!.textContent = savedView ? '生词本' : study ? group.scene : '搜索结果';
   document.getElementById('position')!.textContent = `${current + 1} / ${groups.length}`;
   previous.disabled = current === 0;
@@ -147,16 +161,14 @@ function render() {
   }
 }
 
-const oldGroups = new Map([
-  ['advanced', 'g31'], ['foundation', 'g1'], ['a1', 'g1'],
-  ['a2', 'g31'], ['b1', 'g31'], ['b2', 'g31'],
-]);
-
 function openView() {
   const hash = location.hash.slice(1).toLowerCase();
   const legacy = oldGroups.get(hash);
   if (legacy) history.replaceState(null, '', '#' + legacy);
-  const [id, wordId] = (legacy ?? hash).split('-');
+  // 词条的原始书签保持不变，归属场景从当前页面结构读取。
+  const target = document.getElementById(hash);
+  const word = target?.matches('li.word') ? target : null;
+  const id = word?.closest('article')?.id ?? legacy ?? hash;
   const index = groups.findIndex(({ article }) => article.id === id);
   if (index >= 0) {
     current = index;
@@ -165,7 +177,7 @@ function openView() {
   savedView = id === 'saved';
   query.value = '';
   marked?.classList.remove('target-word');
-  marked = index >= 0 && wordId ? document.getElementById(hash) : null;
+  marked = word;
   marked?.classList.add('target-word');
   render();
   if (marked) {
