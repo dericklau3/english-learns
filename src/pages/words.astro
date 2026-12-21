@@ -3,10 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import archive from '../data/words.json';
 import { vocabulary, wordCount } from '../lib/vocabulary';
 
-const size = vocabulary[0].words.length;
-const description = vocabulary.every(({ words }) => words.length === size)
-  ? `每组 ${size} 词`
-  : `共 ${wordCount} 词`;
+const terms = new Set(vocabulary.flatMap(({ words }) => words.map(({ word }) => word.toLowerCase())));
+const supplements = archive.filter((word) => !terms.has(word.toLowerCase()) && /^[a-z]/i.test(word));
 ---
 
 <Layout title="复习与词汇" activities>
@@ -17,12 +15,12 @@ const description = vocabulary.every(({ words }) => words.length === size)
     </div>
     <section class="feature words-feature">
       <h2>从词表开始</h2>
-      <p><a href="vocabulary.html">打开 日常英语词表</a> · {vocabulary.length} 个生活场景，{description}</p>
+      <p><a href="vocabulary.html">打开 日常英语词表</a> · {vocabulary.length} 个生活场景，共 {wordCount} 个词和短语</p>
     </section>
     <details class="archive resource">
       <summary>补充词汇（不参与分级）</summary>
       <p>以前主题里未收进 日常英语词表的词汇，保留为查词素材。</p>
-      <p>{archive.join(' · ')}</p>
+      <p>{supplements.join(' · ')}</p>
     </details>
   </main>
 </Layout>

@@ -32,6 +32,9 @@ function loadGroups(): VocabularyGroup[] {
     if (!hasText(scene) || !Array.isArray(words) || !words.length) {
       throw new Error(`第 ${id} 组缺少场景名或词条`);
     }
+    if (words.length > 20) {
+      throw new Error(`第 ${id} 组有 ${words.length} 个词条，每组最多 20 个`);
+    }
     if (audioLabel !== 'listen' && audioLabel !== 'lookup') {
       throw new Error(`第 ${id} 组的 audioLabel 只能是 listen 或 lookup`);
     }
